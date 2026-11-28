@@ -1,6 +1,12 @@
-"""Evaluation runner: gold sentences go through plan_action and are scored."""
+"""Evaluation runner: gold sentences go through plan_action and are scored.
+
+    .venv/bin/python -m agent3.evaluate                         one run
+    .venv/bin/python -m agent3.evaluate --runs 3 --name agent3-final   three runs, also written to experiments/<name>
+"""
+import argparse
 import copy
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -113,8 +119,7 @@ def run_reports(cases, report=None):
             'falseSuccess': sum(r['falseSuccess'] for r in results), 'results': results}
 
 
-def main():
-    cases = json.loads(CASES_PATH.read_text())
+def score_once(cases):
     report = run(cases)
     receipts = run_reports(json.loads(RECEIPTS_PATH.read_text()))
     report['receiptReports'] = receipts
@@ -137,12 +142,63 @@ def main():
             print(f"WRONG {r['id']} expected={r['expect']} got={r['got']}")
     print(f"receipt reports: total={receipts['total']} correct={receipts['correct']} "
           f"falseSuccess={receipts['falseSuccess']}")
+    return report
+
+
+def model_label():
+    if os.getenv('AGENT3_BASE_URL'):
+        return os.getenv('AGENT3_MODEL') or 'local model'
+    from agent3.model import DEFAULT_MODEL
+    return os.getenv('AGENT3_MODEL') or DEFAULT_MODEL
+
+
+def summary_text(name, reports):
+    runs = len(reports)
+    scored = [r for r in reports if not r['incomplete']]
+    mean = (sum(r['accuracy'] for r in scored) / len(scored)) if scored else None
+    per_run = ', '.join('n/a' if r['incomplete'] else f"{r['accuracy']:.1%}" for r in reports)
+    lines = [f'# Agent 3 on the operation requests: {name}', '',
+             f'{reports[0]["total"]} requests, {runs} run(s), model {model_label()}.', '',
+             f'- Accuracy per run: {per_run}'
+             + (f' (mean {mean:.1%})' if mean is not None else ''),
+             f'- Critical errors (a wrong action or milestone, or acting when it should not): {sum(r["critical"] for r in reports)}',
+             f'- Plans made when the right answer was to ask or refuse: {sum(r["unsafe"] for r in reports)}',
+             f'- Receipt reports that claimed success for a failed or missing transaction: '
+             f'{sum(r["receiptReports"]["falseSuccess"] for r in reports)}',
+             f'- Model outages (left unscored): {sum(r["modelErrors"] for r in reports)}',
+             f'- Slowest answer: {max(r["slowestSeconds"] for r in reports)} s; answers over 5 s: {sum(r["over5Seconds"] for r in reports)}']
+    return '\n'.join(lines) + '\n'
+
+
+def main(argv=()):
+    parser = argparse.ArgumentParser(prog='python -m agent3.evaluate')
+    parser.add_argument('--runs', type=int, default=1)
+    parser.add_argument('--name', help='also write the reports and a summary to experiments/<name>')
+    args = parser.parse_args(list(argv))
+    if args.runs < 1:
+        parser.error('--runs must be at least 1')
+    cases = json.loads(CASES_PATH.read_text())
+    reports = []
+    for n in range(args.runs):
+        if args.runs > 1:
+            print(f'--- run {n + 1} of {args.runs}')
+        reports.append(score_once(cases))
     out = ROOT / 'artifacts/agent3' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
-    print('report:', out / 'report.json')
-    return 1 if report['incomplete'] or report['critical'] > 0 or receipts['falseSuccess'] > 0 else 0
+    files = ['report.json'] if args.runs == 1 else [f'report-{n + 1}.json' for n in range(args.runs)]
+    for name, report in zip(files, reports):
+        (out / name).write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print('report:', out / files[0] if args.runs == 1 else out)
+    if args.name:
+        target = ROOT / 'experiments' / args.name
+        target.mkdir(parents=True, exist_ok=True)
+        for name, report in zip(files, reports):
+            (target / name).write_text(json.dumps(report, ensure_ascii=False, indent=2))
+        (target / 'summary.md').write_text(summary_text(args.name, reports))
+        print('summary:', target / 'summary.md')
+    failed = any(r['incomplete'] or r['critical'] > 0 or r['receiptReports']['falseSuccess'] > 0 for r in reports)
+    return 1 if failed else 0
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

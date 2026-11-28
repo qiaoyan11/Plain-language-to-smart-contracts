@@ -15,6 +15,10 @@
 
 **线上运行**：`npm run serve` 以线上模式启动，访问者先在封面输入访问密钥，每个密钥有独立的项目空间，每天的模型调用有上限。部署到 Railway 的步骤见 [DEPLOY.md](docs/DEPLOY.md)，上线评估见 [LAUNCH_READINESS.md](docs/LAUNCH_READINESS.md)。
 
+**Sepolia 公共测试网**：`npm run demo:sepolia` 让网站在 Sepolia 上部署、存款和付款，每笔交易都有 Etherscan 链接；`npm run sepolia -- run` 用命令行把一份已保存的合约从部署跑到付完。设置步骤见 [SEPOLIA.md](docs/SEPOLIA.md)。
+
+**评估**：评估数据格式、A/B/C 批量实验、最终评分测试、Agent 1 和 Agent 3 打分、端到端运行和微调模型对比，命令都在 [EVALUATION.md](docs/EVALUATION.md)。
+
 [完整对话演示](docs/AGENT1_DEMO.md) · [前端运行说明](frontend/README.md) · [工作日志](docs/WORKLOG.md) · [验收期设计](docs/REVIEW_PERIOD_V2.md)
 
 服务端保存对话和草稿版本，刷新网页时按草稿 ID 恢复。只有完整且没有待解决事项的草稿才能确认；确认后的对话封存，修改约定需新建协议。独立链下条款以用户原文单独显示，不成为链上付款条件。草稿版本与确认后项目的 `specVersion` 分别计数，来源由 `draftOrigin` 关联。
@@ -42,6 +46,7 @@
 | AI 模块 | [agent3/](agent3/) | 把“查询余额、批准付款”变成待确认的操作 |
 | AI 流程 | [flows/](flows/) | 用 LangGraph 管理生成、独立验证和有限修复 |
 | 独立检查 | [validation/](validation/) · [tests/v2/](tests/v2/) | 评测负责人维护，独立检查生成的代码；验收期合约的检查在 tests/v2/ |
+| 评估 | [data/cases/](data/cases/) · [scoring/](scoring/) · [experiments/](experiments/) | 评估用的协议和标准答案、最终评分测试、实验结果 |
 | 现有应用 | [frontend/](frontend/) | 用户看到的网页 |
 | 现有应用 | [backend/](backend/) | 保存澄清会话、确认规则，连接合约生成、部署及付款操作；`gateway.cjs` 是线上的访问密钥入口 |
 | 现有应用 | [contracts/](contracts/) | 已能运行的手写参考合约 |
@@ -73,7 +78,7 @@
 
 已用真实模型从头跑通：一句话需求、中文合同、上海政府采购合同（727 万元、累计付至 97%）、SEC 公开的软件开发合同（5 期各 20%、10 天验收期、2 轮修改）。每个都完成了确认、自动生成和部署、存款，以及逐期付款或到期领取，最后余额归零。
 
-合约运行在服务器上的测试链，使用两个内置测试账户自动签名，不需要钱包，金额都是测试 ETH，不涉及真钱。草稿、确认的条款、生成结果和链上记录都会保存；链接丢了，页面顶部的 **Your projects** 能找回全部项目和未完成的对话。目前支持按期付款和验收期；退款、取消、争议处理和真实钱包仍待实现。合约只通过了自动检查，没有经过人工安全审计。
+合约默认运行在服务器上的测试链，使用两个内置测试账户自动签名，不需要钱包，金额都是测试 ETH，不涉及真钱；也可以切到 Sepolia 公共测试网，用两个测试钱包签名。草稿、确认的条款、生成结果和链上记录都会保存；链接丢了，页面顶部的 **Your projects** 能找回全部项目和未完成的对话。目前支持按期付款和验收期；退款、取消、争议处理和真实钱包仍待实现。合约只通过了自动检查，没有经过人工安全审计。
 
 各模块的测试数量和联调范围见[工作日志](docs/WORKLOG.md)。
 
