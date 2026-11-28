@@ -1,0 +1,4 @@
+{
+  "note": "Fixed conversion used only to turn agreement amounts into test ETH for the experiments. These are not market rates and never change during an experiment.",
+  "unitsPerEth": { "USD": "3000", "EUR": "2800", "GBP": "2400", "CNY": "21000", "CAD": "4100", "INR": "250000" }
+}

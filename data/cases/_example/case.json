@@ -1,0 +1,22 @@
+{
+  "id": "_example",
+  "split": "development",
+  "origin": { "kind": "adapted", "source": "commonpaper-psa-1.1" },
+  "agreement": "agreement.md",
+  "currency": "USD",
+  "gold": {
+    "name": "Bakery website",
+    "milestones": [
+      { "title": "Homepage design approved", "amount": "720" },
+      { "title": "Full website live", "amount": "1680" }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": ["refund of prepaid fees if the agreement ends early"]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Two payments: $720 when I approve the homepage design, $1,680 when the full site is live."
+  },
+  "reviewers": ["Example Reviewer"]
+}

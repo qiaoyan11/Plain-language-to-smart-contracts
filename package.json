@@ -20,6 +20,12 @@
     "test:agent3": "node scripts/test-agent3.cjs",
     "test:validation": "node scripts/test-validation.cjs",
     "eval:agent1": "node scripts/eval-agent1.cjs",
+    "cases:check": "node scripts/check-cases.cjs",
+    "cases:freeze": "node scripts/check-cases.cjs freeze",
+    "experiment": "node scripts/experiment.cjs",
+    "eval:cases": "node scripts/eval-cases.cjs",
+    "scoring:check": "node scoring/check.cjs",
+    "test:eval": "node --test tests/experiment.test.cjs tests/eval-cases.test.cjs",
     "test:v2": "node scripts/test-v2.cjs"
   },
   "engines": {
