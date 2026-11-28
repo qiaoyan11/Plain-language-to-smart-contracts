@@ -42,6 +42,10 @@ export interface Project extends Omit<ProjectDraft, "milestones"> {
     blockNumber: number;
     status: number;
   }>;
+  /** Sepolia only: the public network and its block explorer. */
+  network?: { chainId: number; name: "sepolia"; explorer: string | null };
+  /** Sepolia only: a signed transaction the network has not confirmed yet. */
+  pendingTransaction?: { action: string; milestoneId?: number; hash: string };
 }
 
 export type ProjectAction =
@@ -136,7 +140,7 @@ export interface ExchangeRate {
 
 export interface DraftContext {
   clarificationEnabled: boolean;
-  mode: "local-chain";
+  mode: "local-chain" | "sepolia";
   clientWallet: string;
   developerWallet: string;
 }

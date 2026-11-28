@@ -13,7 +13,10 @@ const port = Number(process.env.PORT || 8080);
 const api = { host: '127.0.0.1', port: Number(process.env.ACCORD_API_PORT || 3001) };
 const web = { host: '127.0.0.1', port: Number(process.env.ACCORD_WEB_PORT || 3000) };
 const dataDir = process.env.ACCORD_DATA_DIR ? path.resolve(process.env.ACCORD_DATA_DIR) : null;
-const stateDir = dataDir ? path.join(dataDir, 'state') : path.join(root, 'data/private/hosted-state');
+// Each network keeps its own projects: the private test chain, or Sepolia (ACCORD_CHAIN=sepolia).
+const sepoliaMode = process.env.ACCORD_CHAIN === 'sepolia';
+const stateDir = dataDir ? path.join(dataDir, sepoliaMode ? 'sepolia-state' : 'state')
+  : path.join(root, sepoliaMode ? 'data/private/hosted-sepolia-state' : 'data/private/hosted-state');
 
 // Keep everything that must survive a redeploy on the data volume.
 function onVolume(relative) {

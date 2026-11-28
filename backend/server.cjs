@@ -1,10 +1,11 @@
-// Auto-signs with disposable Hardhat test accounts. Locally it serves one user; on a hosted site
+// Auto-signs with disposable Hardhat test accounts, or with two Sepolia test wallets when
+// ACCORD_CHAIN=sepolia (docs/SEPOLIA.md). Locally it serves one user; on a hosted site
 // (hosted: true, behind backend/gateway.cjs) every draft and project belongs to one access key.
 const http = require('node:http');
 const path = require('node:path');
 const { randomUUID, createHash } = require('node:crypto');
 const hre = require('hardhat');
-const { BrowserProvider, ContractFactory, Contract, getAddress, MaxUint256 } = require('ethers');
+const { BrowserProvider, ContractFactory, Contract, Transaction, getAddress, getCreateAddress, MaxUint256, formatEther, toQuantity } = require('ethers');
 const { milestoneArtifact } = require('../scripts/compile.cjs');
 const { createGeneration, fields } = require('./generation.cjs');
 const { createOperations } = require('./operations.cjs');
@@ -12,7 +13,9 @@ const { createDrafting } = require('./drafting.cjs');
 const { readSavedGeneration, verifySavedGeneration, latestLocalGenerations } = require('./saved-generation.cjs');
 const { openStateStore } = require('./state-store.cjs');
 const { openLocalChain } = require('./local-chain.cjs');
-const CHAIN_ID = 31337;
+const sepolia = require('./sepolia.cjs');
+const LOCAL_CHAIN_ID = 31337;
+const FAUCET = 'https://cloud.google.com/application/web3/faucet/ethereum/sepolia';
 
 function fail(status, message) { throw Object.assign(new Error(message), { status }); }
 function readMilestones(value) {
@@ -47,17 +50,29 @@ async function createServer(options = {}) {
   } catch (error) { store?.close(); throw error; }
 }
 async function buildServer({ generation: generationOptions, operations: operationsOptions, drafting: draftingOptions,
-  savedGeneration, importLegacy = false, hosted = process.env.ACCORD_HOSTED === '1' }, store) {
+  savedGeneration, importLegacy = false, hosted = process.env.ACCORD_HOSTED === '1',
+  chainMode = process.env.ACCORD_CHAIN === 'sepolia' ? 'sepolia' : 'local', publicChain = {} }, store) {
   const saved = store?.saved;
-  const chain = store ? await openLocalChain(saved?.chain ?? null) : null;
-  const provider = chain?.provider ?? new BrowserProvider(hre.network.provider, undefined, { cacheTimeout: -1 });
-  if (hre.network.name !== 'hardhat' || BigInt(await provider.send('eth_chainId', [])) !== BigInt(CHAIN_ID))
+  // Sepolia: the public test network, two test wallets from .env, every transaction public.
+  const publicSettings = chainMode === 'sepolia' ? publicChain.settings ?? sepolia.readSettings() : null;
+  const publicNet = publicSettings ? await sepolia.connect(publicSettings, { allowChainId: publicChain.allowChainId ?? null }) : null;
+  const chain = !publicNet && store ? await openLocalChain(saved?.chain ?? null) : null;
+  const provider = publicNet?.provider ?? chain?.provider ?? new BrowserProvider(hre.network.provider, undefined, { cacheTimeout: -1 });
+  const CHAIN_ID = publicNet ? publicNet.chainId : LOCAL_CHAIN_ID;
+  if (!publicNet && (hre.network.name !== 'hardhat' || BigInt(await provider.send('eth_chainId', [])) !== BigInt(CHAIN_ID)))
     throw new Error('The local signing backend requires the in-process Hardhat chain (31337)');
-  const client = await provider.getSigner(0), developer = await provider.getSigner(1);
+  if (saved && (saved.network?.chainId ?? LOCAL_CHAIN_ID) !== CHAIN_ID) {
+    publicNet?.close();
+    throw new Error(`The saved data belongs to chain ${saved.network?.chainId ?? LOCAL_CHAIN_ID}, not ${CHAIN_ID}. Use a separate data folder for each network.`);
+  }
+  const client = publicNet ? publicNet.client : await provider.getSigner(0);
+  const developer = publicNet ? publicNet.developer : await provider.getSigner(1);
   const accounts = { clientWallet: await client.getAddress(), developerWallet: await developer.getAddress() };
   const compiled = milestoneArtifact();
   const projects = new Map(saved?.projects), deployments = new Map(saved?.deployments);
   const draftOrigins = new Map(saved?.draftOrigins), recoveredProjectIds = new Set(saved?.recoveredProjectIds);
+  // Sepolia only: a signed transaction saved before broadcast, by project, until it is mined.
+  const pending = new Map(saved?.pending);
   let committedChain = chain?.chainState(), storageFailure = null, closed = false;
   // Chain time follows the wall clock (plus any demo fast-forward), also across restarts, so a
   // review period keeps running while the backend is stopped. Saved with the chain history.
@@ -69,7 +84,7 @@ async function buildServer({ generation: generationOptions, operations: operatio
     if (!store || closed) return;
     if (storageFailure) fail(503, 'Local storage is unavailable. Changes cannot be confirmed.');
     try {
-      store.write({ chain: committedChain, clock: { offsetSeconds: clockOffset }, projects: [...projects], deployments: [...deployments],
+      store.write({ network: { chainId: CHAIN_ID }, chain: committedChain, pending: [...pending], clock: { offsetSeconds: clockOffset }, projects: [...projects], deployments: [...deployments],
         draftOrigins: [...draftOrigins], recoveredProjectIds: [...recoveredProjectIds],
         drafts: drafting.exportState(), generation: generation.exportState() });
     } catch (error) { storageFailure = error; throw error; }
@@ -87,8 +102,12 @@ async function buildServer({ generation: generationOptions, operations: operatio
     if (typeof b.name !== 'string' || !b.name.trim() || b.name.length > 120) fail(400, 'Project name must contain 1–120 characters');
     let a, d;
     try { a = getAddress(b.clientWallet); d = getAddress(b.developerWallet); } catch { fail(400, 'Invalid wallet address'); }
-    if (a !== accounts.clientWallet || d !== accounts.developerWallet) fail(400, 'Use the local demo accounts. External wallets are not supported in this mode.');
-    return { name: b.name.trim(), clientWallet: a, developerWallet: d, ...readMilestones(b.milestones), ...readReview(b) };
+    if (a !== accounts.clientWallet || d !== accounts.developerWallet) fail(400, publicNet ? 'Use the two Sepolia test wallets of this server.'
+      : 'Use the local demo accounts. External wallets are not supported in this mode.');
+    const terms = { name: b.name.trim(), clientWallet: a, developerWallet: d, ...readMilestones(b.milestones), ...readReview(b) };
+    if (publicNet && BigInt(terms.totalAmountWei) > publicSettings.maxTotalWei)
+      fail(400, `This agreement escrows ${formatEther(terms.totalAmountWei)} test ETH; on Sepolia the limit is ${formatEther(publicSettings.maxTotalWei)} (SEPOLIA_MAX_TOTAL_ETH). Use smaller test amounts.`);
+    return terms;
   }
   function newProject(terms, id = randomUUID()) {
     return { schemaVersion: 2, id, ...terms, contractAddress: null, escrowBalanceWei: '0', funded: false,
@@ -159,9 +178,10 @@ async function buildServer({ generation: generationOptions, operations: operatio
   let busy = false;
   const hostnames = new Set(['127.0.0.1', 'localhost']);
   async function latestTime() { return Number((await provider.getBlock('latest')).timestamp); }
-  async function chainTime() { return Math.max(await latestTime(), Math.floor(Date.now() / 1000) + clockOffset); }
+  async function chainTime() { return publicNet ? latestTime() : Math.max(await latestTime(), Math.floor(Date.now() / 1000) + clockOffset); }
   // Every transaction is mined at the current chain time (never before the previous block).
   async function stampNextBlock() {
+    if (publicNet) return; // Sepolia keeps its own clock.
     const next = Math.max(await latestTime() + 1, Math.floor(Date.now() / 1000) + clockOffset);
     await provider.send('evm_setNextBlockTimestamp', [next]);
   }
@@ -171,7 +191,13 @@ async function buildServer({ generation: generationOptions, operations: operatio
   async function snapshot(p) {
     if (!p.contractAddress) return view(p);
     const contract = new Contract(p.contractAddress, deployments.get(p.id).abi, client);
-    const blockTag = await provider.send('eth_blockNumber', []);
+    // Read at a block that includes every recorded transaction; a public endpoint may lag a moment.
+    const floor = Math.max(0, ...p.transactions.map(tx => tx.blockNumber));
+    let blockTag = Number(await provider.send('eth_blockNumber', []));
+    for (let tries = 0; blockTag < floor && tries < 30; tries++) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      blockTag = Number(await provider.send('eth_blockNumber', []));
+    }
     const review = hasReview(p);
     const milestones = await Promise.all(p.milestones.map(async m => ({ ...m,
       amountWei: (await contract.milestoneAmount(m.id, { blockTag })).toString(),
@@ -183,7 +209,7 @@ async function buildServer({ generation: generationOptions, operations: operatio
       clientWallet: await contract.client({ blockTag }), developerWallet: await contract.provider({ blockTag }),
       totalAmountWei: (await contract.totalAmount({ blockTag })).toString(),
       funded: await contract.funded({ blockTag }),
-      escrowBalanceWei: BigInt(await provider.send('eth_getBalance', [p.contractAddress, blockTag])).toString(),
+      escrowBalanceWei: BigInt(await provider.send('eth_getBalance', [p.contractAddress, toQuantity(blockTag)])).toString(),
       ...(review ? { review: { periodSeconds: Number(await contract.reviewPeriod({ blockTag })),
         changeRequestLimit: Number(await contract.changeRequestLimit({ blockTag })), chainTime: await chainTime() } } : {}) };
   }
@@ -193,6 +219,11 @@ async function buildServer({ generation: generationOptions, operations: operatio
   async function transact(p, action, milestoneId) {
     const signer = PROVIDER_ACTIONS.has(action) ? developer : client;
     const c = new Contract(p.contractAddress, deployments.get(p.id).abi, signer);
+    if (publicNet) {
+      const request = action === 'deposit' ? await c.getFunction('deposit').populateTransaction({ value: BigInt(p.totalAmountWei) })
+        : await c.getFunction(action).populateTransaction(milestoneId);
+      return sendPublic(p, { action, ...(milestoneId ? { milestoneId } : {}) }, signer, request);
+    }
     try {
       await stampNextBlock();
       const tx = action === 'deposit' ? await c.deposit({ value: BigInt(p.totalAmountWei) }) : await c[action](milestoneId);
@@ -222,6 +253,14 @@ async function buildServer({ generation: generationOptions, operations: operatio
     persist(); // The signed block and its project record become visible in the same disk write.
   }
   async function deploy(p, artifact, terms, kind, runId, sourceHash) {
+    if (publicNet) {
+      const request = await new ContractFactory(artifact.abi, artifact.bytecode, client)
+        .getDeployTransaction(terms.clientWallet, terms.developerWallet, terms.milestones.map(m => BigInt(m.amountWei)));
+      const receipt = await sendPublic(p, { action: 'deploy', deployment: { kind, runId, chainId: CHAIN_ID, sourceHash,
+        specVersion: terms.specVersion, abi: artifact.abi } }, client, request);
+      if (receipt?.status !== 1) fail(409, 'Deployment was not confirmed');
+      return;
+    }
     try {
       const factory = new ContractFactory(artifact.abi, artifact.bytecode, client);
       await stampNextBlock();
@@ -231,6 +270,72 @@ async function buildServer({ generation: generationOptions, operations: operatio
       await commitReceipt(p, 'deploy', undefined, receipt, { kind, runId, chainId: CHAIN_ID,
         contractAddress: receipt.contractAddress, sourceHash, specVersion: terms.specVersion, abi: artifact.abi });
     } catch (error) { await captureRevert(p, 'deploy', undefined, error); throw error; }
+  }
+  // Sepolia: sign, save, then broadcast, so a restart waits for this exact transaction and never
+  // signs it again; one transaction at a time. Waits up to waitMs for the receipt.
+  const waitMs = publicChain.waitMs ?? 150000;
+  async function sendPublic(p, step, signer, request) {
+    // A call the contract would reject fails here, unsent.
+    const tx = await signer.populateTransaction({ ...request, nonce: await sepolia.nextNonce(provider, signer.address) });
+    const cost = BigInt(tx.gasLimit) * BigInt(tx.maxFeePerGas ?? tx.gasPrice) + BigInt(tx.value ?? 0);
+    const balance = await provider.getBalance(signer.address);
+    if (balance < cost) fail(409, `The ${signer === client ? 'client' : 'provider'} test wallet ${signer.address} has `
+      + `${formatEther(balance)} Sepolia ETH and needs about ${formatEther(cost)}. Add test ETH from a faucet (${FAUCET}). Nothing was sent.`);
+    const raw = await signer.signTransaction(tx), parsed = Transaction.from(raw);
+    pending.set(p.id, { ...step, hash: parsed.hash, nonce: parsed.nonce, from: signer.address, raw, signedAt: new Date().toISOString(),
+      ...(parsed.to === null ? { expectedAddress: getCreateAddress({ from: signer.address, nonce: parsed.nonce }) } : {}) });
+    persist();
+    sepolia.noteNonce(signer.address, parsed.nonce);
+    try { await sepolia.broadcast(provider, raw); }
+    catch (error) {
+      if (!await provider.getTransaction(parsed.hash).catch(() => null)) { pending.delete(p.id); persist(); }
+      throw error;
+    }
+    return settle(p, waitMs);
+  }
+  // Records the project's pending transaction once it is mined. With no wait it only looks.
+  async function settle(p, timeoutMs) {
+    const entry = pending.get(p.id);
+    if (!entry) return null;
+    const receipt = await sepolia.waitForReceipt(provider, entry.hash, timeoutMs);
+    if (!receipt) {
+      if (timeoutMs) fail(409, `Sepolia has not confirmed the transaction yet (${publicNet.txLink(entry.hash)}). `
+        + 'It stays pending and will not be sent twice; this page updates when it is confirmed.');
+      return null;
+    }
+    pending.delete(p.id);
+    if (receipt.status === 1 && entry.action === 'deploy' && receipt.contractAddress !== entry.expectedAddress) {
+      persist();
+      fail(409, 'The deployed address does not match the signed deployment.');
+    }
+    if (receipt.status === 1) {
+      await commitReceipt(p, entry.action, entry.milestoneId, receipt,
+        entry.action === 'deploy' ? { ...entry.deployment, contractAddress: receipt.contractAddress } : undefined);
+      return receipt;
+    }
+    persist();
+    throw Object.assign(new Error('The contract rejected this transaction.'), { code: 'CALL_EXCEPTION', receipt });
+  }
+  // After a restart: a transaction the network lost is sent again as the same signed bytes; one
+  // whose nonce another transaction used is dropped, and the contract is read before any new step.
+  async function resumePending() {
+    for (const [id, entry] of [...pending]) {
+      const p = projects.get(id);
+      if (!p) { pending.delete(id); continue; }
+      if (!await provider.getTransaction(entry.hash).catch(() => null)) {
+        if (await provider.getTransactionCount(entry.from, 'latest') > entry.nonce) { pending.delete(id); continue; }
+        await sepolia.broadcast(provider, entry.raw).catch(() => {});
+      }
+      await settle(p, 0).catch(() => {});
+    }
+  }
+  // The project as the page sees it. On Sepolia it adds the network and any transaction still waiting.
+  async function projectView(p) {
+    if (!publicNet) return snapshot(p);
+    if (pending.has(p.id)) await settle(p, 0).catch(() => {});
+    const entry = pending.get(p.id);
+    return { ...await snapshot(p), network: { chainId: CHAIN_ID, name: 'sepolia', explorer: publicNet.explorer },
+      ...(entry ? { pendingTransaction: { action: entry.action, ...(entry.milestoneId ? { milestoneId: entry.milestoneId } : {}), hash: entry.hash } } : {}) };
   }
   async function body(req, limit = 16384) {
     let data = '';
@@ -263,9 +368,11 @@ async function buildServer({ generation: generationOptions, operations: operatio
         if (hosted && drafting.ownerOf(id) !== owner) fail(404, 'Draft not found.');
         return id;
       };
-      if (req.method === 'GET' && path === '/api/local-accounts') return send(200, { ...accounts, chainId: CHAIN_ID, mode: 'local-chain' });
+      const mode = publicNet ? 'sepolia' : 'local-chain';
+      if (req.method === 'GET' && path === '/api/local-accounts')
+        return send(200, { ...accounts, chainId: CHAIN_ID, mode, ...(publicNet ? { explorer: publicNet.explorer } : {}) });
       if (req.method === 'GET' && path === '/api/drafts/context')
-        return send(200, { clarificationEnabled: drafting.enabled, mode: 'local-chain', ...accounts });
+        return send(200, { clarificationEnabled: drafting.enabled, mode, ...accounts });
       if (req.method === 'GET' && path === '/api/drafts') return send(200, { drafts: drafting.list(hosted ? owner : undefined) });
       if (req.method === 'POST' && path === '/api/drafts') return send(201, drafting.create(await body(req), owner));
       const dr = path.match(/^\/api\/drafts\/([^/]+)(?:\/(messages|confirmation|discard))?$/);
@@ -279,7 +386,7 @@ async function buildServer({ generation: generationOptions, operations: operatio
           const candidate = drafting.confirmationCandidate(id, await body(req));
           if (candidate.projectId) {
             const p = projects.get(candidate.projectId);
-            return send(200, { project: await snapshot(p), agreement: agreement(p) });
+            return send(200, { project: await projectView(p), agreement: agreement(p) });
           }
           const terms = readTerms(candidate.spec);
           const p = { ...newProject(terms), ...(hosted ? { owner } : {}) };
@@ -310,13 +417,13 @@ async function buildServer({ generation: generationOptions, operations: operatio
           if (req.method !== 'POST') fail(405, 'Method not allowed');
           const candidate = generation.deploymentCandidate(p, runId, await body(req));
           const existing = deployments.get(p.id);
-          if (existing?.kind === 'generated' && existing.runId === runId) return send(200, await snapshot(p));
+          if (existing?.kind === 'generated' && existing.runId === runId) return send(200, await projectView(p));
           if (existing) fail(409, 'This project already has a deployed contract');
-          if (busy) fail(409, 'Another transaction is in progress; retry after it completes');
+          if (busy || pending.size) fail(409, 'Another transaction is in progress; retry after it completes');
           busy = true;
           try {
             await deploy(p, candidate.artifact, candidate.spec, 'generated', runId, candidate.artifact.sourceHash);
-            return send(201, await snapshot(p));
+            return send(201, await projectView(p));
           } finally { busy = false; }
         }
         if (runId) {
@@ -329,12 +436,12 @@ async function buildServer({ generation: generationOptions, operations: operatio
           if (sealed(p)) fail(409, 'This project keeps its confirmed source agreement. Start a new draft to change it.');
           const b = await body(req); fields(b, ['expectedSpecVersion', 'draft']);
           fields(b.draft, ['name', 'clientWallet', 'developerWallet', 'milestones']);
-          if (busy) fail(409, 'A transaction is in progress; wait before editing rules');
+          if (busy || pending.size) fail(409, 'A transaction is in progress; wait before editing rules');
           return send(200, agreement(p, generation.replaceTerms(p, readTerms(b.draft), b.expectedSpecVersion)));
         }
         if (resource === 'generation-runs' && req.method === 'POST') {
           const b = await body(req);
-          if (busy) fail(409, 'A transaction is in progress; retry after it completes');
+          if (busy || pending.size) fail(409, 'A transaction is in progress; retry after it completes');
           const started = generation.start(p, b);
           return send(started.replay ? 200 : 202, started.run);
         }
@@ -349,7 +456,8 @@ async function buildServer({ generation: generationOptions, operations: operatio
         fields(b, ['advanceSeconds']);
         if (!Number.isInteger(b.advanceSeconds) || b.advanceSeconds < 1 || b.advanceSeconds > 90 * 86400) fail(400, 'Advance by 1 second to 90 days');
         if (!hasReview(p)) fail(409, 'This agreement has no review period');
-        if (busy) fail(409, 'Another transaction is in progress; retry after it completes');
+        if (publicNet) fail(409, 'On Sepolia the review period runs in real time; it cannot be skipped.');
+        if (busy || pending.size) fail(409, 'Another transaction is in progress; retry after it completes');
         clockOffset += b.advanceSeconds;
         return send(200, await snapshot(p));
       }
@@ -358,7 +466,7 @@ async function buildServer({ generation: generationOptions, operations: operatio
         const p = findProject(known[1]);
         if (req.method !== 'POST') fail(405, 'Method not allowed');
         if (!p.contractAddress) fail(409, 'Deploy the contract first');
-        if (busy) fail(409, 'Another transaction is in progress; retry after it completes');
+        if (busy || pending.size) fail(409, 'Another transaction is in progress; retry after it completes');
         return send(200, operations.planKnown(p, await body(req), deployments.get(p.id), await snapshot(p)));
       }
       const op = path.match(/^\/api\/projects\/([^/]+)\/plans(?:\/([^/]+)\/confirmation)?$/);
@@ -367,7 +475,7 @@ async function buildServer({ generation: generationOptions, operations: operatio
         if (req.method !== 'POST') fail(405, 'Method not allowed');
         const b = await body(req);
         if (!p.contractAddress) fail(409, 'Deploy the contract first');
-        if (busy) fail(409, 'Another transaction is in progress; retry after it completes');
+        if (busy || pending.size) fail(409, 'Another transaction is in progress; retry after it completes');
         if (!op[2]) {
           const { kind, runId, ...deployment } = deployments.get(p.id);
           return send(200, await operations.plan(p, b, deployment, await snapshot(p)));
@@ -385,13 +493,13 @@ async function buildServer({ generation: generationOptions, operations: operatio
           }
           receipt = receipt && { hash: receipt.hash, blockNumber: receipt.blockNumber, status: receipt.status };
           const project = await snapshot(p);
-          return send(200, { report: await operations.report(p, stored, receipt, project), project });
+          return send(200, { report: await operations.report(p, stored, receipt, project), project: await projectView(p) });
         } finally { busy = false; }
       }
       const m = path.match(/^\/api\/projects\/([^/]+)(?:\/actions)?$/);
       if (!m) fail(404, 'Endpoint not found');
       const p = findProject(m[1]);
-      if (req.method === 'GET' && !path.endsWith('/actions')) return send(200, await snapshot(p));
+      if (req.method === 'GET' && !path.endsWith('/actions')) return send(200, await projectView(p));
       if (req.method !== 'POST' || !path.endsWith('/actions')) fail(405, 'Method not allowed');
       const { action, milestoneId } = await body(req);
       if (sealed(p)) fail(409, 'Use validated generation and confirmed operation plans for this agreement');
@@ -399,7 +507,7 @@ async function buildServer({ generation: generationOptions, operations: operatio
       if (!['deploy', 'deposit', 'acceptMilestone'].includes(action)) fail(400, 'Unknown action');
       if (action === 'acceptMilestone' && (!Number.isInteger(milestoneId) || milestoneId < 1 || milestoneId > p.milestones.length)) fail(400, 'Invalid milestone ID');
       if (action !== 'acceptMilestone' && milestoneId !== undefined) fail(400, 'This action does not take a milestone ID');
-      if (busy) fail(409, 'Another transaction is in progress; retry after it completes');
+      if (busy || pending.size) fail(409, 'Another transaction is in progress; retry after it completes');
       busy = true;
       try {
         let receipt;
@@ -411,14 +519,15 @@ async function buildServer({ generation: generationOptions, operations: operatio
           receipt = await transact(p, action, milestoneId);
           if (receipt.status !== 1) fail(409, 'Transaction reverted');
         }
-        return send(200, await snapshot(p));
+        return send(200, await projectView(p));
       } finally { busy = false; }
     } catch (e) {
       send(e.status || (e.code === 'CALL_EXCEPTION' ? 409 : 500), { error: e.status ? e.message : e.code === 'CALL_EXCEPTION' ? 'Contract rejected this action. Check funding, payment order and duplicate payments.' : 'Local chain error; see backend console.' });
       if (!e.status && e.code !== 'CALL_EXCEPTION') console.error(e);
     }
   });
-  server.once('close', () => { closed = true; });
+  server.once('close', () => { closed = true; publicNet?.close(); });
+  if (publicNet) await resumePending();
   persist();
   return server;
 }
@@ -426,10 +535,11 @@ if (require.main === module) {
   const port = Number(process.env.LOCAL_API_PORT ?? 3001);
   Promise.resolve().then(() => {
     const name = process.env.LOCAL_RECOVER_GENERATION;
-    return createServer({ stateDirectory: process.env.LOCAL_STATE_DIR || path.resolve(__dirname, '../data/private/local-demo'),
+    return createServer({ stateDirectory: process.env.LOCAL_STATE_DIR
+      || path.resolve(__dirname, process.env.ACCORD_CHAIN === 'sepolia' ? '../data/private/sepolia-demo' : '../data/private/local-demo'),
       importLegacy: true, ...(name ? { savedGeneration: readSavedGeneration(name) } : {}) });
   }).then(server => server.listen(port, '127.0.0.1', () => {
-    console.log(`Local EVM API: http://127.0.0.1:${server.address().port} — local projects and test-chain receipts saved on disk.`);
+    console.log(`Local API: http://127.0.0.1:${server.address().port} — ${process.env.ACCORD_CHAIN === 'sepolia' ? 'Sepolia test network' : 'local test chain'}; projects and receipts saved on disk.`);
   })).catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 module.exports = { createServer };

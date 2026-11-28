@@ -17,6 +17,7 @@ const FAUCET = 'https://cloud.google.com/application/web3/faucet/ethereum/sepoli
 const USAGE = `Usage:
   npm run sepolia -- setup     add two test wallets to .env and show their balances
   npm run sepolia -- status    show the test wallets and their balances
+  npm run sepolia -- fund-provider   send 0.005 test ETH from the client wallet to the provider wallet for gas
   npm run sepolia -- run       deploy the newest Agent 2 contract that passed its checks, deposit, and pay
       --run <name>             a saved run under artifacts/agent2 instead of the newest
       --reference [--review]   the hand-written reference contract instead (v1, or v2 with --review)
@@ -285,6 +286,19 @@ async function main(argv) {
     if (command === 'setup' || command === 'status') {
       const net = await S.connect(settings);
       try { await balances(net, console.log); } finally { net.close(); }
+      return;
+    }
+    if (command === 'fund-provider') {
+      const net = await S.connect(settings);
+      try {
+        const amount = parseEther('0.005');
+        console.log(`Send ${formatEther(amount)} test ETH from the client test wallet to the provider test wallet (${net.developer.address}) for gas.`);
+        if (!(await askYesNo('Send it?'))) { console.log('Nothing was sent.'); return; }
+        const tx = await net.client.sendTransaction({ to: net.developer.address, value: amount });
+        console.log(`Sent: ${net.txLink(tx.hash)}`);
+        await S.waitForReceipt(net.provider, tx.hash, 10 * 60 * 1000);
+        await balances(net, console.log);
+      } finally { net.close(); }
       return;
     }
     if (command === 'run') {

@@ -1,9 +1,9 @@
-# Sepolia runs
+# Sepolia
 
-`npm run sepolia` takes a contract that passed its checks, deploys it to Sepolia (the public
-Ethereum test network), deposits the escrow and pays each milestone, with every transaction
-confirmed on the public chain. The website keeps using its private local chain; this command is
-how the project produces public, checkable transactions.
+The app can put contracts on Sepolia, Ethereum's public test network, in two ways: the website
+itself (`npm run demo:sepolia`), and a command that runs a saved contract end to end
+(`npm run sepolia -- run`). Both use the same two test wallets from `.env`. Without them the
+website uses its private local chain, as before.
 
 ## One-time setup
 
@@ -18,7 +18,30 @@ how the project produces public, checkable transactions.
    offers to send it a little from the client wallet first.
 4. `npm run sepolia -- status` shows both balances.
 
-## Run
+## The website on Sepolia
+
+```sh
+npm run demo:sepolia
+```
+
+The same app as `npm run demo:live`, but deployment, deposit and every payment are Sepolia
+transactions signed by the two test wallets, with Etherscan links on the project page. Each
+transaction is signed and saved before it is broadcast. If Sepolia takes longer than two and a
+half minutes, the page says so, keeps the transaction pending and refreshes itself until it is
+mined; after a restart the server waits for the same transaction, or re-sends the same signed
+bytes, and never signs it twice. One transaction runs at a time.
+
+- Agreements above `SEPOLIA_MAX_TOTAL_ETH` (default 0.02 test ETH) are refused at confirmation;
+  write small test amounts (for example "0.003 ETH") or raise the limit.
+- The review period runs in real time; the "skip to the end of the review" button only exists on
+  the private chain.
+- The provider wallet signs deliveries and claims, so it needs a little test ETH for gas:
+  `npm run sepolia -- fund-provider` sends it 0.005 from the client wallet.
+- Sepolia projects are kept apart from local ones (`data/private/sepolia-demo`). On the hosted
+  site, set `ACCORD_CHAIN=sepolia` and the three `SEPOLIA_*` variables; its projects go to
+  `<ACCORD_DATA_DIR>/sepolia-state`. All visitors share the two test wallets.
+
+## Run a saved contract from the command line
 
 ```sh
 npm run sepolia -- run --scale 0.001
@@ -56,6 +79,9 @@ skipped, and the contract rejects anything out of order.
 ## Tests
 
 `npm run test:sepolia` runs the same code against a local Hardhat node and a fake Agent 3 model
-on loopback: a full run, a rerun that sends nothing, a signed transaction that never reached the
-network, a nonce taken by another transaction, a v2 run planned by Agent 3, and the refusals.
-No public network and no paid model call is used.
+on loopback. The command: a full run, a rerun that sends nothing, a signed transaction that never
+reached the network, a nonce taken by another transaction, a v2 run planned by Agent 3, and the
+refusals. The website API: public receipts verified after a restart, the spending limit, a slow
+transaction that stays pending and blocks others until mined (also across a restart), and a
+transaction the network dropped, sent again as the same transaction. No public network and no
+paid model call is used.
