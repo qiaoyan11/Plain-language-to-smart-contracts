@@ -76,6 +76,23 @@ test('refuses a missing endpoint or key before anything is sent', async () => {
   await assert.rejects(S.connect(settings({ clientKey: '0x1234' })), /SEPOLIA_CLIENT_KEY is missing or malformed/);
 });
 
+test('an endpoint that refuses the request is reported with its own message and the key hidden', async () => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(403, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ jsonrpc: '2.0', id: 1, error: { code: -32600, message: 'ETH_SEPOLIA is not enabled for this app' } }));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const endpoint = `http://127.0.0.1:${server.address().port}/v2/secretkey123456`;
+  try {
+    await assert.rejects(S.connect(settings({ rpcUrl: endpoint })), error => {
+      assert.match(error.message, /HTTP 403: ETH_SEPOLIA is not enabled for this app/);
+      assert.doesNotMatch(error.message, /secretkey123456/);
+      return true;
+    });
+  } finally { await new Promise(resolve => server.close(resolve)); }
+  await assert.rejects(S.connect(settings({ rpcUrl: endpoint })), /no answer: ECONNREFUSED/);
+});
+
 test('refuses an agreement above the spending limit', async () => {
   await assert.rejects(run({ label: 'too-much', settings: { maxTotalWei: parseEther('0.0005') } }), /above SEPOLIA_MAX_TOTAL_ETH/);
 });

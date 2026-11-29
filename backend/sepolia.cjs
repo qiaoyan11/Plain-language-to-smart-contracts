@@ -60,12 +60,22 @@ function redactor(settings) {
   return text => secrets.reduce((out, secret) => out.split(secret).join('[hidden]'), String(text ?? ''));
 }
 
+// Asks the endpoint for its chain id. A failure says what the endpoint answered (HTTP status and
+// the provider's own message), so a wrong key or a network not enabled for the key is visible.
 async function chainIdAt(url) {
-  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }), signal: AbortSignal.timeout(15000) });
-  const data = await response.json();
-  if (typeof data?.result !== 'string') throw new Error('No chain id');
-  return BigInt(data.result);
+  let response;
+  try {
+    response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }), signal: AbortSignal.timeout(15000) });
+  } catch (error) {
+    throw new Error(`no answer: ${error.cause?.code || error.cause?.message || error.message || 'network error'}`);
+  }
+  const text = await response.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* not JSON; the start of the body is reported */ }
+  if (response.ok && typeof data?.result === 'string') return BigInt(data.result);
+  const message = data?.error?.message || data?.message || text.trim().slice(0, 200);
+  throw new Error(`the endpoint answered HTTP ${response.status}${message ? `: ${message}` : ''}`);
 }
 
 // Opens the network and both wallets. Anything but Sepolia is refused; tests may allow one
@@ -76,7 +86,10 @@ async function connect(settings, { allowChainId = null } = {}) {
     if (!KEY.test(settings[field])) throw new Error(`${name} is missing or malformed in .env. Run: npm run sepolia -- setup`);
   let chainId;
   try { chainId = await chainIdAt(settings.rpcUrl); }
-  catch { throw new Error('Could not reach the endpoint in SEPOLIA_RPC_URL. Check the URL and the network. Nothing was sent.'); }
+  catch (error) {
+    throw new Error(`Could not use the endpoint in SEPOLIA_RPC_URL (${redactor(settings)(error.message)}). `
+      + 'Check that it is a Sepolia URL with your key and that Sepolia is enabled for that key. Nothing was sent.');
+  }
   if (chainId !== SEPOLIA_CHAIN_ID && (allowChainId === null || chainId !== BigInt(allowChainId)))
     throw new Error(`SEPOLIA_RPC_URL points to chain ${chainId}, not Sepolia (11155111). Nothing was sent.`);
   // No response cache: a receipt or nonce read a moment ago may already be out of date.
