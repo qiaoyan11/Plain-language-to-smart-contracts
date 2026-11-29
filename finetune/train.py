@@ -25,7 +25,7 @@ def encode(tokenizer, messages, max_tokens):
     answer_ids = tokenizer(answer, add_special_tokens=False)['input_ids']
     if len(prompt_ids) + len(answer_ids) > max_tokens:
         return None
-    return {'input_ids': prompt_ids + answer_ids, 'labels': [-100] * len(prompt_ids) + answer_ids}
+    return {'input_ids': prompt_ids + answer_ids, 'answer_len': len(answer_ids)}
 
 
 def main():
@@ -41,8 +41,9 @@ def main():
     parser.add_argument('--seed', type=int, default=4011)
     args = parser.parse_args()
 
+    import time
     import torch
-    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+    from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     random.seed(args.seed)
@@ -51,27 +52,32 @@ def main():
     quant = None if args.no_4bit else BitsAndBytesConfig(
         load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16, bnb_4bit_use_double_quant=True)
     model = AutoModelForCausalLM.from_pretrained(args.base, quantization_config=quant, device_map='auto',
-                                                 torch_dtype=torch.bfloat16)
-    if quant:
-        model = prepare_model_for_kbit_training(model)
-    model.gradient_checkpointing_enable()
+                                                 dtype=torch.bfloat16)
+    # Not prepare_model_for_kbit_training: it casts the embedding and lm_head to float32 (about 4.4 GB
+    # instead of 2.2 GB for a 7B model), which leaves too little room on a 16 GB GPU.
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
+    model.enable_input_require_grads()
     model.config.use_cache = False
     model = get_peft_model(model, LoraConfig(
         r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05, task_type='CAUSAL_LM',
         target_modules=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']))
     model.print_trainable_parameters()
+    print(flush=True)
 
     sets = {}
     for name in ('train', 'valid'):
         rows = [encode(tokenizer, m, args.max_tokens) for m in load(name + '.jsonl')]
         sets[name] = [r for r in rows if r]
         print(f'{name}: {len(sets[name])} examples used, {len(rows) - len(sets[name])} too long, '
-              f'longest {max(len(r["input_ids"]) for r in sets[name])} tokens')
+              f'longest {max(len(r["input_ids"]) for r in sets[name])} tokens', flush=True)
 
     def loss_of(row):
+        """Mean cross-entropy over the answer tokens. Logits are computed only for the positions that
+        predict the answer: full-vocabulary logits for a 6k-token prompt need several GB."""
         ids = torch.tensor([row['input_ids']], device=model.device)
-        labels = torch.tensor([row['labels']], device=model.device)
-        return model(input_ids=ids, labels=labels).loss
+        n = row['answer_len']
+        logits = model(input_ids=ids, logits_to_keep=n + 1).logits[0, :-1].float()
+        return torch.nn.functional.cross_entropy(logits, ids[0, -n:])
 
     def valid_loss():
         model.eval()
@@ -87,10 +93,12 @@ def main():
     out = Path(args.out)
     log, best, step = [], None, 0
     model.train()
-    print(f'valid loss before training: {valid_loss():.4f}')
+    started = time.monotonic()
+    print(f'valid loss before training: {valid_loss():.4f} ({time.monotonic() - started:.0f}s)', flush=True)
     for epoch in range(args.epochs):
         order = random.sample(sets['train'], len(sets['train']))
         running = 0.0
+        started = time.monotonic()
         for i, row in enumerate(order, 1):
             loss = loss_of(row)
             (loss / args.accumulate).backward()
@@ -101,7 +109,10 @@ def main():
                 scheduler.step()
                 optimizer.zero_grad()
                 step += 1
-        entry = {'epoch': epoch + 1, 'trainLoss': round(running / len(order), 4), 'validLoss': round(valid_loss(), 4)}
+                print(f'epoch {epoch + 1} step {step}/{total} examples {i}/{len(order)} '
+                      f'mean train loss {running / i:.4f} {time.monotonic() - started:.0f}s', flush=True)
+        entry = {'epoch': epoch + 1, 'trainLoss': round(running / len(order), 4), 'validLoss': round(valid_loss(), 4),
+                 'seconds': round(time.monotonic() - started), 'peakGpuGB': round(torch.cuda.max_memory_allocated() / 2**30, 2)}
         log.append(entry)
         print(entry, flush=True)
         if best is None or entry['validLoss'] < best:  # keep the epoch with the lowest validation loss

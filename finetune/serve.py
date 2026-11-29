@@ -29,7 +29,7 @@ def main():
     quant = None if args.no_4bit else BitsAndBytesConfig(
         load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16, bnb_4bit_use_double_quant=True)
     model = AutoModelForCausalLM.from_pretrained(args.base, quantization_config=quant, device_map='auto',
-                                                 torch_dtype=torch.bfloat16)
+                                                 dtype=torch.bfloat16)
     if args.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, args.adapter)

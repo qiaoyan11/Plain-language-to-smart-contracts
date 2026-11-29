@@ -1,0 +1,1337 @@
+{
+ "label": "ft-7b",
+ "model": "coder-ft",
+ "maxRepairs": 3,
+ "summary": {
+  "all": {
+   "specifications": 30,
+   "sourceReturned": 1.0,
+   "firstAttemptValidated": 0.8667,
+   "firstAttempt_compilation": 0.9667,
+   "firstAttempt_staticAnalysis": 0.9667,
+   "firstAttempt_clauseTests": 0.8667,
+   "finalValidated": 0.8667,
+   "slitherFindingsFirst": 85,
+   "slitherFindingsFinal": 85,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.4,
+   "meanSeconds": 102.1
+  },
+  "v1": {
+   "specifications": 15,
+   "sourceReturned": 1.0,
+   "firstAttemptValidated": 1.0,
+   "firstAttempt_compilation": 1.0,
+   "firstAttempt_staticAnalysis": 1.0,
+   "firstAttempt_clauseTests": 1.0,
+   "finalValidated": 1.0,
+   "slitherFindingsFirst": 15,
+   "slitherFindingsFinal": 15,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.0,
+   "meanSeconds": 48.0
+  },
+  "v2": {
+   "specifications": 15,
+   "sourceReturned": 1.0,
+   "firstAttemptValidated": 0.7333,
+   "firstAttempt_compilation": 0.9333,
+   "firstAttempt_staticAnalysis": 0.9333,
+   "firstAttempt_clauseTests": 0.7333,
+   "finalValidated": 0.7333,
+   "slitherFindingsFirst": 70,
+   "slitherFindingsFinal": 70,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.8,
+   "meanSeconds": 156.2
+  }
+ },
+ "results": [
+  {
+   "specId": "ft-test-v1-001",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 876,
+    "output_tokens": 918,
+    "total_tokens": 1794
+   },
+   "seconds": 50.6
+  },
+  {
+   "specId": "ft-test-v1-002",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 948,
+    "output_tokens": 912,
+    "total_tokens": 1860
+   },
+   "seconds": 48.3
+  },
+  {
+   "specId": "ft-test-v1-003",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1017,
+    "output_tokens": 913,
+    "total_tokens": 1930
+   },
+   "seconds": 47.8
+  },
+  {
+   "specId": "ft-test-v1-004",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 965,
+    "output_tokens": 920,
+    "total_tokens": 1885
+   },
+   "seconds": 47.8
+  },
+  {
+   "specId": "ft-test-v1-005",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 912,
+    "total_tokens": 1833
+   },
+   "seconds": 47.8
+  },
+  {
+   "specId": "ft-test-v1-006",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 979,
+    "output_tokens": 904,
+    "total_tokens": 1883
+   },
+   "seconds": 48.1
+  },
+  {
+   "specId": "ft-test-v1-007",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 978,
+    "output_tokens": 905,
+    "total_tokens": 1883
+   },
+   "seconds": 48.6
+  },
+  {
+   "specId": "ft-test-v1-008",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 953,
+    "output_tokens": 920,
+    "total_tokens": 1873
+   },
+   "seconds": 47.9
+  },
+  {
+   "specId": "ft-test-v1-009",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 915,
+    "output_tokens": 912,
+    "total_tokens": 1827
+   },
+   "seconds": 48.0
+  },
+  {
+   "specId": "ft-test-v1-010",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 886,
+    "output_tokens": 920,
+    "total_tokens": 1806
+   },
+   "seconds": 47.7
+  },
+  {
+   "specId": "ft-test-v1-011",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1014,
+    "output_tokens": 912,
+    "total_tokens": 1926
+   },
+   "seconds": 47.3
+  },
+  {
+   "specId": "ft-test-v1-012",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 946,
+    "output_tokens": 920,
+    "total_tokens": 1866
+   },
+   "seconds": 47.5
+  },
+  {
+   "specId": "ft-test-v1-013",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1041,
+    "output_tokens": 912,
+    "total_tokens": 1953
+   },
+   "seconds": 46.6
+  },
+  {
+   "specId": "ft-test-v1-014",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 950,
+    "output_tokens": 920,
+    "total_tokens": 1870
+   },
+   "seconds": 47.5
+  },
+  {
+   "specId": "ft-test-v1-015",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 963,
+    "output_tokens": 912,
+    "total_tokens": 1875
+   },
+   "seconds": 48.0
+  },
+  {
+   "specId": "ft-test-v2-001",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 1662,
+    "total_tokens": 3353
+   },
+   "seconds": 89.7
+  },
+  {
+   "specId": "ft-test-v2-002",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1618,
+    "output_tokens": 1709,
+    "total_tokens": 3327
+   },
+   "seconds": 91.0
+  },
+  {
+   "specId": "ft-test-v2-003",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1728,
+    "output_tokens": 1723,
+    "total_tokens": 3451
+   },
+   "seconds": 90.8
+  },
+  {
+   "specId": "ft-test-v2-004",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1771,
+    "output_tokens": 1709,
+    "total_tokens": 3480
+   },
+   "seconds": 86.6
+  },
+  {
+   "specId": "ft-test-v2-005",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 32670,
+    "output_tokens": 6784,
+    "total_tokens": 39454
+   },
+   "seconds": 342.0
+  },
+  {
+   "specId": "ft-test-v2-006",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 1709,
+    "total_tokens": 3322
+   },
+   "seconds": 87.7
+  },
+  {
+   "specId": "ft-test-v2-007",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1728,
+    "output_tokens": 1730,
+    "total_tokens": 3458
+   },
+   "seconds": 88.0
+  },
+  {
+   "specId": "ft-test-v2-008",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1690,
+    "output_tokens": 1758,
+    "total_tokens": 3448
+   },
+   "seconds": 91.7
+  },
+  {
+   "specId": "ft-test-v2-009",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 12110,
+    "output_tokens": 6536,
+    "total_tokens": 18646
+   },
+   "seconds": 323.7
+  },
+  {
+   "specId": "ft-test-v2-010",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 32678,
+    "output_tokens": 6816,
+    "total_tokens": 39494
+   },
+   "seconds": 347.5
+  },
+  {
+   "specId": "ft-test-v2-011",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 1707,
+    "total_tokens": 3398
+   },
+   "seconds": 88.2
+  },
+  {
+   "specId": "ft-test-v2-012",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1720,
+    "output_tokens": 1668,
+    "total_tokens": 3388
+   },
+   "seconds": 89.4
+  },
+  {
+   "specId": "ft-test-v2-013",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "failed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "clauseTests:CLAUSE_ACCESS_ACCEPT",
+      "clauseTests:CLAUSE_ACCESS_DEPOSIT",
+      "clauseTests:CLAUSE_DEPOSIT_EXACT",
+      "clauseTests:CLAUSE_DEPOSIT_ONCE",
+      "clauseTests:CLAUSE_FLOW_1",
+      "clauseTests:CLAUSE_FLOW_2",
+      "clauseTests:CLAUSE_FLOW_3",
+      "clauseTests:CLAUSE_FLOW_5",
+      "clauseTests:CLAUSE_FLOW_SPEC",
+      "clauseTests:CLAUSE_ID_OUT_OF_RANGE",
+      "clauseTests:CLAUSE_ORDER_REPEAT",
+      "clauseTests:CLAUSE_ORDER_SKIP",
+      "clauseTests:CLAUSE_RECIPIENT_CONTRACT_RECEIVES",
+      "clauseTests:CLAUSE_RECIPIENT_REENTRY",
+      "clauseTests:CLAUSE_RECIPIENT_REJECT_ROLLBACK",
+      "clauseTests:CLAUSE_REVIEW_ACCESS",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_RESTART",
+      "clauseTests:CLAUSE_REVIEW_CHANGES_TOO_LATE",
+      "clauseTests:CLAUSE_REVIEW_CHANGE_LIMIT",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_AFTER_PERIOD",
+      "clauseTests:CLAUSE_REVIEW_CLAIM_NEEDS_DELIVERY",
+      "clauseTests:CLAUSE_REVIEW_CLIENT_APPROVES",
+      "clauseTests:CLAUSE_REVIEW_CONSTANTS",
+      "clauseTests:CLAUSE_REVIEW_ORDER",
+      "clauseTests:CLAUSE_REVIEW_RECIPIENT_REJECTS",
+      "clauseTests:CLAUSE_REVIEW_REENTRY",
+      "clauseTests:CLAUSE_REVIEW_UNFUNDED",
+      "clauseTests:CLAUSE_UNFUNDED_ACCEPT",
+      "clauseTests:CLAUSE_UNFUNDED_FORCED_ETH"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 32427,
+    "output_tokens": 6728,
+    "total_tokens": 39155
+   },
+   "seconds": 347.4
+  },
+  {
+   "specId": "ft-test-v2-014",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1614,
+    "output_tokens": 1708,
+    "total_tokens": 3322
+   },
+   "seconds": 90.4
+  },
+  {
+   "specId": "ft-test-v2-015",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1695,
+    "output_tokens": 1670,
+    "total_tokens": 3365
+   },
+   "seconds": 89.5
+  }
+ ]
+}
