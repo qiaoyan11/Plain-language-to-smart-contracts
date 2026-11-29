@@ -261,19 +261,10 @@ async function runEscrow({ settings, contract, agent3 = false, yes = false, labe
   } finally { net.close(); }
 }
 
-// Balances at a given block (default latest). A public endpoint can answer from a node a block
-// behind, so a read at a block it does not have yet is retried briefly.
+// Balances at a given block (default latest); a node a block behind is waited for.
 async function balances(net, log, blockTag = 'latest') {
-  let client, provider;
-  for (let attempt = 0; ; attempt++) {
-    try {
-      [client, provider] = await Promise.all([net.client, net.developer].map(w => net.provider.getBalance(w.address, blockTag)));
-      break;
-    } catch (error) {
-      if (attempt >= 5) throw error;
-      await new Promise(resolve => setTimeout(resolve, net.provider.pollingInterval));
-    }
-  }
+  const [client, provider] = await S.retryLagging(() =>
+    Promise.all([net.client, net.developer].map(w => net.provider.getBalance(w.address, blockTag))));
   log(`Client test wallet:   ${net.client.address}  ${formatEther(client)} test ETH`);
   log(`Provider test wallet: ${net.developer.address}  ${formatEther(provider)} test ETH`);
   if (client < parseEther('0.02')) log(`The client wallet needs Sepolia ETH (about 0.02 or more). Faucet: ${FAUCET}`);

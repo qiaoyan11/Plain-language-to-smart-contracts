@@ -203,6 +203,17 @@ test('setup adds two different test wallets to .env once and keeps other setting
   assert.throws(() => S.createWallets(S.readSettings({ env: {}, envFile })), /not a 32-byte hex key/);
 });
 
+test('a read answered by a node a block behind is repeated; other errors are not', async () => {
+  let calls = 0;
+  const lagging = Object.assign(new Error('could not coalesce error'), { error: { code: -32602, message: 'Unknown block number' } });
+  assert.equal(await S.retryLagging(async () => { if (++calls < 3) throw lagging; return 'read'; }, { waitMs: 1 }), 'read');
+  assert.equal(calls, 3);
+  calls = 0;
+  await assert.rejects(S.retryLagging(async () => { calls++; throw new Error('execution reverted'); }, { waitMs: 1 }), /execution reverted/);
+  assert.equal(calls, 1);
+  await assert.rejects(S.retryLagging(async () => { throw lagging; }, { tries: 2, waitMs: 1 }), /could not coalesce/);
+});
+
 test('error text never shows the endpoint or a key', () => {
   const secret = settings({ rpcUrl: 'https://eth-sepolia.example/v2/abcdef123456' });
   const redact = S.redactor(secret);

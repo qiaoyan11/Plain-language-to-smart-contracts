@@ -193,28 +193,30 @@ async function buildServer({ generation: generationOptions, operations: operatio
   const hasReview = p => Boolean(deployments.get(p.id)?.abi?.some(item => item.type === 'function' && item.name === 'claimMilestone'));
   async function snapshot(p) {
     if (!p.contractAddress) return view(p);
-    const contract = new Contract(p.contractAddress, deployments.get(p.id).abi, client);
-    // Read at a block that includes every recorded transaction; a public endpoint may lag a moment.
-    const floor = Math.max(0, ...p.transactions.map(tx => tx.blockNumber));
-    let blockTag = Number(await provider.send('eth_blockNumber', []));
-    for (let tries = 0; blockTag < floor && tries < 30; tries++) {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      blockTag = Number(await provider.send('eth_blockNumber', []));
-    }
-    const review = hasReview(p);
-    const milestones = await Promise.all(p.milestones.map(async m => ({ ...m,
-      amountWei: (await contract.milestoneAmount(m.id, { blockTag })).toString(),
-      paid: await contract.isPaid(m.id, { blockTag }),
-      ...(review ? { deliveredAt: Number(await contract.deliveredAt(m.id, { blockTag })),
-        changeRequests: Number(await contract.changeRequests(m.id, { blockTag })) } : {})
-    })));
-    return { ...view(p), milestones,
-      clientWallet: await contract.client({ blockTag }), developerWallet: await contract.provider({ blockTag }),
-      totalAmountWei: (await contract.totalAmount({ blockTag })).toString(),
-      funded: await contract.funded({ blockTag }),
-      escrowBalanceWei: BigInt(await provider.send('eth_getBalance', [p.contractAddress, toQuantity(blockTag)])).toString(),
-      ...(review ? { review: { periodSeconds: Number(await contract.reviewPeriod({ blockTag })),
-        changeRequestLimit: Number(await contract.changeRequestLimit({ blockTag })), chainTime: await chainTime() } } : {}) };
+    return sepolia.retryLagging(async () => {
+      const contract = new Contract(p.contractAddress, deployments.get(p.id).abi, client);
+      // Read at a block that includes every recorded transaction; a public endpoint may lag a moment.
+      const floor = Math.max(0, ...p.transactions.map(tx => tx.blockNumber));
+      let blockTag = Number(await provider.send('eth_blockNumber', []));
+      for (let tries = 0; blockTag < floor && tries < 30; tries++) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        blockTag = Number(await provider.send('eth_blockNumber', []));
+      }
+      const review = hasReview(p);
+      const milestones = await Promise.all(p.milestones.map(async m => ({ ...m,
+        amountWei: (await contract.milestoneAmount(m.id, { blockTag })).toString(),
+        paid: await contract.isPaid(m.id, { blockTag }),
+        ...(review ? { deliveredAt: Number(await contract.deliveredAt(m.id, { blockTag })),
+          changeRequests: Number(await contract.changeRequests(m.id, { blockTag })) } : {})
+      })));
+      return { ...view(p), milestones,
+        clientWallet: await contract.client({ blockTag }), developerWallet: await contract.provider({ blockTag }),
+        totalAmountWei: (await contract.totalAmount({ blockTag })).toString(),
+        funded: await contract.funded({ blockTag }),
+        escrowBalanceWei: BigInt(await provider.send('eth_getBalance', [p.contractAddress, toQuantity(blockTag)])).toString(),
+        ...(review ? { review: { periodSeconds: Number(await contract.reviewPeriod({ blockTag })),
+          changeRequestLimit: Number(await contract.changeRequestLimit({ blockTag })), chainTime: await chainTime() } } : {}) };
+    });
   }
   // Sends one state-changing call and returns its receipt. The client signs deposits, approvals
   // and change requests; the provider signs v2 deliveries and claims (both local test accounts).
@@ -525,7 +527,7 @@ async function buildServer({ generation: generationOptions, operations: operatio
         return send(200, await projectView(p));
       } finally { busy = false; }
     } catch (e) {
-      send(e.status || (e.code === 'CALL_EXCEPTION' ? 409 : 500), { error: e.status ? e.message : e.code === 'CALL_EXCEPTION' ? 'Contract rejected this action. Check funding, payment order and duplicate payments.' : 'Local chain error; see backend console.' });
+      send(e.status || (e.code === 'CALL_EXCEPTION' ? 409 : 500), { error: e.status ? e.message : e.code === 'CALL_EXCEPTION' ? 'Contract rejected this action. Check funding, payment order and duplicate payments.' : (publicNet ? 'Sepolia endpoint error; see backend console.' : 'Local chain error; see backend console.') });
       if (!e.status && e.code !== 'CALL_EXCEPTION') console.error(e);
     }
   });
