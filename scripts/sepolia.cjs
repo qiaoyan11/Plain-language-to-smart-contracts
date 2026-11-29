@@ -261,8 +261,19 @@ async function runEscrow({ settings, contract, agent3 = false, yes = false, labe
   } finally { net.close(); }
 }
 
-async function balances(net, log) {
-  const [client, provider] = await Promise.all([net.client, net.developer].map(w => net.provider.getBalance(w.address)));
+// Balances at a given block (default latest). A public endpoint can answer from a node a block
+// behind, so a read at a block it does not have yet is retried briefly.
+async function balances(net, log, blockTag = 'latest') {
+  let client, provider;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      [client, provider] = await Promise.all([net.client, net.developer].map(w => net.provider.getBalance(w.address, blockTag)));
+      break;
+    } catch (error) {
+      if (attempt >= 5) throw error;
+      await new Promise(resolve => setTimeout(resolve, net.provider.pollingInterval));
+    }
+  }
   log(`Client test wallet:   ${net.client.address}  ${formatEther(client)} test ETH`);
   log(`Provider test wallet: ${net.developer.address}  ${formatEther(provider)} test ETH`);
   if (client < parseEther('0.02')) log(`The client wallet needs Sepolia ETH (about 0.02 or more). Faucet: ${FAUCET}`);
@@ -296,8 +307,11 @@ async function main(argv) {
         if (!(await askYesNo('Send it?'))) { console.log('Nothing was sent.'); return; }
         const tx = await net.client.sendTransaction({ to: net.developer.address, value: amount });
         console.log(`Sent: ${net.txLink(tx.hash)}`);
-        await S.waitForReceipt(net.provider, tx.hash, 10 * 60 * 1000);
-        await balances(net, console.log);
+        const receipt = await S.waitForReceipt(net.provider, tx.hash, 10 * 60 * 1000);
+        if (!receipt) { console.log('Not confirmed yet. Check the link above, then run: npm run sepolia -- status'); return; }
+        if (receipt.status !== 1) { console.log('The transfer failed on chain; nothing was moved.'); process.exitCode = 1; return; }
+        console.log(`Confirmed in block ${receipt.blockNumber}.`);
+        await balances(net, console.log, receipt.blockNumber);
       } finally { net.close(); }
       return;
     }
