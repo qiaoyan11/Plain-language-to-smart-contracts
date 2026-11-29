@@ -135,7 +135,10 @@ async function buildServer({ generation: generationOptions, operations: operatio
           throw new Error('Saved transaction could not be verified on the restored local chain.');
       }
     }
-  } else if (savedGeneration !== undefined || importLegacy) {
+  } else if (publicNet && savedGeneration !== undefined) {
+    throw new Error('LOCAL_RECOVER_GENERATION works only on the local test chain, not on Sepolia.');
+  } else if (!publicNet && (savedGeneration !== undefined || importLegacy)) {
+    // Earlier local Agent 2 runs are imported only onto a fresh local chain; Sepolia starts empty.
     if (BigInt(await provider.send('eth_blockNumber', [])) !== 0n)
       throw new Error('A saved generation can only be restored on a fresh local chain.');
     if (savedGeneration !== undefined) importGeneration(savedGeneration);

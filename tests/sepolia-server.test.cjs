@@ -29,7 +29,9 @@ function startNode() {
 }
 
 async function withAPI(dir, options, run) {
-  const server = await createServer({ stateDirectory: dir, chainMode: 'sepolia', publicChain: { allowChainId: 31337, waitMs: 4000,
+  // importLegacy as in `npm run demo:sepolia`: on Sepolia it must be skipped, not fail.
+  const server = await createServer({ stateDirectory: dir, chainMode: 'sepolia', importLegacy: true, ...options.server,
+    publicChain: { allowChainId: 31337, waitMs: 4000,
     settings: { rpcUrl: url, clientKey: keys[0], providerKey: keys[1], maxTotalWei: parseEther('1'), pollingMs: 50, ...options.settings },
     ...options.publicChain } });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -73,6 +75,19 @@ test('Sepolia mode: deploy, deposit and pay with public receipts; a restart veri
     const view = (await call(`/projects/${id}`)).body;
     assert.deepEqual(view.milestones.map(m => m.paid), [true, true]);
   });
+});
+
+test('Sepolia mode: starts on a chain with history; recovering a saved local generation is refused', async () => {
+  const chain = new JsonRpcProvider(url);
+  await chain.send('evm_mine', []);
+  chain.destroy();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sepolia-api-'));
+  await withAPI(dir, {}, async call => {
+    assert.equal((await call('/local-accounts')).body.mode, 'sepolia');
+    assert.deepEqual((await call('/projects')).body.projects, []);
+  });
+  await assert.rejects(withAPI(fs.mkdtempSync(path.join(os.tmpdir(), 'sepolia-api-')), { server: { savedGeneration: {} } }, async () => {}),
+    /works only on the local test chain/);
 });
 
 test('Sepolia mode: amounts above the limit are refused', async () => {
