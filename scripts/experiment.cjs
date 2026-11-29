@@ -9,7 +9,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawn, execFileSync } = require('node:child_process');
 const { randomUUID } = require('node:crypto');
-const { loadCases, caseSpec, checkFrozen, sha256, ROOT } = require('./lib/cases.cjs');
+const { loadCases, caseSpec, checkFrozen, checkPrompts, sha256, ROOT } = require('./lib/cases.cjs');
 
 const DEFAULT_MODEL = 'gpt-5.4-mini-2026-03-17';
 const SETTINGS = ['A', 'B', 'C'];
@@ -136,13 +136,16 @@ async function run(flags) {
     if (!frozen.frozen) throw new Error('The final split is not frozen. Run npm run cases:freeze first (or pass --allow-unfrozen for a trial).');
     if (frozen.problems.length) throw new Error(`The final split changed after the freeze: ${frozen.problems.join('; ')}`);
   }
+  const prompts = checkPrompts();
+  if (prompts.problems.length && !flags['allow-unfrozen'])
+    throw new Error(`The agent prompts changed after the freeze: ${prompts.problems.join('; ')}`);
   const local = Boolean(process.env.AGENT2_BASE_URL);
   const model = local ? process.env.AGENT2_MODEL : DEFAULT_MODEL;
   if (!model) throw new Error('Set AGENT2_MODEL to the model served at AGENT2_BASE_URL.');
   const scoring = flags['no-scoring'] ? null : require('../scoring/harness.cjs');
   const scoringOn = Boolean(scoring?.available());
   const config = { name: flags.name, split: flags.split, settings, runs, maxRepairs, model, modelLabel: flags['model-label'] ?? model,
-    servedLocally: local, frozen: frozen.frozen ? { version: frozen.version, frozenAt: frozen.frozenAt, intact: !frozen.problems.length } : null,
+    servedLocally: local, promptsFrozen: prompts.frozen ? { frozenAt: prompts.frozenAt, intact: !prompts.problems.length } : null, frozen: frozen.frozen ? { version: frozen.version, frozenAt: frozen.frozenAt, intact: !frozen.problems.length } : null,
     cases: cases.map(c => ({ id: c.id, origin: c.origin.kind, hash: sha256(JSON.stringify(c.gold) + c.currency) })),
     scoringSuite: scoringOn ? scoring.suiteVersion() : null };
   const dir = dirOf(flags.name), configFile = path.join(dir, 'config.json'), resultsFile = path.join(dir, 'results.jsonl');

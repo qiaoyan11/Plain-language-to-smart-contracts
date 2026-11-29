@@ -149,5 +149,23 @@ function checkFrozen(cases, dir = CASES) {
   return { frozen: true, version: frozen.version, frozenAt: frozen.frozenAt, problems };
 }
 
-module.exports = { ROOT, CASES, loadCases, checkCase, similarity, crossSplitDuplicates, toWei, caseSpec, freezeHashes,
+// The prompts the agents send, frozen for the experiments: any later change is visible.
+const PROMPT_FILES = ['agent1/prompts.py', 'agent2/prompts.py', 'agent3/prompts.py'];
+const PROMPTS_FROZEN = path.join(ROOT, 'experiments', 'PROMPTS_FROZEN.json');
+function promptHashes() { return Object.fromEntries(PROMPT_FILES.map(f => [f, sha256(fs.readFileSync(path.join(ROOT, f)))])); }
+function checkPrompts() {
+  if (!fs.existsSync(PROMPTS_FROZEN)) return { frozen: false, problems: [] };
+  const frozen = JSON.parse(fs.readFileSync(PROMPTS_FROZEN, 'utf8')), now = promptHashes();
+  const problems = Object.entries(frozen.files).filter(([f, h]) => now[f] !== h).map(([f]) => `${f} changed after the prompt freeze`);
+  return { frozen: true, frozenAt: frozen.frozenAt, problems };
+}
+function freezePrompts() {
+  if (fs.existsSync(PROMPTS_FROZEN)) throw new Error('The prompts are already frozen (experiments/PROMPTS_FROZEN.json).');
+  const record = { frozenAt: new Date().toISOString(), files: promptHashes() };
+  fs.mkdirSync(path.dirname(PROMPTS_FROZEN), { recursive: true });
+  fs.writeFileSync(PROMPTS_FROZEN, JSON.stringify(record, null, 2) + '\n');
+  return record;
+}
+
+module.exports = { ROOT, CASES, loadCases, checkPrompts, freezePrompts, checkCase, similarity, crossSplitDuplicates, toWei, caseSpec, freezeHashes,
   checkFrozen, readRates, sha256 };

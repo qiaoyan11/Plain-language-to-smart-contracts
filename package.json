@@ -23,6 +23,7 @@
     "eval:agent1": "node scripts/eval-agent1.cjs",
     "cases:check": "node scripts/check-cases.cjs",
     "cases:freeze": "node scripts/check-cases.cjs freeze",
+    "prompts:freeze": "node scripts/check-cases.cjs freeze-prompts",
     "experiment": "node scripts/experiment.cjs",
     "eval:cases": "node scripts/eval-cases.cjs",
     "scoring:check": "node scoring/check.cjs",

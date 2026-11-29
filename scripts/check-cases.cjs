@@ -4,9 +4,14 @@
 //   npm run cases:freeze -- --version eval-v1 record hashes of the final cases (data/cases/FROZEN.json)
 const fs = require('node:fs');
 const path = require('node:path');
-const { CASES, loadCases, crossSplitDuplicates, freezeHashes, checkFrozen } = require('./lib/cases.cjs');
+const { CASES, loadCases, crossSplitDuplicates, freezeHashes, checkFrozen, checkPrompts, freezePrompts } = require('./lib/cases.cjs');
 
 function main(argv) {
+  if (argv[0] === 'freeze-prompts') {
+    const record = freezePrompts();
+    console.log(`Froze ${Object.keys(record.files).join(', ')} at ${record.frozenAt}. Commit experiments/PROMPTS_FROZEN.json.`);
+    return;
+  }
   const freeze = argv[0] === 'freeze';
   const { cases, report } = loadCases();
   let failed = false;
@@ -28,6 +33,10 @@ function main(argv) {
     for (const p of frozen.problems) console.log(`  - ${p}`);
     if (frozen.problems.length) failed = true;
   } else console.log('The final split is not frozen yet.');
+  const prompts = checkPrompts();
+  console.log(prompts.frozen ? `Prompts frozen ${prompts.frozenAt}: ${prompts.problems.length ? 'CHANGED' : 'unchanged'}` : 'The prompts are not frozen.');
+  for (const p of prompts.problems) console.log(`  - ${p}`);
+  if (prompts.problems.length) failed = true;
 
   if (freeze) {
     const version = argv[argv.indexOf('--version') + 1];
