@@ -571,13 +571,14 @@ def named_amounts(message):
     return tokens
 
 
-def complete_schedule(message, rows, milestones, row_units, total, disputed):
+def complete_schedule(message, rows, milestones, row_units, total, disputed, model_total=None):
     """Amount fields settled by one message that states every milestone amount in ETH or wei.
 
-    The total is settled too when the same message states it as the sum, or when the amounts
-    add up to the agreed total. Percentages always add up to the total, so they settle only
-    when the message also states that total. A message that also names another candidate
-    amount, or whose amounts the model disputes this turn, settles nothing.
+    The total is settled too when the same message states it as the sum, when the amounts
+    add up to the agreed total, or when the message states no total and the model's own total
+    is exactly their sum. Percentages always add up to the total, so they settle only when the
+    message also states that total. A message that also names another candidate amount, or
+    whose amounts the model disputes this turn, settles nothing.
     """
     if not rows or not all(m['amountWei'] for m in milestones):
         return set()
@@ -596,7 +597,10 @@ def complete_schedule(message, rows, milestones, row_units, total, disputed):
         allowed.add(('wei', Fraction(int(milestone['amountWei']))))
     calculated = str(sum(int(m['amountWei']) for m in milestones))
     # A total written in another currency may differ from the sum by the 6-decimal rounding.
-    slack = currency.STEP * len(milestones)
+    # With ETH or wei only there is no rounding, so a small milestone is never taken for the total.
+    fiat = any(converted(row['amount']) for row in rows) or any(
+        currency.parse(found[0].strip()) for found in re.finditer(currency.AMOUNT_TEXT, message, re.I))
+    slack = currency.STEP * len(milestones) if fiat else 0
     close = lambda token: token and token[0] == 'wei' and abs(token[1] - int(calculated)) <= slack
     allowed.add(('wei', Fraction(int(calculated))))
     # "1 ETH = 1,000 USD" is an exchange rate, not a candidate amount.
@@ -610,6 +614,12 @@ def complete_schedule(message, rows, milestones, row_units, total, disputed):
     if calculated in stated:
         return fields | {'totalAmountWei'}
     if absolute and total == calculated:
+        return fields | {'totalAmountWei'}
+    # "Milestone 1: 0.002 ETH. Milestone 2: 0.003 ETH" with no total: the model may add them up
+    # ("0.005 ETH"). That figure is not in the message, but the message names no other amount.
+    summed = (isinstance(model_total, str) and AMOUNT.fullmatch(model_total.strip()) is not None
+              and amount_token(model_total) == ('wei', Fraction(int(calculated))))
+    if absolute and total is None and summed:
         return fields | {'totalAmountWei'}
     return fields if absolute else set()
 
@@ -856,7 +866,7 @@ def reconcile(payload, extractor):
                 and value_of(row['amount'], current_sources, set(), total, row_units[index - 1]) == milestone['amountWei']):
             deterministic.add(f'milestones.{index}.amountWei')
     disputed = {canonical_field(q['field']) for q in terms['questions'] if q.get('kind') != 'missing'}
-    restated = complete_schedule(payload['message'], rows, milestones, row_units, total, disputed)
+    restated = complete_schedule(payload['message'], rows, milestones, row_units, total, disputed, total_quote)
     if restated:
         # The newest message states the whole schedule itself, so it answers every open amount
         # question, including a total the model could only quote in another currency.
