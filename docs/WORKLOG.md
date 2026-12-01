@@ -83,6 +83,15 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-01 · Jiahao Wang · Agent 1 微调：按 Toby 的流程用真实合同训练 Qwen3-4B
+
+- 用 `ft:agent1` 跑完整流程：300 条合成请求，gpt-6.1-sol 当老师（训练 235/250 对、16 份 development 合同 14 份对），只留答对的对话，得到 275 条训练（含 14 份真实合同）、21 条验证。
+- 在 Modal L40S 训练 Qwen3-4B-Instruct-2507 LoRA，约 21 分钟、不到 $1；新增 `finetune/agent1/modal_train.py`、`modal_serve.py`（长合同用 Modal 上的 vLLM 跑，避免 Mac 超时）。
+- 结果（合成测试 / 日常 / final 真实合同）：未微调 24/30、7/14、2/6；微调后 28/30、10/14、5/6；gpt-5.4-mini 25/30、14/14、4/6。详见 `finetune/agent1/README.md`。
+- 修两个 bug：`agent1-finetune.cjs` 把 “£7,500 when” 里的 w 当成“万”，误删约 15% 的英文请求；`eval-cases.cjs` 里程碑还没有金额时评分崩溃，mini 两份合同因此记成 error，修后重跑。均加了测试。
+- 测试：agent1-finetune 5/5，test:eval 15/16（剩下 1 个是本机没装验证工具，main 上同样失败）。
+- 需要决定：日元写成 “¥” 的题会被当成人民币，测试集 ft-test-021 是否剔除或重写；final 集请 Toby 冻结。
+
 ### 2026-11-28 · Jiahao Zhang · 按上线标准整理，准备线上部署
 
 - 评估见 [LAUNCH_READINESS.md](LAUNCH_READINESS.md)：主流程可以上线给受邀的人用；必须补的五项已补（访问控制、按密钥分隔数据、每日调用上限、对外访问、容器重启卡锁）。

@@ -54,6 +54,17 @@ test('scores a case that needs one answered question', async () => {
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
+test('a milestone still waiting for its amount is scored wrong, not a crash', () => {
+  const { compare } = require('../scripts/eval-cases.cjs');
+  const c = { currency: 'USD', gold: { milestones: [{ title: 'Design', amount: '500' }, { title: 'Launch', amount: '500' }], reviewPeriodDays: null, changeRequestLimit: null, unsupportedTerms: [] } };
+  const draft = { result: { status: 'needsClarification', exchangeRates: [{ currency: 'USD', unitsPerEth: '2000' }],
+    draftSpec: { milestones: [{ amountWei: '250000000000000000' }, { amountWei: null }], totalAmountWei: null } } };
+  const result = compare(c, draft);
+  assert.deepEqual(result.amountsSeen, [500, null]);
+  assert.equal(result.fields.amounts, false);
+  assert.equal(result.correct, false);
+});
+
 test('a review period the contract states in business days or leaves blank is not scored', () => {
   const { compare } = require('../scripts/eval-cases.cjs');
   const c = { currency: 'ETH', gold: { milestones: [{ title: 'Launch', amount: '1' }], reviewPeriodDays: 3, changeRequestLimit: null, unsupportedTerms: [] } };

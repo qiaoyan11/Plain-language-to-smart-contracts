@@ -1,0 +1,1301 @@
+[
+ {
+  "id": "ft-test-001",
+  "language": "zh",
+  "plan": {
+   "id": "ft-test-001",
+   "language": "zh",
+   "tone": "a casual chat message",
+   "deal": "网店搭建",
+   "currency": "CNY",
+   "total": "10000",
+   "mode": "missing-total",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "店铺设计",
+     "amount": "2500",
+     "share": 25,
+     "stated": "percent"
+    },
+    {
+     "title": "商品上架",
+     "amount": "7500",
+     "share": 75,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "网店搭建的付款就这么安排吧：店铺设计完成时付总价的25%，商品上架完成时付总价的75%。",
+   "总价是10000元。"
+  ],
+  "expect": {
+   "currency": "CNY",
+   "amounts": [
+    2500,
+    7500
+   ],
+   "total": 10000,
+   "reviewPeriodDays": null,
+   "maxTurns": 2
+  }
+ },
+ {
+  "id": "ft-test-002",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-002",
+   "language": "en",
+   "tone": "a casual chat message",
+   "deal": "promo video edit",
+   "currency": "USD",
+   "total": "3600",
+   "mode": "amounts",
+   "totalStated": false,
+   "payments": [
+    {
+     "title": "rough cut",
+     "amount": "1080",
+     "share": 30,
+     "stated": "amount"
+    },
+    {
+     "title": "fine cut",
+     "amount": "1440",
+     "share": 40,
+     "stated": "amount"
+    },
+    {
+     "title": "color and sound final",
+     "amount": "1080",
+     "share": 30,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "For the promo video edit, I'll pay $1,080 at the rough cut, $1,440 at the fine cut, and $1,080 at the color and sound final."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    1080,
+    1440,
+    1080
+   ],
+   "total": 3600,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-003",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-003",
+   "language": "en",
+   "tone": "short and to the point",
+   "deal": "custom dining table",
+   "currency": "ETH",
+   "total": "0.5",
+   "mode": "rest",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "wood ordered",
+     "amount": "0.2",
+     "share": 40,
+     "stated": "amount"
+    },
+    {
+     "title": "table finished",
+     "amount": "0.15",
+     "share": 30,
+     "stated": "percent"
+    },
+    {
+     "title": "delivered and installed",
+     "amount": "0.15",
+     "share": 30,
+     "stated": "rest"
+    }
+   ],
+   "reviewPeriodDays": 7
+  },
+  "messages": [
+   "The custom dining table total is 0.5 ETH. Pay 0.2 ETH when wood ordered, 30% of the total when table finished, and the remaining balance when delivered and installed. If I haven't objected within 7 days after a delivery, it counts as approved."
+  ],
+  "expect": {
+   "currency": "ETH",
+   "amounts": [
+    0.2,
+    0.15,
+    0.15
+   ],
+   "total": 0.5,
+   "reviewPeriodDays": 7,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-004",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-004",
+   "language": "en",
+   "tone": "short and to the point",
+   "deal": "company event planning",
+   "currency": "USD",
+   "total": "10000",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "venue booked",
+     "amount": "2000",
+     "share": 20,
+     "stated": "amount"
+    },
+    {
+     "title": "program and suppliers confirmed",
+     "amount": "3000",
+     "share": 30,
+     "stated": "amount"
+    },
+    {
+     "title": "event day",
+     "amount": "5000",
+     "share": 50,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "Company event planning total: $10,000. Pay $2,000 when venue booked, $3,000 when program and suppliers confirmed, and $5,000 on event day."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    2000,
+    3000,
+    5000
+   ],
+   "total": 10000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-005",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-005",
+   "language": "en",
+   "tone": "polite and formal",
+   "deal": "promo video edit",
+   "currency": "USD",
+   "total": "5000",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "rough cut",
+     "amount": "1250",
+     "share": 25,
+     "stated": "amount"
+    },
+    {
+     "title": "fine cut",
+     "amount": "3750",
+     "share": 75,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "Please set up the milestone payments for the promo video edit, with a total of $5,000. The first payment of $1,250 is due upon delivery of the rough cut. The second payment of $3,750 is due upon delivery of the fine cut."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    1250,
+    3750
+   ],
+   "total": 5000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-006",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-006",
+   "language": "en",
+   "tone": "polite and formal",
+   "deal": "restaurant website",
+   "currency": "USD",
+   "total": "3600",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "two weeks of fixes",
+     "amount": "3600",
+     "share": 100,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "For the restaurant website, the total is $3,600. Please arrange a single payment of $3,600 upon completion of two weeks of fixes."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    3600
+   ],
+   "total": 3600,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-007",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-007",
+   "language": "en",
+   "tone": "short and to the point",
+   "deal": "market research report",
+   "currency": "USD",
+   "total": "8000",
+   "mode": "amounts",
+   "totalStated": false,
+   "payments": [
+    {
+     "title": "survey design",
+     "amount": "2000",
+     "share": 25,
+     "stated": "amount"
+    },
+    {
+     "title": "data collected",
+     "amount": "6000",
+     "share": 75,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "For the market research report, pay $2,000 at survey design and $6,000 when data is collected."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    2000,
+    6000
+   ],
+   "total": 8000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-008",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-008",
+   "language": "en",
+   "tone": "a casual chat message",
+   "deal": "interior design for a two-bedroom flat",
+   "currency": "ETH",
+   "total": "1",
+   "mode": "amounts",
+   "totalStated": false,
+   "payments": [
+    {
+     "title": "floor plan",
+     "amount": "0.3",
+     "share": 30,
+     "stated": "amount"
+    },
+    {
+     "title": "3D renderings",
+     "amount": "0.7",
+     "share": 70,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "I'm getting interior design done for my two-bedroom flat. I'll pay 0.3 ETH when the floor plan is ready, then 0.7 ETH when the 3D renderings are ready."
+  ],
+  "expect": {
+   "currency": "ETH",
+   "amounts": [
+    0.3,
+    0.7
+   ],
+   "total": 1,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-009",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-009",
+   "language": "en",
+   "tone": "a bit messy, typed quickly on a phone",
+   "deal": "online store setup",
+   "currency": "HKD",
+   "total": "20000",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "store design",
+     "amount": "8000",
+     "share": 40,
+     "stated": "amount"
+    },
+    {
+     "title": "products uploaded",
+     "amount": "12000",
+     "share": 60,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "hey, online store setup total is HKD 20000. HKD 8000 when store design is done, then HKD 12000 when products uploaded. thats the payment split"
+  ],
+  "expect": {
+   "currency": "HKD",
+   "amounts": [
+    8000,
+    12000
+   ],
+   "total": 20000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-010",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-010",
+   "language": "en",
+   "tone": "polite and formal",
+   "deal": "custom dining table",
+   "currency": "EUR",
+   "total": "3600",
+   "mode": "rest",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "wood ordered",
+     "amount": "900",
+     "share": 25,
+     "stated": "percent"
+    },
+    {
+     "title": "table finished",
+     "amount": "2700",
+     "share": 75,
+     "stated": "rest"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "Please set up the payments for the custom dining table as follows: the total price is €3600, with 25% of the total payable when the wood is ordered, and the remaining balance payable when the table is finished."
+  ],
+  "expect": {
+   "currency": "EUR",
+   "amounts": [
+    900,
+    2700
+   ],
+   "total": 3600,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-011",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-011",
+   "language": "en",
+   "tone": "short and to the point",
+   "deal": "company event planning",
+   "currency": "USD",
+   "total": "500",
+   "mode": "missing-total",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "venue booked",
+     "amount": "250",
+     "share": 50,
+     "stated": "percent"
+    },
+    {
+     "title": "program and suppliers confirmed",
+     "amount": "125",
+     "share": 25,
+     "stated": "percent"
+    },
+    {
+     "title": "event day",
+     "amount": "125",
+     "share": 25,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "For the company event planning, pay 50% of the total when the venue is booked, 25% when the program and suppliers are confirmed, and 25% on event day.",
+   "$500 total."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    250,
+    125,
+    125
+   ],
+   "total": 500,
+   "reviewPeriodDays": null,
+   "maxTurns": 2
+  }
+ },
+ {
+  "id": "ft-test-012",
+  "language": "zh",
+  "plan": {
+   "id": "ft-test-012",
+   "language": "zh",
+   "tone": "detailed, with a little background about the project",
+   "deal": "宣传片剪辑",
+   "currency": "CNY",
+   "total": "50000",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "调色混音定稿",
+     "amount": "50000",
+     "share": 100,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "这次是公司宣传片的剪辑项目，主要用于品牌展示，想把现有素材整理得更有叙事感，整体节奏和画面风格保持统一。项目总价为50000元，款项在调色混音定稿时支付，金额为50000元。"
+  ],
+  "expect": {
+   "currency": "CNY",
+   "amounts": [
+    50000
+   ],
+   "total": 50000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-013",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-013",
+   "language": "en",
+   "tone": "polite and formal",
+   "deal": "online store setup",
+   "currency": "EUR",
+   "total": "1500",
+   "mode": "rest",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "store design",
+     "amount": "600",
+     "share": 40,
+     "stated": "amount"
+    },
+    {
+     "title": "products uploaded",
+     "amount": "450",
+     "share": 30,
+     "stated": "percent"
+    },
+    {
+     "title": "store launch",
+     "amount": "450",
+     "share": 30,
+     "stated": "rest"
+    }
+   ],
+   "reviewPeriodDays": 3
+  },
+  "messages": [
+   "Please arrange milestone payments for the online store setup. The total price is €1500. The first payment of €600 is due upon completion of the store design. The second payment of 30% of the total is due when the products are uploaded. The final payment is the remaining balance, due upon store launch. If I have not objected within 3 days after a delivery, that delivery counts as approved."
+  ],
+  "expect": {
+   "currency": "EUR",
+   "amounts": [
+    600,
+    450,
+    450
+   ],
+   "total": 1500,
+   "reviewPeriodDays": 3,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-014",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-014",
+   "language": "en",
+   "tone": "short and to the point",
+   "deal": "garden landscaping",
+   "currency": "CAD",
+   "total": "500",
+   "mode": "amounts",
+   "totalStated": false,
+   "payments": [
+    {
+     "title": "planting done",
+     "amount": "500",
+     "share": 100,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "For the garden landscaping, pay CAD 500 when planting is done."
+  ],
+  "expect": {
+   "currency": "CAD",
+   "amounts": [
+    500
+   ],
+   "total": 500,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-015",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-015",
+   "language": "en",
+   "tone": "detailed, with a little background about the project",
+   "deal": "wedding photography",
+   "currency": "GBP",
+   "total": "800",
+   "mode": "missing-total",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "booking the date",
+     "amount": "320",
+     "share": 40,
+     "stated": "percent"
+    },
+    {
+     "title": "wedding day shoot",
+     "amount": "480",
+     "share": 60,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "I'm arranging our wedding photography and would like a mix of ceremony coverage, family portraits and candid photos of our guests. Please structure the payments as 40% of the total when booking the date, followed by 60% of the total when the wedding day shoot takes place.",
+   "The total price is £800."
+  ],
+  "expect": {
+   "currency": "GBP",
+   "amounts": [
+    320,
+    480
+   ],
+   "total": 800,
+   "reviewPeriodDays": null,
+   "maxTurns": 2
+  }
+ },
+ {
+  "id": "ft-test-016",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-016",
+   "language": "en",
+   "tone": "a bit messy, typed quickly on a phone",
+   "deal": "restaurant website",
+   "currency": "EUR",
+   "total": "800",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "design mockups",
+     "amount": "200",
+     "share": 25,
+     "stated": "amount"
+    },
+    {
+     "title": "homepage live",
+     "amount": "200",
+     "share": 25,
+     "stated": "amount"
+    },
+    {
+     "title": "full site launch",
+     "amount": "200",
+     "share": 25,
+     "stated": "amount"
+    },
+    {
+     "title": "two weeks of fixes",
+     "amount": "200",
+     "share": 25,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "ok restaurant website, total is €800. €200 when design mockups are done, €200 when homepage live, €200 at full site launch, then €200 after two weeks of fixes. thats the split"
+  ],
+  "expect": {
+   "currency": "EUR",
+   "amounts": [
+    200,
+    200,
+    200,
+    200
+   ],
+   "total": 800,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-017",
+  "language": "zh",
+  "plan": {
+   "id": "ft-test-017",
+   "language": "zh",
+   "tone": "detailed, with a little background about the project",
+   "deal": "花园景观改造",
+   "currency": "USD",
+   "total": "1000",
+   "mode": "missing-total",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "设计方案",
+     "amount": "250",
+     "share": 25,
+     "stated": "percent"
+    },
+    {
+     "title": "铺装完工",
+     "amount": "750",
+     "share": 75,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "这次是家里的花园景观改造，主要想把原来比较零散的绿植和活动区域重新梳理一下，让整体更协调，日常走动和打理也方便些。付款按项目进度分两笔安排：设计方案完成时，支付总价的25%；铺装完工时，支付总价的75%。请按这个安排整理付款里程碑。",
+   "总价是1000美元。"
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    250,
+    750
+   ],
+   "total": 1000,
+   "reviewPeriodDays": null,
+   "maxTurns": 2
+  }
+ },
+ {
+  "id": "ft-test-018",
+  "language": "zh",
+  "plan": {
+   "id": "ft-test-018",
+   "language": "zh",
+   "tone": "detailed, with a little background about the project",
+   "deal": "餐厅网站",
+   "currency": "USD",
+   "total": "8000",
+   "mode": "percent",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "设计稿",
+     "amount": "1600",
+     "share": 20,
+     "stated": "percent"
+    },
+    {
+     "title": "首页上线",
+     "amount": "2400",
+     "share": 30,
+     "stated": "percent"
+    },
+    {
+     "title": "全站上线",
+     "amount": "4000",
+     "share": 50,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "我们要给餐厅做一个网站，主要用来展示菜单、餐厅环境和门店信息，希望整体风格能体现餐厅的特色，手机上浏览也要方便。项目总价是8000美元，付款按以下节点安排：设计稿完成时支付总价的20%；首页上线时支付总价的30%；全站上线时支付总价的50%。请按这个安排整理成付款里程碑。"
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    1600,
+    2400,
+    4000
+   ],
+   "total": 8000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-019",
+  "language": "zh",
+  "plan": {
+   "id": "ft-test-019",
+   "language": "zh",
+   "tone": "short and to the point",
+   "deal": "数学家教20节课",
+   "currency": "ETH",
+   "total": "1.2",
+   "mode": "percent",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "前10节课",
+     "amount": "0.3",
+     "share": 25,
+     "stated": "percent"
+    },
+    {
+     "title": "后10节课",
+     "amount": "0.9",
+     "share": 75,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": 3
+  },
+  "messages": [
+   "数学家教20节课，总价1.2 ETH。前10节课支付总价的25%，后10节课支付总价的75%。每次交付后3天内我没提出异议，就算通过。"
+  ],
+  "expect": {
+   "currency": "ETH",
+   "amounts": [
+    0.3,
+    0.9
+   ],
+   "total": 1.2,
+   "reviewPeriodDays": 3,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-020",
+  "language": "zh",
+  "plan": {
+   "id": "ft-test-020",
+   "language": "zh",
+   "tone": "a casual chat message",
+   "deal": "童书插画",
+   "currency": "USD",
+   "total": "8000",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "角色草图",
+     "amount": "1600",
+     "share": 20,
+     "stated": "amount"
+    },
+    {
+     "title": "一半插画",
+     "amount": "6400",
+     "share": 80,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "这次童书插画总共8000美元，角色草图完成后付1600美元，一半插画完成后付6400美元。"
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    1600,
+    6400
+   ],
+   "total": 8000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-021",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-021",
+   "language": "en",
+   "tone": "detailed, with a little background about the project",
+   "deal": "translation of a 40-page manual",
+   "currency": "JPY",
+   "total": "50000",
+   "mode": "rest",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "first half translated",
+     "amount": "15000",
+     "share": 30,
+     "stated": "percent"
+    },
+    {
+     "title": "full draft",
+     "amount": "35000",
+     "share": 70,
+     "stated": "rest"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "I’m arranging the translation of a 40-page manual so our team can use it in their day-to-day work. The total price is ¥50,000. The first payment is 30% of the total, payable when the first half is translated. The second payment is the remaining balance, payable when the full draft is ready. Please set up the milestones around those stages."
+  ],
+  "expect": {
+   "currency": "JPY",
+   "amounts": [
+    15000,
+    35000
+   ],
+   "total": 50000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-022",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-022",
+   "language": "en",
+   "tone": "a bit messy, typed quickly on a phone",
+   "deal": "online store setup",
+   "currency": "ETH",
+   "total": "0.5",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "store design",
+     "amount": "0.2",
+     "share": 40,
+     "stated": "amount"
+    },
+    {
+     "title": "products uploaded",
+     "amount": "0.3",
+     "share": 60,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "hey so online store setup, total is 0.5 ETH. pay 0.2 ETH when store design is done, then 0.3 ETH when products uploaded. thats the plan"
+  ],
+  "expect": {
+   "currency": "ETH",
+   "amounts": [
+    0.2,
+    0.3
+   ],
+   "total": 0.5,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-023",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-023",
+   "language": "en",
+   "tone": "a casual chat message",
+   "deal": "custom dining table",
+   "currency": "ETH",
+   "total": "0.3",
+   "mode": "amounts",
+   "totalStated": false,
+   "payments": [
+    {
+     "title": "wood ordered",
+     "amount": "0.15",
+     "share": 50,
+     "stated": "amount"
+    },
+    {
+     "title": "table finished",
+     "amount": "0.15",
+     "share": 50,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "For the custom dining table, I'll pay 0.15 ETH when the wood is ordered, then 0.15 ETH when the table is finished."
+  ],
+  "expect": {
+   "currency": "ETH",
+   "amounts": [
+    0.15,
+    0.15
+   ],
+   "total": 0.3,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-024",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-024",
+   "language": "en",
+   "tone": "polite and formal",
+   "deal": "promo video edit",
+   "currency": "USD",
+   "total": "800",
+   "mode": "rest",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "rough cut",
+     "amount": "160",
+     "share": 20,
+     "stated": "percent"
+    },
+    {
+     "title": "fine cut",
+     "amount": "240",
+     "share": 30,
+     "stated": "amount"
+    },
+    {
+     "title": "color and sound final",
+     "amount": "400",
+     "share": 50,
+     "stated": "rest"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "Please structure the payments for the promo video edit as follows. The total is $800. Payment 1 is 20% of the total upon delivery of the rough cut. Payment 2 is $240 upon delivery of the fine cut. Payment 3 is the remaining balance upon delivery of the color and sound final."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    160,
+    240,
+    400
+   ],
+   "total": 800,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-025",
+  "language": "zh",
+  "plan": {
+   "id": "ft-test-025",
+   "language": "zh",
+   "tone": "detailed, with a little background about the project",
+   "deal": "咖啡店的logo和品牌设计",
+   "currency": "USD",
+   "total": "3000",
+   "mode": "percent",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "初稿",
+     "amount": "1500",
+     "share": 50,
+     "stated": "percent"
+    },
+    {
+     "title": "最终源文件",
+     "amount": "1500",
+     "share": 50,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "我们咖啡店正在做logo和品牌设计，希望整体风格温暖、简洁，有一点社区小店的亲切感，后续会用在招牌、咖啡杯和菜单上。这次设计的总价是3000美元。付款按交付节点分成两笔：交付初稿时支付总价的50%；交付最终源文件时支付总价的50%。请按这个安排整理成付款里程碑。"
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    1500,
+    1500
+   ],
+   "total": 3000,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-026",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-026",
+   "language": "en",
+   "tone": "a bit messy, typed quickly on a phone",
+   "deal": "podcast editing, 8 episodes",
+   "currency": "USD",
+   "total": "1500",
+   "mode": "amounts",
+   "totalStated": false,
+   "payments": [
+    {
+     "title": "last 4 episodes",
+     "amount": "1500",
+     "share": 100,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "podcast editing for 8 episodes, payment for the last 4 episodes is $1500. thats the setup"
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    1500
+   ],
+   "total": 1500,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-027",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-027",
+   "language": "en",
+   "tone": "a bit messy, typed quickly on a phone",
+   "deal": "wedding photography",
+   "currency": "EUR",
+   "total": "600",
+   "mode": "percent",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "booking the date",
+     "amount": "120",
+     "share": 20,
+     "stated": "percent"
+    },
+    {
+     "title": "wedding day shoot",
+     "amount": "180",
+     "share": 30,
+     "stated": "percent"
+    },
+    {
+     "title": "edited photos delivered",
+     "amount": "300",
+     "share": 50,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": 10
+  },
+  "messages": [
+   "ok so wedding photography, total is €600. 20% of the total when booking the date, then 30% of the total for the wedding day shoot, and 50% of the total when edited photos delivered. if i havent objected within 10 days after a delivery, it counts as approved."
+  ],
+  "expect": {
+   "currency": "EUR",
+   "amounts": [
+    120,
+    180,
+    300
+   ],
+   "total": 600,
+   "reviewPeriodDays": 10,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-028",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-028",
+   "language": "en",
+   "tone": "a bit messy, typed quickly on a phone",
+   "deal": "custom dining table",
+   "currency": "GBP",
+   "total": "800",
+   "mode": "amounts",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "wood ordered",
+     "amount": "200",
+     "share": 25,
+     "stated": "amount"
+    },
+    {
+     "title": "table finished",
+     "amount": "600",
+     "share": 75,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": null
+  },
+  "messages": [
+   "ok so custom dining table, total is £800. £200 when wood ordered, then £600 when table finished"
+  ],
+  "expect": {
+   "currency": "GBP",
+   "amounts": [
+    200,
+    600
+   ],
+   "total": 800,
+   "reviewPeriodDays": null,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-029",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-029",
+   "language": "en",
+   "tone": "short and to the point",
+   "deal": "translation of a 40-page manual",
+   "currency": "USD",
+   "total": "2000",
+   "mode": "percent",
+   "totalStated": true,
+   "payments": [
+    {
+     "title": "first half translated",
+     "amount": "800",
+     "share": 40,
+     "stated": "percent"
+    },
+    {
+     "title": "full draft",
+     "amount": "1200",
+     "share": 60,
+     "stated": "percent"
+    }
+   ],
+   "reviewPeriodDays": 3
+  },
+  "messages": [
+   "For translating the 40-page manual, the total is $2000. Pay 40% of the total when the first half is translated, and 60% of the total on delivery of the full draft. If I haven’t objected within 3 days after a delivery, it counts as approved."
+  ],
+  "expect": {
+   "currency": "USD",
+   "amounts": [
+    800,
+    1200
+   ],
+   "total": 2000,
+   "reviewPeriodDays": 3,
+   "maxTurns": 1
+  }
+ },
+ {
+  "id": "ft-test-030",
+  "language": "en",
+  "plan": {
+   "id": "ft-test-030",
+   "language": "en",
+   "tone": "short and to the point",
+   "deal": "restaurant website",
+   "currency": "GBP",
+   "total": "6000",
+   "mode": "amounts",
+   "totalStated": false,
+   "payments": [
+    {
+     "title": "two weeks of fixes",
+     "amount": "6000",
+     "share": 100,
+     "stated": "amount"
+    }
+   ],
+   "reviewPeriodDays": 10
+  },
+  "messages": [
+   "For the restaurant website, pay £6000 after two weeks of fixes. If I haven't objected within 10 days after a delivery, it counts as approved."
+  ],
+  "expect": {
+   "currency": "GBP",
+   "amounts": [
+    6000
+   ],
+   "total": 6000,
+   "reviewPeriodDays": 10,
+   "maxTurns": 1
+  }
+ }
+]

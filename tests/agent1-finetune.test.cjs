@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFile } = require('node:child_process');
-const { plan, checkRequest, firstMessage, SIZES } = require('../scripts/agent1-finetune.cjs');
+const { plan, checkRequest, numbersIn, firstMessage, SIZES } = require('../scripts/agent1-finetune.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -19,6 +19,12 @@ test('request plans are the same on every machine, add up to the total, and diff
     assert.ok(Math.abs(sum - Number(p.total)) < 1e-9, `${p.id} adds up`);
     assert.ok(p.payments.length >= 1 && p.payments.length <= 4);
   }
+});
+
+test('an amount followed by a word starting with k or w is not multiplied', () => {
+  assert.deepEqual(numbersIn('£7,500 when the homepage is live'), [7500]);
+  assert.deepEqual(numbersIn('$800 was agreed, $1,200 kept back'), [800, 1200]);
+  assert.deepEqual(numbersIn('$1.2k at launch, 3万 upfront, 1.5w 尾款, 2千 deposit'), [1200, 30000, 15000, 2000]);
 });
 
 const base = { id: 'x', currency: 'USD', total: '2400', reviewPeriodDays: null, totalStated: true };
