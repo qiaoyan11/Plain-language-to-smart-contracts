@@ -30,7 +30,9 @@ def extract(instructions, payload):
         {'role': 'user', 'content': json.dumps(current_turn, ensure_ascii=False)}],
         'response_format': {'type': 'json_object'}}
     headers = {'Authorization': f'Bearer {key}'} if key else {}
-    with httpx.Client(timeout=45, follow_redirects=False, trust_env=not local) as client:
+    # A local model on one GPU can need minutes for a long contract: AGENT1_TIMEOUT_SECONDS.
+    timeout = float(os.getenv('AGENT1_TIMEOUT_SECONDS') or 45)
+    with httpx.Client(timeout=timeout, follow_redirects=False, trust_env=not local) as client:
         # One quick resend when the provider turns the request away before answering (rate limit,
         # overload, no connection); a slow answer is never resent.
         for last in (False, True):

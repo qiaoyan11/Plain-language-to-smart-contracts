@@ -23,6 +23,7 @@ AGENT2_MODE=live AGENT2_BASE_URL=http://127.0.0.1:8001/v1 AGENT2_MODEL=escrow-co
 
 - Agents still only propose. Node checks every rule, the validator compiles and tests the source, and the user confirms each transaction. A local model gets no extra authority.
 - Output validation is shared: a local reply is converted to the same shape and checked by the same parser as the hosted API, so malformed, refused or truncated output fails the same way.
+- Agent 1 waits 45 seconds for a reply by default. A model on one GPU can take minutes for a long contract: set `AGENT1_TIMEOUT_SECONDS` (for example 300); the backend's limit for an Agent 1 turn follows it. `npm run ft:agent1 -- eval` sets 300 seconds for a local server.
 - Agent 3 keeps its 8-second model deadline and the 10-second bridge limit. A slower local model needs those limits raised deliberately.
 
 ## Comparing hosted and fine-tuned models

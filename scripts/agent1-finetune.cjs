@@ -227,8 +227,10 @@ async function requests({ split, limit, writer = 'openai:gpt-6.1-sol', jobs = 4 
 
 async function startApp({ port, model, baseUrl, record, log }) {
   const state = fs.mkdtempSync(path.join(os.tmpdir(), 'agent1-ft-state-'));
+  // A model served on one GPU answers slowly: wait up to 5 minutes for it (AGENT1_TIMEOUT_SECONDS overrides).
   const childEnv = { ...process.env, AGENT1_MODE: 'live', LOCAL_API_PORT: String(port), LOCAL_STATE_DIR: state,
-    AGENT1_BASE_URL: baseUrl || HOSTED, AGENT1_MODEL: model };
+    AGENT1_BASE_URL: baseUrl || HOSTED, AGENT1_MODEL: model,
+    AGENT1_TIMEOUT_SECONDS: process.env.AGENT1_TIMEOUT_SECONDS || (baseUrl && baseUrl !== HOSTED ? '300' : '45') };
   if (record) childEnv.AGENT1_RECORD = record; else delete childEnv.AGENT1_RECORD;
   fs.mkdirSync(path.dirname(log), { recursive: true });
   const out = fs.openSync(log, 'w');

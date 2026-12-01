@@ -9,7 +9,9 @@ const active = new Set();
 const LIMIT = 1024 * 1024;
 
 function defaultTimeout(request) {
-  if (request.operation === 'clarify' && process.env.AGENT1_MODE === 'live') return 60000;
+  // One model call per turn (AGENT1_TIMEOUT_SECONDS, 45 s by default) plus one quick resend and the program around it.
+  if (request.operation === 'clarify' && process.env.AGENT1_MODE === 'live')
+    return Math.max(60000, 2 * 1000 * (Number(process.env.AGENT1_TIMEOUT_SECONDS) || 45) + 15000);
   if (process.env.AGENT2_MODE !== 'live') return 10000;
   const config = request.payload?.runConfig;
   if (request.operation !== 'generate' || config?.validationMode !== 'development') return 210000;
