@@ -72,8 +72,8 @@ website and software development agreements). Both run the same steps:
 4. `write --final N` keeps a contract only when both readings say it fits a milestone escrow,
    every amount is quoted word for word from the text (or is a quoted percentage of a quoted
    total), the payments add up to the total, and the two readings agree on currency, amounts,
-   review period and change-request limit. Unenforceable terms from both readings are merged. The
-   first model's wording becomes the gold rules. A fixed hash order picks at most N final cases
+   review period and change-request limit. Unenforceable terms come from the first reading (or the
+   second, when only it found any). The first model's wording becomes the gold rules. A fixed hash order picks at most N final cases
    (never more than half); the rest are development cases. A case keeps the split it was first
    written with, so more contracts can be added later without moving a development case into the
    final set; `--reassign` starts over and is only for cases nobody has used yet. Frozen cases are

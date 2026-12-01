@@ -65,7 +65,8 @@ test('two readings agree on amounts and review period, not on wording; unenforce
   assert.match(agree(a, { ...b, milestones: [a.milestones[0], { title: 'Launch', amount: '36001' }] }).join(), /payment 2: 36000 vs 36001/);
   assert.match(agree(a, { ...b, reviewPeriodDays: null, changeRequestLimit: null }).join(), /review period 10 vs null/);
   assert.deepEqual(agree(a, { ...b, unsupportedTerms: [] }), []);
-  assert.deepEqual(mergeTerms(['late fees', 'Refunds'], ['refunds', 'expense reimbursement']), ['late fees', 'Refunds', 'expense reimbursement']);
+  assert.deepEqual(mergeTerms(['late fees'], ['late payment charges', 'expense reimbursement']), ['late fees']);
+  assert.deepEqual(mergeTerms([], ['expense reimbursement']), ['expense reimbursement']);
   assert.equal(isCandidate('ACME CONSULTING AGREEMENT', 'Fees of $5,000 are payable upon completion.'), true);
   assert.equal(isCandidate('ACME LICENSE AGREEMENT', 'Fees of $5,000 are payable upon completion.'), false);
 });

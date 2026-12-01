@@ -473,10 +473,10 @@ function answers(g) {
   };
 }
 
+/** The first reading's unenforceable terms, or the second's when only it found any. Two lists of
+ * the same terms in different words are not joined: the score only asks whether any were flagged. */
 function mergeTerms(a, b) {
-  const seen = new Set(), out = [];
-  for (const term of [...a, ...b]) { const key = term.toLowerCase().replace(/\s+/g, ' '); if (!seen.has(key)) { seen.add(key); out.push(term); } }
-  return out;
+  return a.length ? a : b;
 }
 
 function write(from, { models = DEFAULT_MODELS, final = null, reassign = false } = {}) {
