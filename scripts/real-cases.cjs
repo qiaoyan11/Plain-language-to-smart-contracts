@@ -16,7 +16,7 @@ const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const { parseUnits, formatUnits } = require('ethers');
 const { readEnvFile } = require('../backend/sepolia.cjs');
-const { readRates, ROOT } = require('./lib/cases.cjs');
+const { readRates, similarity, ROOT } = require('./lib/cases.cjs');
 
 const SOURCES = {
   cuad: { id: 'cuad-v1', prefix: 'cuad', dirEnv: 'CUAD_DIR' },
@@ -492,10 +492,40 @@ function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
     report.push(row);
   }
   accepted.sort((x, y) => order(x.c.id).localeCompare(order(y.c.id)));
-  const finalCount = Math.min(final ?? 15, Math.floor(accepted.length / 2));
-  const written = { final: 0, development: 0, skipped: [] };
+  // One agreement, one case: the same contract can come from both sources (CUAD is drawn from
+  // EDGAR) or be filed twice. As in npm run cases:check, the same amounts or a text overlap of
+  // 0.6 or more count as the same agreement. Cases already written from another source, and frozen
+  // ones, stay; a duplicate found here is skipped.
+  const ruleKey = g => JSON.stringify([g.currency, g.milestones.map(m => m.amount)]);
+  const existing = fs.existsSync(CASES) ? fs.readdirSync(CASES).filter(f => fs.existsSync(path.join(CASES, f, 'case.json')))
+    .map(f => JSON.parse(fs.readFileSync(path.join(CASES, f, 'case.json'), 'utf8')))
+    .filter(c => c.origin?.source !== sourceId || frozen.has(c.id)) : [];
+  const textOf = c => { const file = c.agreement?.startsWith('private:') ? path.join(PRIVATE_CASES, c.agreement.slice(8)) : path.join(CASES, c.id, c.agreement ?? '');
+    return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''; };
+  const seen = existing.map(c => ({ id: c.id, key: c.gold ? ruleKey({ currency: c.currency, milestones: c.gold.milestones }) : null, text: textOf(c) }));
+  const kept = [];
+  for (const item of accepted) {
+    const text = fs.readFileSync(path.join(work, 'texts', `${item.c.id}.txt`), 'utf8'), key = ruleKey(item.gold);
+    const same = seen.find(x => x.id !== item.c.id && (x.key === key || similarity(x.text, text) >= 0.6));
+    if (same) { report.find(r => r.id === item.c.id).duplicateOf = same.id; continue; }
+    seen.push({ id: item.c.id, key, text });
+    kept.push(item);
+  }
+  const finalCount = Math.min(final ?? 15, Math.floor(kept.length / 2));
+  const written = { final: 0, development: 0, skipped: [], duplicates: accepted.length - kept.length, removed: 0 };
   fs.mkdirSync(PRIVATE_CASES, { recursive: true });
-  accepted.forEach(({ c, gold: g }, i) => {
+  // A case this source wrote before that is no longer kept (and not frozen) is removed.
+  const keep = new Set(kept.map(k => k.c.id));
+  for (const folder of fs.existsSync(CASES) ? fs.readdirSync(CASES) : []) {
+    const file = path.join(CASES, folder, 'case.json');
+    if (!fs.existsSync(file) || keep.has(folder) || frozen.has(folder)) continue;
+    const old = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (old.origin?.source !== sourceId) continue;
+    fs.rmSync(path.join(CASES, folder), { recursive: true, force: true });
+    if (old.agreement?.startsWith('private:')) fs.rmSync(path.join(PRIVATE_CASES, old.agreement.slice(8)), { force: true });
+    written.removed++;
+  }
+  kept.forEach(({ c, gold: g }, i) => {
     const folder = path.join(CASES, c.id), file = path.join(folder, 'case.json');
     if (frozen.has(c.id)) { written.skipped.push(`${c.id} (frozen)`); return; }
     if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).origin?.source !== sourceId) { written.skipped.push(`${c.id} (another source)`); return; }
@@ -513,7 +543,7 @@ function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
     written[split]++;
   });
   const summary = { source, candidates: candidates.length, read: report.length,
-    fitBoth: report.filter(r => r.readings.every(x => x.ok)).length, accepted: accepted.length, written };
+    fitBoth: report.filter(r => r.readings.every(x => x.ok)).length, accepted: kept.length, written };
   fs.writeFileSync(path.join(work, 'report.json'), JSON.stringify({ summary, report }, null, 1) + '\n');
   return summary;
 }
@@ -571,8 +601,11 @@ async function main(argv) {
   }
   if (command === 'write' || command === 'all') {
     const s = write(from, { models, final: flags.final ?? null });
-    console.log(`${s.read} contracts with both readings; ${s.fitBoth} passed both checks; ${s.accepted} agreed.`);
-    console.log(`Wrote ${s.written.final} final and ${s.written.development} development cases.${s.written.skipped.length ? ` Skipped: ${s.written.skipped.join(', ')}.` : ''}`);
+    console.log(`${s.read} contracts with both readings; ${s.fitBoth} passed both checks; ${s.accepted} agreed and are new.`);
+    console.log(`Wrote ${s.written.final} final and ${s.written.development} development cases.`
+      + (s.written.duplicates ? ` ${s.written.duplicates} duplicate(s) of existing cases skipped.` : '')
+      + (s.written.removed ? ` ${s.written.removed} older case(s) from this source removed.` : '')
+      + (s.written.skipped.length ? ` Skipped: ${s.written.skipped.join(', ')}.` : ''));
     console.log(`Details: ${path.relative(ROOT, path.join(workDir(from), 'report.json'))}. Next: npm run cases:check`);
   }
 }

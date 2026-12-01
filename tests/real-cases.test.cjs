@@ -115,7 +115,7 @@ test('prepare, read with two vendors and write: only agreeing readings become ca
     const first = await run(['all', '--from', 'cuad', '--source', path.join(tmp, 'CUADv1.json'), '--final', '1'], env);
     assert.equal(first.code, 0, first.stderr + first.stdout);
     assert.match(first.stdout, /3 contracts; 2 candidates/);
-    assert.match(first.stdout, /2 contracts with both readings; 2 passed both checks; 1 agreed/);
+    assert.match(first.stdout, /2 contracts with both readings; 2 passed both checks; 1 agreed and are new/);
     assert.equal(calls.length, 4);
     assert.ok(calls.every(c => /test-(anthropic|openai)-key/.test(c.auth)));
     const written = JSON.parse(fs.readFileSync(path.join(cases, 'cuad-alpha-services-agreement/case.json'), 'utf8'));
@@ -229,4 +229,39 @@ test('EDGAR: search, download once, screen with one model, and write cases with 
 
 test('EDGAR exhibits become plain text with entities and table cells kept readable', () => {
   assert.equal(htmlToText('<p>Fee:&nbsp;$1,000 &amp; costs&#8217;</p><script>x()</script><div>Next</div>'), "Fee: $1,000 & costs\u2019\nNext");
+});
+
+test('one agreement, one case: a contract another source already has is skipped, and stale cases go', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dedupe-'));
+  const cases = path.join(tmp, 'cases'), work = path.join(tmp, 'edgar'), priv = path.join(tmp, 'private/cases');
+  for (const d of [cases, path.join(work, 'texts'), path.join(work, 'gold'), priv]) fs.mkdirSync(d, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'data/cases/rates.json'), path.join(cases, 'rates.json'));
+  const caseFile = (id, source, amounts) => {
+    fs.mkdirSync(path.join(cases, id), { recursive: true });
+    fs.writeFileSync(path.join(priv, `${id}.txt`), `Contract file: ${id}.txt.\n\nSome other wording entirely.`);
+    fs.writeFileSync(path.join(cases, id, 'case.json'), JSON.stringify({ id, split: 'development', origin: { kind: 'real', source },
+      agreement: `private:${id}.txt`, currency: 'USD', gold: { name: 'X', milestones: amounts.map((a, i) => ({ title: `Step ${i + 1}`, amount: a })),
+        reviewPeriodDays: null, changeRequestLimit: null, unsupportedTerms: [] }, answers: { default: 'Use the agreement.' }, reviewers: ['r'] }));
+  };
+  caseFile('cuad-acme-site', 'cuad-v1', ['12000', '36000']);
+  caseFile('edgar-stale', 'sec-edgar', ['1', '2']);
+  const candidates = [{ id: 'edgar-acme-copy' }, { id: 'edgar-other' }];
+  fs.writeFileSync(path.join(work, 'candidates.json'), JSON.stringify({ source: {}, contracts: 2, candidates }));
+  // edgar-acme-copy repeats the CUAD case's amounts; edgar-other is a different agreement.
+  const otherText = TEXT.replace('$48,000', '$60,000').replace('$12,000', '$20,000').replace('$36,000', '$40,000');
+  const otherReading = { ...READING, name: 'Other', total: { amount: '60000', quote: 'a total fee of $60,000' }, milestones: [
+    { ...READING.milestones[0], amount: '20000', quote: 'Payment of $20,000 is due upon approval of the design' },
+    { ...READING.milestones[1], amount: '40000', quote: 'The remaining $40,000 is due upon launch' }] };
+  for (const { id } of candidates) {
+    fs.writeFileSync(path.join(work, 'texts', `${id}.txt`), id === 'edgar-other' ? otherText : TEXT);
+    for (const model of ['claude-opus-5-5', 'gpt-6.1-sol']) fs.writeFileSync(path.join(work, 'gold', `${id}.${model}.json`),
+      JSON.stringify({ model, reading: id === 'edgar-other' ? otherReading : READING }));
+  }
+  const result = await run(['write', '--from', 'edgar'], { EDGAR_DIR: work, ACCORD_CASES_DIR: cases });
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /Wrote 0 final and 1 development cases\. 1 duplicate\(s\) of existing cases skipped\. 1 older case\(s\) from this source removed/);
+  assert.deepEqual(fs.readdirSync(cases).filter(f => f !== 'rates.json').sort(), ['cuad-acme-site', 'edgar-other']);
+  const report = JSON.parse(fs.readFileSync(path.join(work, 'report.json'), 'utf8')).report;
+  assert.equal(report.find(r => r.id === 'edgar-acme-copy').duplicateOf, 'cuad-acme-site');
+  fs.rmSync(tmp, { recursive: true, force: true });
 });
