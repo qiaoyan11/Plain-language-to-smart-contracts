@@ -60,7 +60,8 @@ function compare(c, draft) {
     unsupportedFlagged: gold.unsupportedTerms.length ? flagged.length > 0 : null,
   };
   const correct = Object.values(fields).every(v => v !== false);
-  return { fields, correct, amountsSeen: ms.map(m => inCurrency(m.amountWei, c, draft)), flagged };
+  // A milestone may still lack its amount while Agent 1 asks for it.
+  return { fields, correct, amountsSeen: ms.map(m => m.amountWei ? inCurrency(m.amountWei, c, draft) : null), flagged };
 }
 
 async function converse(c) {

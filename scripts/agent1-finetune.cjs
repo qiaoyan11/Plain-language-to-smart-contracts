@@ -126,7 +126,9 @@ function writerPrompt(p) {
 const MULTIPLIER = { k: 1e3, K: 1e3, '千': 1e3, '万': 1e4, w: 1e4, W: 1e4 };
 function numbersIn(text) {
   const found = [];
-  for (const m of String(text).matchAll(/(\d+(?:[,，]\d{3})*(?:\.\d+)?)\s*([kK千万wW])?/g))
+  // A Latin k or w multiplies only as a word of its own ("3k", "1.5w"), never as the start of the
+  // next word: "£7,500 when the site is live" is 7,500, not 75 million.
+  for (const m of String(text).matchAll(/(\d+(?:[,，]\d{3})*(?:\.\d+)?)\s*([千万]|[kKwW](?![A-Za-z]))?/g))
     found.push(Number(m[1].replace(/[,，]/g, '')) * (MULTIPLIER[m[2]] ?? 1));
   return found;
 }
