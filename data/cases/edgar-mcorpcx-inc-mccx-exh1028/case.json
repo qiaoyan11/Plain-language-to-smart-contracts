@@ -1,6 +1,6 @@
 {
   "id": "edgar-mcorpcx-inc-mccx-exh1028",
-  "split": "final",
+  "split": "development",
   "origin": {
     "kind": "real",
     "source": "sec-edgar",
@@ -33,14 +33,13 @@
     ],
     "reviewPeriodDays": null,
     "changeRequestLimit": null,
+    "reviewPeriodScored": false,
+    "reviewPeriodNote": "Deliverables are deemed accepted after the acceptance period in the statement of work, which does not give one.",
     "unsupportedTerms": [
       "out-of-pocket expense reimbursement up to 10% of budget",
       "50% deposit for large pre-approved expenses",
       "survey sample and incentive costs borne by client",
-      "termination under the master agreement",
-      "Survey sample and incentive costs are excluded and payable by the client.",
-      "Out-of-pocket expenses are reimbursed at cost as incurred, subject to an approval cap and advance deposits for large expenses.",
-      "Additional payment and termination terms are incorporated from an agreement not provided."
+      "termination under the master agreement"
     ]
   },
   "answers": {

@@ -37,14 +37,14 @@
     ],
     "reviewPeriodDays": null,
     "changeRequestLimit": null,
+    "reviewPeriodScored": false,
+    "reviewPeriodNote": "The contract deems delivery accepted after 30 days, but that clause is among those cut when the upload is shortened to 19,000 characters, so Agent 1 never sees it.",
     "unsupportedTerms": [
       "termination for convenience or default",
       "withholding of contract payments",
       "prompt payment interest",
       "price changes under changes clause",
-      "freight charge reimbursement",
-      "Indirect-cost reimbursement ceilings",
-      "Contract payment withholding"
+      "freight charge reimbursement"
     ]
   },
   "answers": {

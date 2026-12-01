@@ -31,8 +31,8 @@ with `_` are skipped; `_example/` shows the format. Check everything with `npm r
 ```
 
 - `id`: the folder name; lowercase letters, digits and dashes.
-- `split`: `development` (8 cases; may be used while improving the system) or `final` (16 cases;
-  used only for the final score, frozen before the final run).
+- `split`: `development` (may be used while improving the system and for fine-tuning data) or
+  `final` (used only for the final score, frozen before the final run).
 - `origin.kind`: `adapted` (written from a template) or `real` (a real contract). `origin.source`
   must be an `id` in `data/manifest.csv`; add the source there first, with its licence.
 - `agreement`: the text file in the folder, or `"private:<file>"` for a text kept in
@@ -81,7 +81,14 @@ website and software development agreements). Both run the same steps:
    (never more than half); the rest are development cases. A case keeps the split it was first
    written with, so more contracts can be added later without moving a development case into the
    final set; `--reassign` starts over and is only for cases nobody has used yet. Frozen cases are
-   never rewritten.
+   never rewritten. Agreements from one template (at least 0.3 of the shorter text shared, as
+   word 5-grams) or from one SEC filer (the same company, so the same seller and wording) form a
+   group, and a group with any development case is all development: a final case may move there,
+   never the other way. Decisions a person made after reading the original documents are in
+   `review-decisions.json` and applied on every write: contracts that are not staged service
+   agreements are excluded, and a review period that calendar days cannot express (business
+   days, a redacted period, a period left to another document, or a clause the upload cuts) is
+   not scored (`gold.reviewPeriodScored: false` with `gold.reviewPeriodNote`).
    `data/private/<source>/report.json` lists every document that was dropped and why.
 
 The texts stay in `data/private` (git-ignored). Only `case.json` is committed, with the source of
@@ -96,4 +103,6 @@ with automatic checks, not from a person.
 When the final cases are ready: `npm run cases:check`, then
 `npm run cases:freeze -- --version eval-v1` and commit `data/cases/FROZEN.json`. The experiment
 refuses the final split until it is frozen and stops if a frozen file changes. The checker also
-fails when a development and a final agreement are near-duplicates.
+fails when a development and a final agreement share a template, an SEC filer or the same
+milestones, and when a text differs from its `textSha256`. Without the texts (before
+`npm run cases:restore`) it says how many cases it could not compare.

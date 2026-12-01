@@ -25,16 +25,14 @@
     ],
     "reviewPeriodDays": 3,
     "changeRequestLimit": null,
+    "reviewPeriodScored": false,
+    "reviewPeriodNote": "Three business days; the contract interface counts calendar days.",
     "unsupportedTerms": [
       "second installment due by fixed date or within 30 days after completion",
       "review period counted in business days",
       "payment for completed work on termination",
       "payments non-refundable",
-      "IP retained by developer until full payment",
-      "Second installment due within thirty days after completion or by June 30, 2026, whichever occurs earlier",
-      "Payments are non-refundable except as otherwise provided in the agreement",
-      "On termination, payment is owed for completed development stages and work performed",
-      "Client may elect to prepay any installment or the full fee"
+      "IP retained by developer until full payment"
     ]
   },
   "answers": {

@@ -23,14 +23,14 @@
     ],
     "reviewPeriodDays": null,
     "changeRequestLimit": null,
+    "reviewPeriodScored": false,
+    "reviewPeriodNote": "Deliverables are deemed accepted after an acceptance period, but the period is redacted ([**]) in the public filing.",
     "unsupportedTerms": [
       "payment due within 30 days after milestone",
       "termination after three rejections or late delivery",
       "payments non-refundable except under related agreements",
       "indemnification and liability cap",
-      "each party bears own expenses",
-      "Payment within thirty days after each milestone event",
-      "Payments are non-refundable and non-creditable except as provided in the Other Agreements"
+      "each party bears own expenses"
     ]
   },
   "answers": {

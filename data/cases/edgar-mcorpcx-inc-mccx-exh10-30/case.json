@@ -1,6 +1,6 @@
 {
   "id": "edgar-mcorpcx-inc-mccx-exh10-30",
-  "split": "final",
+  "split": "development",
   "origin": {
     "kind": "real",
     "source": "sec-edgar",
@@ -41,9 +41,7 @@
       "additional on-site services billed per day",
       "out-of-pocket expense reimbursement at cost",
       "50% deposit on large approved expenses",
-      "termination for uncured material breach",
-      "Optional additional on-site services billed at a daily rate",
-      "Out-of-pocket expense reimbursement, approval requirements and advance deposits"
+      "termination for uncured material breach"
     ]
   },
   "answers": {

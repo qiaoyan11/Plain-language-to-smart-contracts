@@ -33,15 +33,14 @@
     ],
     "reviewPeriodDays": null,
     "changeRequestLimit": null,
+    "reviewPeriodScored": false,
+    "reviewPeriodNote": "Deliverables are deemed accepted after the acceptance period in the statement of work, which does not give one.",
     "unsupportedTerms": [
       "out-of-pocket expense reimbursement with cap",
       "50% deposit on large approved expenses",
       "net 10 and net 30 invoice payment terms",
       "termination for uncured material breach",
-      "suspension of work during cure period",
-      "Expense reimbursement at cost, subject to an approval cap and advance deposits for larger expenses",
-      "Initial invoice due net 10 days; subsequent invoices due net 30 days",
-      "Client responsibility for research participant incentives"
+      "suspension of work during cure period"
     ]
   },
   "answers": {

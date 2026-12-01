@@ -46,6 +46,20 @@ test('scores a case that needs one answered question', async () => {
   assert.match(heard[0], /bakery/);
   assert.equal(heard[1], 'The developer wallet is 0x70997970C51812dc3A010C7d8a1f6c1F4E0F61B2.');
   assert.match(out, /ok {4}bakery-site\.1 2 turn\(s\)/);
-  assert.match(fs.readFileSync(path.join(tmp, 'out/trial/summary.md'), 'utf8'), /Rules fully correct: 100\.0% of 1 run/);
+  const summary = fs.readFileSync(path.join(tmp, 'out/trial/summary.md'), 'utf8');
+  assert.match(summary, /Rules fully correct: 100\.0% of 1 run/);
+  // The wallet question was needed, so the first message alone was not enough; no amount was asked for.
+  assert.match(summary, /Correct from the first message, without a question: 0\.0%/);
+  assert.match(summary, /asked for a total or installment the agreement states: 0\.0% \(0 such question\(s\)\)/);
   fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('a review period the contract states in business days or leaves blank is not scored', () => {
+  const { compare } = require('../scripts/eval-cases.cjs');
+  const c = { currency: 'ETH', gold: { milestones: [{ title: 'Launch', amount: '1' }], reviewPeriodDays: 3, changeRequestLimit: null, unsupportedTerms: [] } };
+  const draft = { result: { status: 'readyForConfirmation', draftSpec: { milestones: [{ amountWei: '1000000000000000000' }], totalAmountWei: '1000000000000000000' } } };
+  assert.equal(compare(c, draft).fields.reviewPeriod, false);
+  const unscored = { ...c, gold: { ...c.gold, reviewPeriodScored: false, reviewPeriodNote: 'Three business days.' } };
+  assert.equal(compare(unscored, draft).fields.reviewPeriod, null);
+  assert.equal(compare(unscored, draft).correct, true);
 });

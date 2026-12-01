@@ -17,7 +17,7 @@ const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 const { parseUnits, formatUnits } = require('ethers');
 const { readEnvFile } = require('../backend/sepolia.cjs');
-const { readRates, similarity, ROOT } = require('./lib/cases.cjs');
+const { readRates, sameTemplate, filer, ROOT } = require('./lib/cases.cjs');
 
 const SOURCES = {
   cuad: { id: 'cuad-v1', prefix: 'cuad', dirEnv: 'CUAD_DIR' },
@@ -496,16 +496,25 @@ function mergeTerms(a, b) {
   return a.length ? a : b;
 }
 
+// Decisions a person made after reading the original documents (data/cases/review-decisions.json):
+// contracts that are not staged service agreements, and review periods that calendar days cannot express.
+function reviewDecisions() {
+  const file = path.join(CASES, 'review-decisions.json');
+  const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+  return { excluded: d.excluded ?? {}, reviewPeriodNotScored: d.reviewPeriodNotScored ?? {} };
+}
+
 function write(from, { models = DEFAULT_MODELS, final = null, reassign = false } = {}) {
   const work = workDir(from), sourceId = SOURCES[from].id;
   const { candidates, source } = JSON.parse(fs.readFileSync(path.join(work, 'candidates.json'), 'utf8'));
   const rates = readRates(CASES);
   const frozenFile = path.join(CASES, 'FROZEN.json');
   const frozen = new Set(fs.existsSync(frozenFile) ? Object.keys(JSON.parse(fs.readFileSync(frozenFile, 'utf8')).files ?? {}).map(f => f.split('/')[0]) : []);
-  const report = [], accepted = [];
+  const report = [], accepted = [], decisions = reviewDecisions();
   for (const c of candidates) {
     const files = models.map(model => path.join(work, 'gold', `${c.id}.${label(model)}.json`));
     if (!files.every(f => fs.existsSync(f))) continue;
+    if (decisions.excluded[c.id]) { report.push({ id: c.id, title: c.title, excluded: decisions.excluded[c.id] }); continue; }
     const text = fs.readFileSync(path.join(work, 'texts', `${c.id}.txt`), 'utf8');
     const checks = files.map(f => {
       const e = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -535,19 +544,23 @@ function write(from, { models = DEFAULT_MODELS, final = null, reassign = false }
     .filter(c => c.origin?.source !== sourceId || frozen.has(c.id));
   const textOf = c => { const file = c.agreement?.startsWith('private:') ? path.join(PRIVATE_CASES, c.agreement.slice(8)) : path.join(CASES, c.id, c.agreement ?? '');
     return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''; };
-  const fixed = existing.map(c => ({ id: c.id, key: c.gold ? ruleKey({ currency: c.currency, milestones: c.gold.milestones }) : null, text: textOf(c), split: c.split }));
+  const fixed = existing.map(c => ({ id: c.id, key: c.gold ? ruleKey({ currency: c.currency, milestones: c.gold.milestones }) : null,
+    text: textOf(c), filer: filer(c.origin?.url), split: c.split }));
   const kept = [];
   for (const item of accepted) {
     const key = ruleKey(item.gold);
     const same = [...fixed, ...kept].find(x => x.key === key);
     if (same) { report.find(r => r.id === item.c.id).duplicateOf = same.id; continue; }
-    kept.push({ ...item, id: item.c.id, key, text: fs.readFileSync(path.join(work, 'texts', `${item.c.id}.txt`), 'utf8') });
+    kept.push({ ...item, id: item.c.id, key, filer: filer(item.c.url), text: fs.readFileSync(path.join(work, 'texts', `${item.c.id}.txt`), 'utf8') });
   }
-  // Templates: groups of near-identical texts among the new cases and the cases that stay.
+  // Templates: one group per shared template (most of the shorter text in common) or per SEC
+  // filer (one company reuses its wording and is the same seller), among the new cases and the
+  // cases that stay.
   const all = [...fixed, ...kept], parent = all.map((_, i) => i);
   const root = i => (parent[i] === i ? i : (parent[i] = root(parent[i])));
   for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++)
-    if (i >= fixed.length || j >= fixed.length) if (similarity(all[i].text, all[j].text) >= 0.6) parent[root(i)] = root(j);
+    if (i >= fixed.length || j >= fixed.length)
+      if ((all[i].filer && all[i].filer === all[j].filer) || sameTemplate(all[i].text, all[j].text)) parent[root(i)] = root(j);
   const groups = new Map();
   all.forEach((x, i) => { const r = root(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(x); });
   // A case keeps the split it was first written with, so a teammate who trained on a development
@@ -562,7 +575,12 @@ function write(from, { models = DEFAULT_MODELS, final = null, reassign = false }
     const group = groups.get(root(all.indexOf(item)));
     const anchor = group.find(x => x !== item && splitOf(x));
     if (group.length > 1) report.find(r => r.id === item.id).sameTemplateAs = group.filter(x => x !== item).map(x => x.id);
-    if (previous.has(item.id)) item.split = previous.get(item.id);
+    // A group with any development case is all development: a final case may move there (no one
+    // trained on it), never the other way.
+    if (group.some(x => x !== item && (x.split ?? previous.get(x.id)) === 'development')) {
+      if (previous.get(item.id) === 'final') finals--;
+      item.split = 'development';
+    } else if (previous.has(item.id)) item.split = previous.get(item.id);
     else if (anchor) item.split = splitOf(anchor);
     else if (group.length > 1 || finals >= finalCount) item.split = 'development';
     else { item.split = 'final'; finals++; }
@@ -589,7 +607,9 @@ function write(from, { models = DEFAULT_MODELS, final = null, reassign = false }
     fs.writeFileSync(file, JSON.stringify({
       id: c.id, split, origin: { kind: 'real', source: sourceId, document: c.title, ...(c.url ? { url: c.url, filed: c.filed } : {}) },
       agreement: `private:${c.id}.txt`, textSha256: textHash(fs.readFileSync(path.join(work, 'texts', `${c.id}.txt`), 'utf8')), currency: g.currency,
-      gold: { name: g.name, milestones: g.milestones, reviewPeriodDays: g.reviewPeriodDays, changeRequestLimit: g.changeRequestLimit, unsupportedTerms: g.unsupportedTerms },
+      gold: { name: g.name, milestones: g.milestones, reviewPeriodDays: g.reviewPeriodDays, changeRequestLimit: g.changeRequestLimit,
+        ...(decisions.reviewPeriodNotScored[c.id] ? { reviewPeriodScored: false, reviewPeriodNote: decisions.reviewPeriodNotScored[c.id] } : {}),
+        unsupportedTerms: g.unsupportedTerms },
       answers: answers(g),
       reviewers: models.map(m => `${label(m)} (independent reading; both agreed and every amount was checked against the text)`),
       goldMethod: 'two-model agreement',
@@ -597,8 +617,9 @@ function write(from, { models = DEFAULT_MODELS, final = null, reassign = false }
     written[split]++;
   });
   written.filings = report.filter(r => r.notAgreement).length;
+  written.excluded = report.filter(r => r.excluded).length;
   const summary = { source, candidates: candidates.length, read: report.length,
-    fitBoth: report.filter(r => r.readings.every(x => x.ok)).length, accepted: kept.length, written };
+    fitBoth: report.filter(r => r.readings?.every(x => x.ok)).length, accepted: kept.length, written };
   fs.writeFileSync(path.join(work, 'report.json'), JSON.stringify({ summary, report }, null, 1) + '\n');
   return summary;
 }
@@ -713,11 +734,12 @@ async function main(argv) {
       + (s.written.duplicates ? ` ${s.written.duplicates} duplicate(s) skipped (same amounts as another case).` : '')
       + (s.written.removed ? ` ${s.written.removed} older case(s) from this source removed.` : '')
       + (s.written.filings ? ` ${s.written.filings} filing(s) that only describe an agreement left out.` : '')
+      + (s.written.excluded ? ` ${s.written.excluded} excluded after review (data/cases/review-decisions.json).` : '')
       + (s.written.skipped.length ? ` Skipped: ${s.written.skipped.join(', ')}.` : ''));
     console.log(`Details: ${path.relative(ROOT, path.join(workDir(from), 'report.json'))}. Next: npm run cases:check`);
   }
 }
 
-if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
+if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(process.env.DEBUG ? error.stack : error.message); process.exitCode = 1; });
 
 module.exports = { isCandidate, caseId, uploadText, htmlToText, edgarDocType, isFilingBody, verifyReading, agree, mergeTerms, answers, parseModelJson, fetchEdgar, prepare, gold, write, restore, GOLD_INSTRUCTIONS };

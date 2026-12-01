@@ -29,17 +29,14 @@
     ],
     "reviewPeriodDays": 10,
     "changeRequestLimit": null,
+    "reviewPeriodScored": false,
+    "reviewPeriodNote": "Ten business days; the contract interface counts calendar days.",
     "unsupportedTerms": [
       "review periods counted in business days (10, then 5 after resubmission)",
       "invoices payable within 10 business days, post-paid",
       "client may withhold disputed amount pending cure",
       "refund of unearned stage fees on termination for contractor breach",
-      "expenses reimbursed only if approved in writing",
-      "Post-paid invoicing with payment due within ten business days of invoice",
-      "Disputed amounts may be withheld pending cure, resubmission or stage acceptance",
-      "Review periods use business days, with five business days for resubmissions",
-      "Client-approved expense reimbursement",
-      "Termination refunds and retention of payments attributable to completed work"
+      "expenses reimbursed only if approved in writing"
     ]
   },
   "answers": {

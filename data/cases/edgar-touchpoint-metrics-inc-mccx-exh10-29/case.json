@@ -1,6 +1,6 @@
 {
   "id": "edgar-touchpoint-metrics-inc-mccx-exh10-29",
-  "split": "final",
+  "split": "development",
   "origin": {
     "kind": "real",
     "source": "sec-edgar",
@@ -32,10 +32,7 @@
     "unsupportedTerms": [
       "final invoice no earlier than ten weeks after effective date",
       "Net 15 payment terms",
-      "fee changes via signed addendum for scope changes",
-      "Initial invoice due upon receipt; subsequent invoices due Net 15 days",
-      "Final invoice cannot be issued before ten weeks after the Effective Date",
-      "Fee changes for scope changes require advance client authorization through a signed Estimated Addendum"
+      "fee changes via signed addendum for scope changes"
     ]
   },
   "answers": {

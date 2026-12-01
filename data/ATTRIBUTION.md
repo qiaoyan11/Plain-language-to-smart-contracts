@@ -15,6 +15,22 @@ This file records third-party material that this project adapts or redistributes
 - **Disclaimer:** The licensor provides the material "as is", with no warranties,
   as set out in the license. Common Paper does not endorse this project.
 
+## CUAD v1 (Contract Understanding Atticus Dataset)
+
+- **Title:** CUAD v1
+- **Creator:** The Atticus Project (Hendrycks, Burns, Chen and Ball, 2021, arXiv:2103.06268)
+- **Source:** https://github.com/TheAtticusProject/cuad, commit 67faa0e6023b04fcaae6cc09497ab00e5d63a2a2 (data.zip)
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+- **Use here:** the gold rules in `data/cases/cuad-*/case.json` were written from CUAD
+  contracts. The contract texts are not redistributed; `npm run cases:restore` rebuilds them.
+  The creators make no claim about the license of the underlying EDGAR contracts.
+
+## SEC EDGAR exhibits
+
+The gold rules in `data/cases/edgar-*/case.json` were written from exhibits of public SEC
+filings; each case links its document. The texts are not redistributed.
+
 ## Changes
 
 No adapted Common Paper text is in this repository yet. Add one row for each

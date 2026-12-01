@@ -336,3 +336,62 @@ test('an EDGAR filing that only describes an agreement is not a contract; its ex
   assert.equal(isFilingBody(filing), true);
   assert.equal(isFilingBody('Contract file: x.txt.\n\nWEBSITE AGREEMENT\nThe Client pays $500.'), false, 'no type line: judged by the readings');
 });
+
+test('review decisions and filers: an excluded contract is left out, one company never sits on both sides, an unscorable review period is marked', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'decisions-'));
+  const cases = path.join(tmp, 'cases'), work = path.join(tmp, 'edgar');
+  for (const d of [cases, path.join(work, 'texts'), path.join(work, 'gold')]) fs.mkdirSync(d, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'data/cases/rates.json'), path.join(cases, 'rates.json'));
+  const make = (id, n, cik) => {
+    const text = `Contract file: ${id}.txt.\n\nAgreement ${id}. ` + `Clause ${id} `.repeat(30) + ` The total fee is $${n}00. $${n}00 is payable upon launch.`;
+    fs.writeFileSync(path.join(work, 'texts', `${id}.txt`), text);
+    const reading = { fits: true, name: id, currency: 'USD', total: { amount: `${n}00`, quote: `The total fee is $${n}00` },
+      milestones: [{ title: 'Launch', amount: `${n}00`, quote: `$${n}00 is payable upon launch`, percent: null }],
+      reviewPeriodDays: null, changeRequestLimit: null, unsupportedTerms: [] };
+    for (const model of ['claude-opus-5-5', 'gpt-6.1-sol']) fs.writeFileSync(path.join(work, 'gold', `${id}.${model}.json`), JSON.stringify({ model, reading }));
+    return { id, url: `https://www.sec.gov/Archives/edgar/data/${cik}/0001/${id}.htm` };
+  };
+  const candidates = [make('edgar-a1', 11, 500), make('edgar-a2', 13, 500), make('edgar-b', 17, 600), make('edgar-c', 19, 700), make('edgar-d', 23, 800)];
+  const env = { EDGAR_DIR: work, ACCORD_CASES_DIR: cases };
+  const splits = () => Object.fromEntries(fs.readdirSync(cases).filter(f => f.startsWith('edgar-'))
+    .map(f => [f, JSON.parse(fs.readFileSync(path.join(cases, f, 'case.json'), 'utf8')).split]));
+  // First write without the filer rule's effect: edgar-a1 development, edgar-a2 final (as before the review).
+  fs.writeFileSync(path.join(work, 'candidates.json'), JSON.stringify({ source: {}, candidates }));
+  assert.equal((await run(['write', '--from', 'edgar', '--final', '2'], env)).code, 0);
+  const caseFile = id => path.join(cases, id, 'case.json');
+  const setSplit = (id, split) => fs.writeFileSync(caseFile(id), JSON.stringify({ ...JSON.parse(fs.readFileSync(caseFile(id), 'utf8')), split }));
+  setSplit('edgar-a1', 'development'); setSplit('edgar-a2', 'final'); setSplit('edgar-b', 'final'); setSplit('edgar-c', 'final'); setSplit('edgar-d', 'development');
+  fs.writeFileSync(path.join(cases, 'review-decisions.json'), JSON.stringify({
+    excluded: { 'edgar-b': 'Not a staged service agreement.' }, reviewPeriodNotScored: { 'edgar-c': 'Three business days.' } }));
+  const result = await run(['write', '--from', 'edgar', '--final', '2'], env);
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /1 excluded after review/);
+  assert.deepEqual(splits(), { 'edgar-a1': 'development', 'edgar-a2': 'development', 'edgar-c': 'final', 'edgar-d': 'development' });
+  const c = JSON.parse(fs.readFileSync(caseFile('edgar-c'), 'utf8'));
+  assert.equal(c.gold.reviewPeriodScored, false);
+  assert.equal(c.gold.reviewPeriodNote, 'Three business days.');
+  // The check finds one company on both sides even without the texts.
+  const { crossSplitDuplicates, filer } = require('../scripts/lib/cases.cjs');
+  assert.equal(filer(candidates[0].url), 'cik:500');
+  const found = crossSplitDuplicates([{ id: 'x', split: 'development', origin: { url: candidates[0].url }, gold: { milestones: [{ title: 'a', amount: '1' }] }, currency: 'USD' },
+    { id: 'y', split: 'final', origin: { url: candidates[1].url }, gold: { milestones: [{ title: 'b', amount: '2' }] }, currency: 'USD' }]);
+  assert.deepEqual(found.map(f => [f.development, f.final, f.sameFiler]), [['x', 'y', true]]);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('a case whose text differs from the fingerprint the gold rules were written for fails the check', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fingerprint-'));
+  const cases = path.join(tmp, 'cases'), priv = path.join(tmp, 'private/cases');
+  for (const d of [path.join(cases, 'cuad-x'), priv]) fs.mkdirSync(d, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'data/cases/rates.json'), path.join(cases, 'rates.json'));
+  const text = 'Contract file: x.txt.\n\nPay $100 on launch.';
+  fs.writeFileSync(path.join(priv, 'cuad-x.txt'), text + ' Edited.');
+  fs.writeFileSync(path.join(cases, 'cuad-x', 'case.json'), JSON.stringify({ id: 'cuad-x', split: 'development', origin: { kind: 'real', source: 'cuad-v1' },
+    agreement: 'private:cuad-x.txt', textSha256: require('node:crypto').createHash('sha256').update(text).digest('hex'), currency: 'USD',
+    gold: { name: 'X', milestones: [{ title: 'Launch', amount: '100' }], reviewPeriodDays: null, changeRequestLimit: null, unsupportedTerms: [] },
+    answers: { default: 'Use the agreement.' }, reviewers: ['r'] }));
+  const { loadCases } = require('../scripts/lib/cases.cjs');
+  const { report } = loadCases(cases);
+  assert.match(report[0].problems.join(), /differs from the version the gold rules were written for/);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

@@ -1,6 +1,6 @@
 {
   "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
-  "split": "final",
+  "split": "development",
   "origin": {
     "kind": "real",
     "source": "sec-edgar",
@@ -28,10 +28,7 @@
     "unsupportedTerms": [
       "payment for services rendered on termination",
       "prevailing party attorneys' fees and costs",
-      "termination for delays past the delivery date",
-      "Payment for services rendered before termination",
-      "Mutual indemnification obligations",
-      "Prevailing-party reimbursement of litigation fees and costs"
+      "termination for delays past the delivery date"
     ]
   },
   "answers": {
