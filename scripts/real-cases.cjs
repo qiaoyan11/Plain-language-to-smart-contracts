@@ -90,10 +90,20 @@ function fetchCuad(work) {
 
 // ------------------------------------------------------------------ SEC EDGAR full-text search
 
+// Phrases for fixed-fee service work paid in stages. The first eight were the first search; the
+// rest widen it. Documents already downloaded, and repeated texts, are skipped.
 const EDGAR_QUERIES = ['"website development agreement"', '"web development agreement"', '"web design agreement"',
   '"software development agreement"', '"app development agreement"', '"application development agreement"',
-  '"development services agreement"', '"statement of work" "milestone"'];
-const EDGAR_FORMS = '8-K,S-1,10-Q,10-K';
+  '"development services agreement"', '"statement of work" "milestone"',
+  '"website design and development agreement"', '"web site development agreement"', '"website design agreement"',
+  '"website development contract"', '"software development contract"', '"mobile application development agreement"',
+  '"game development agreement"', '"design services agreement"', '"video production agreement"',
+  '"independent contractor agreement" "website"', '"web design and development agreement"',
+  '"software development services agreement"', '"website development services"'];
+// Not searched: "milestone payment" or "upon completion" with "services", "development" or
+// "consulting" agreement return thousands of hits, mostly drug licensing and retainers, which never
+// fit a fixed-fee escrow (checked on CUAD).
+const EDGAR_FORMS = '8-K,S-1,S-1/A,10-Q,10-K,10-12G,F-1';
 
 /** Plain text from an EDGAR exhibit (HTML or text). */
 function htmlToText(html) {
@@ -130,7 +140,7 @@ async function secGet(url, agent, as) {
 }
 
 /** Searches EDGAR and downloads each matching exhibit once into raw/. */
-async function fetchEdgar({ queries = EDGAR_QUERIES, perQuery = 200, forms = EDGAR_FORMS } = {}) {
+async function fetchEdgar({ queries = EDGAR_QUERIES, perQuery = 1000, forms = EDGAR_FORMS } = {}) {
   const work = workDir('edgar'), sec = edgarSettings();
   fs.mkdirSync(path.join(work, 'raw'), { recursive: true });
   const indexFile = path.join(work, 'fetched.json');
@@ -138,6 +148,7 @@ async function fetchEdgar({ queries = EDGAR_QUERIES, perQuery = 200, forms = EDG
   const known = new Set(index.documents.map(d => d.key)), hashes = new Set(index.documents.map(d => d.sha256));
   let found = 0, added = 0, duplicates = 0, failed = 0;
   for (const query of queries) {
+    const before = added;
     for (let from = 0; from < perQuery; from += 100) {
       const data = await secGet(`${sec.search}?q=${encodeURIComponent(query)}&forms=${encodeURIComponent(forms)}&from=${from}`, sec.agent, 'json');
       const hits = data?.hits?.hits ?? [];
@@ -165,6 +176,7 @@ async function fetchEdgar({ queries = EDGAR_QUERIES, perQuery = 200, forms = EDG
       fs.writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');
       if (hits.length < 100 || from + 100 >= (data?.hits?.total?.value ?? 0)) break;
     }
+    console.log(`  ${query}: ${added - before} new`);
   }
   return { found, added, duplicates, failed, total: index.documents.length };
 }
@@ -615,7 +627,7 @@ function parseArgs(argv) {
     if (!arg.startsWith('--')) { words.push(arg); continue; }
     const key = arg.slice(2), value = argv[i + 1];
     if (['limit', 'jobs', 'final', 'per-query'].includes(key)) { flags[key] = Number(value); i++; }
-    else if (['ids', 'models', 'source', 'from', 'queries'].includes(key)) { flags[key] = value; i++; }
+    else if (['ids', 'models', 'source', 'from', 'queries', 'forms'].includes(key)) { flags[key] = value; i++; }
     else if (key === 'no-screen') flags.noScreen = true;
     else throw new Error(`Unknown option --${key}`);
   }
@@ -649,7 +661,7 @@ async function main(argv) {
       + '       npm run cases:restore   (rebuild the private texts of the committed real-contract cases)');
   if (from === 'edgar' && (command === 'fetch' || command === 'all')) {
     const queries = flags.queries ? flags.queries.split('|') : EDGAR_QUERIES;
-    const r = await fetchEdgar({ queries, perQuery: flags['per-query'] ?? 200 });
+    const r = await fetchEdgar({ queries, perQuery: flags['per-query'] ?? 1000, forms: flags.forms ?? EDGAR_FORMS });
     console.log(`EDGAR: ${r.found} matching exhibits, ${r.added} new, ${r.duplicates} duplicate texts, ${r.failed} failed; ${r.total} downloaded in all.`);
   }
   if (command === 'prepare' || command === 'all') {
