@@ -29,21 +29,19 @@ obeys these rules.
   keeps the base model unchanged.
 - **Adapter**: the file set that LoRA training writes.
 
-## 3. Status (2026-11-28)
+## 3. Status (2026-11-30)
 
 | Item | Status |
 | --- | --- |
 | Specification generator and fixed splits (`specs.py`) | Complete |
 | Teacher data (`data/teacher/`, 90 records) | Complete |
 | Training files (`data/train.jsonl`, `data/valid.jsonl`) | Complete |
-| Evaluation tool (`evaluate.py`) | Complete. Tested with the hosted model on 1 specification. |
-| Offline tests (`tests/finetune_test.py`, 7 tests) | Pass |
-| Training script (`train.py`) | Written. **Not run.** |
-| Local model server (`serve.py`) | Written. **Not run.** |
-| Evaluation of the base model and the fine-tuned model | Not started |
-
-`train.py` and `serve.py` were written on a computer without an NVIDIA GPU.
-Only a syntax check was done. Expect to correct them on the first run.
+| Offline tests (`tests/finetune_test.py`, 8 tests) | Pass |
+| Training (`train.py`) | Complete. One run on an RTX 5080 (16 GB), 3 epochs, approximately 19 minutes. |
+| Evaluation of the base model and the fine-tuned model | Complete on the 30 synthetic test specifications. See section 6. |
+| Base model with the code fence removed (section 5.3, step 5) | Not started |
+| Hosted reference models (section 5.6) | Not started |
+| Evaluation on the team agreements in `data/cases` (section 5.8) | Not started. The cases are not written. |
 
 ## 4. Data
 
@@ -105,6 +103,10 @@ validated final source in the format `{"source": "<Solidity>"}`.
    `export AGENT2_BASE_URL=http://127.0.0.1:8001/v1 AGENT2_MODEL=coder-base`
 3. Run `python -m finetune.evaluate --label base-7b --max-repairs 3`.
 4. Stop the server.
+5. Do steps 1 to 4 again with `--strip-fence` on the server and the label
+   `base-7b-nofence`. The base model puts its JSON in a Markdown code fence, and
+   the parser of Agent 2 refuses that. This run shows the quality of its
+   Solidity apart from the format fault. Report the two runs.
 
 ### 5.4 Train
 
@@ -136,15 +138,76 @@ all specifications and for v1 and v2 separately:
 
 Each attempt also has its failure codes. Use them for the failure analysis.
 
-Copy the three result files into `finetune/results/` and commit them. Do not
+Copy the result files into `finetune/results/` and commit them. Do not
 commit `checkpoints/`.
 
-## 6. Limits
+### 5.8 Evaluate on the team agreements
 
-- A correct v1 contract is almost the same for each specification, because the
-  parties and the amounts are constructor arguments. The model learns a
-  template and learns when to add the review-period rules. Do not report this
-  as general Solidity skill.
+`docs/EVALUATION.md` gives the team experiment. It uses the agreements in
+`data/cases` and the final scoring tests. Do this step when the cases are
+frozen.
+
+1. Start the server with the adapter (section 5.5, step 1).
+2. Set `AGENT2_BASE_URL` and `AGENT2_MODEL=coder-ft`.
+3. Run `npm run experiment -- run --name ft-7b-final --split final --model-label qwen2.5-coder-7b-ft`.
+4. Run `npm run experiment -- report --name ft-7b-final`.
+5. Do steps 1 to 4 for the base model with a different name and label.
+
+## 6. Results (2026-11-28, RTX 5080)
+
+Base model: `Qwen/Qwen2.5-Coder-7B-Instruct`, 4-bit. Test set: 30 synthetic
+specifications (15 v1, 15 v2). Maximum 3 repairs. One run for each model.
+The result files are in `finetune/results/`.
+
+| Measure | Base model | Fine-tuned model |
+| --- | --- | --- |
+| Reply accepted by the parser | 0 of 30 | 30 of 30 |
+| First attempt compiles | 0 of 30 | 29 of 30 |
+| First attempt has no blocking Slither finding | 0 of 30 | 29 of 30 |
+| First attempt passes all clause tests | 0 of 30 | 26 of 30 |
+| Validated on the first attempt | 0 of 30 | 26 of 30 (v1 15 of 15, v2 11 of 15) |
+| Validated after repair | 0 of 30 | 26 of 30 |
+| Blocking Slither findings, first and last attempt | no source | 0 and 0 |
+| Mean model calls | 1.0 | 1.4 |
+| Mean time for each specification | 24 s | 102 s |
+
+Training: validation loss 0.0439, 0.0393, 0.0366 after epochs 1, 2 and 3.
+Peak GPU memory 10.1 GB.
+
+Failure analysis:
+
+- **Base model.** All 30 replies had the JSON in a Markdown code fence. The
+  parser of Agent 2 refused them (`MODEL_FORMAT`), and no repair ran. Thus 0 of
+  30 is a format result. It does not show the quality of the Solidity. Section
+  5.3, step 5 measures that.
+- **Fine-tuned model, v2.** 4 of 15 v2 specifications failed. Three sources
+  compiled but failed the same four clause tests (deposit and access rules).
+  One source did not compile (`SOLC_9582`, a member that does not exist). The
+  failed specifications have 2 or 3 milestones and change-request limits 0, 1
+  and 3. Specifications with the same values passed. The cause is not one
+  specification type.
+- **Repair.** The 4 failed specifications used all 3 repairs. Each repair gave
+  the same failure codes. The fine-tuned model did not use the validator
+  report. The training data has only 30 repair examples, and each repair answer
+  is the final correct source, not a small change to the failed source.
+
+Examination of the training data (2026-11-30):
+
+- No test specification, wallet address or milestone amount list is in the
+  training specifications.
+- The 109 training examples have 79 different answers (40 v1, 39 v2). The
+  teacher does not write one fixed text: with addresses and numbers masked,
+  two answers are 39% the same on average (v1) and 24% (v2).
+- All agreements in the training data and the test data are synthetic. The
+  contracts come from one teacher model. None of the data is from a real
+  agreement or from public Solidity code.
+
+## 7. Limits
+
+- The parties and the amounts of a v1 contract are constructor arguments. A
+  correct v1 contract thus does not depend much on the specification. The
+  model learns the interface and when to add the review-period rules. Do not
+  report this as general Solidity skill.
 - `serve.py` does not enforce the JSON schema. A reply that is not
   `{"source": ...}` fails in the parser of Agent 2. This is the same for the
   base model and the fine-tuned model. A server with guided decoding (for

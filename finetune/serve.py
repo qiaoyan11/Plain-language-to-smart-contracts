@@ -2,15 +2,26 @@
 LoRA adapter. Agent 2 calls it through AGENT2_BASE_URL. Loopback only; one request at a time.
 
 The server does not enforce the JSON schema. The base model and the fine-tuned model get the same
-treatment: Agent 2's own parser accepts or rejects the reply.
+treatment: Agent 2's own parser accepts or rejects the reply. With --strip-fence the server removes
+one Markdown code fence around the whole reply (```json ... ```), which a server with schema-guided
+decoding would never produce; nothing inside the fence changes.
 Usage: python -m finetune.serve --base Qwen/Qwen2.5-Coder-7B-Instruct [--adapter checkpoints/agent2-7b]
            --name escrow-coder-ft --port 8001
 """
 import argparse
 import json
+import re
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+FENCE = re.compile(r'\A\s*```[A-Za-z]*[ \t]*\r?\n(.*?)\r?\n?```\s*\Z', re.S)
+
+
+def strip_fence(text):
+    """The text inside one code fence that wraps the whole reply; any other reply is unchanged."""
+    match = FENCE.match(text)
+    return match.group(1) if match else text
 
 
 def main():
@@ -20,6 +31,7 @@ def main():
     parser.add_argument('--name', required=True, help='model name that requests must use')
     parser.add_argument('--port', type=int, default=8001)
     parser.add_argument('--no-4bit', action='store_true')
+    parser.add_argument('--strip-fence', action='store_true', help='remove one code fence around the whole reply')
     args = parser.parse_args()
 
     import torch
@@ -44,9 +56,12 @@ def main():
             output = model.generate(**inputs, max_new_tokens=limit, do_sample=False, pad_token_id=tokenizer.eos_token_id)
         new = output[0][inputs['input_ids'].shape[1]:]
         stopped = len(new) < limit
+        text = tokenizer.decode(new, skip_special_tokens=True)
+        if args.strip_fence:
+            text = strip_fence(text)
         return {'id': f'local-{int(time.time() * 1000)}', 'object': 'chat.completion', 'model': args.name,
                 'choices': [{'index': 0, 'finish_reason': 'stop' if stopped else 'length',
-                             'message': {'role': 'assistant', 'content': tokenizer.decode(new, skip_special_tokens=True)}}],
+                             'message': {'role': 'assistant', 'content': text}}],
                 'usage': {'input_tokens': int(inputs['input_ids'].shape[1]), 'output_tokens': int(len(new)),
                           'total_tokens': int(inputs['input_ids'].shape[1] + len(new))}}
 

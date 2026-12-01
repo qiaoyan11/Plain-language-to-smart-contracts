@@ -3,6 +3,7 @@ import json
 import unittest
 from finetune.build_dataset import examples
 from finetune.evaluate import summarize
+from finetune.serve import strip_fence
 from finetune.specs import SPLITS, make_request, make_specs
 from shared.handoff import validate, validate_request
 
@@ -73,6 +74,16 @@ class SummaryTest(unittest.TestCase):
         self.assertEqual(s['v1']['firstAttempt_compilation'], 1.0)
         self.assertEqual(s['v2']['sourceReturned'], 0.0)
         self.assertEqual(s['all']['specifications'], 3)
+
+
+class ServeTest(unittest.TestCase):
+    def test_strip_fence_removes_only_a_fence_around_the_whole_reply(self):
+        inner = '{"source": "contract A {}"}'
+        self.assertEqual(strip_fence('```json\n' + inner + '\n```'), inner)
+        self.assertEqual(strip_fence('  ```\n' + inner + '\n```\n'), inner)
+        self.assertEqual(strip_fence(inner), inner)
+        prose = 'Here it is:\n```json\n' + inner + '\n```'
+        self.assertEqual(strip_fence(prose), prose)
 
 
 if __name__ == '__main__':
