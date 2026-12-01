@@ -60,12 +60,22 @@ function redactor(settings) {
   return text => secrets.reduce((out, secret) => out.split(secret).join('[hidden]'), String(text ?? ''));
 }
 
+// Asks the endpoint for its chain id. A failure says what the endpoint answered (HTTP status and
+// the provider's own message), so a wrong key or a network not enabled for the key is visible.
 async function chainIdAt(url) {
-  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }), signal: AbortSignal.timeout(15000) });
-  const data = await response.json();
-  if (typeof data?.result !== 'string') throw new Error('No chain id');
-  return BigInt(data.result);
+  let response;
+  try {
+    response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }), signal: AbortSignal.timeout(15000) });
+  } catch (error) {
+    throw new Error(`no answer: ${error.cause?.code || error.cause?.message || error.message || 'network error'}`);
+  }
+  const text = await response.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch { /* not JSON; the start of the body is reported */ }
+  if (response.ok && typeof data?.result === 'string') return BigInt(data.result);
+  const message = data?.error?.message || data?.message || text.trim().slice(0, 200);
+  throw new Error(`the endpoint answered HTTP ${response.status}${message ? `: ${message}` : ''}`);
 }
 
 // Opens the network and both wallets. Anything but Sepolia is refused; tests may allow one
@@ -76,10 +86,14 @@ async function connect(settings, { allowChainId = null } = {}) {
     if (!KEY.test(settings[field])) throw new Error(`${name} is missing or malformed in .env. Run: npm run sepolia -- setup`);
   let chainId;
   try { chainId = await chainIdAt(settings.rpcUrl); }
-  catch { throw new Error('Could not reach the endpoint in SEPOLIA_RPC_URL. Check the URL and the network. Nothing was sent.'); }
+  catch (error) {
+    throw new Error(`Could not use the endpoint in SEPOLIA_RPC_URL (${redactor(settings)(error.message)}). `
+      + 'Check that it is a Sepolia URL with your key and that Sepolia is enabled for that key. Nothing was sent.');
+  }
   if (chainId !== SEPOLIA_CHAIN_ID && (allowChainId === null || chainId !== BigInt(allowChainId)))
     throw new Error(`SEPOLIA_RPC_URL points to chain ${chainId}, not Sepolia (11155111). Nothing was sent.`);
-  const provider = new JsonRpcProvider(settings.rpcUrl, Number(chainId), { staticNetwork: true });
+  // No response cache: a receipt or nonce read a moment ago may already be out of date.
+  const provider = new JsonRpcProvider(settings.rpcUrl, Number(chainId), { staticNetwork: true, cacheTimeout: -1 });
   provider.pollingInterval = settings.pollingMs ?? 4000;
   const client = new Wallet(settings.clientKey, provider), developer = new Wallet(settings.providerKey, provider);
   if (client.address === developer.address) throw new Error('The client and provider test wallets must be different.');
@@ -121,6 +135,15 @@ async function waitForReceipt(provider, hash, timeoutMs) {
   }
 }
 
+// The next nonce from the endpoint itself (not a cache), never below one this process already used:
+// a public endpoint can lag a block behind a transaction it has just mined.
+const usedNonces = new Map();
+async function nextNonce(provider, address) {
+  const reported = Number(await provider.send('eth_getTransactionCount', [address, 'pending']));
+  return Math.max(reported, (usedNonces.get(address) ?? -1) + 1);
+}
+const noteNonce = (address, nonce) => usedNonces.set(address, Math.max(nonce, usedNonces.get(address) ?? -1));
+
 async function broadcast(provider, raw) {
   try { await provider.broadcastTransaction(raw); }
   catch (error) {
@@ -146,7 +169,7 @@ async function sendStep(net, journal, key, signer, request, { timeoutMs = 10 * 6
       await broadcast(net.provider, entry.raw);
     }
   } else {
-    const tx = await signer.populateTransaction(request);
+    const tx = await signer.populateTransaction({ ...request, nonce: await nextNonce(net.provider, signer.address) });
     const cost = BigInt(tx.gasLimit) * BigInt(tx.maxFeePerGas ?? tx.gasPrice) + BigInt(tx.value ?? 0);
     const balance = await net.provider.getBalance(signer.address);
     if (balance < cost)
@@ -158,7 +181,12 @@ async function sendStep(net, journal, key, signer, request, { timeoutMs = 10 * 6
     entry = journal.set(key, { hash: parsed.hash, nonce: parsed.nonce, from: signer.address, raw,
       signedAt: new Date().toISOString(),
       ...(parsed.to === null ? { expectedAddress: getCreateAddress({ from: signer.address, nonce: parsed.nonce }) } : {}) });
-    await broadcast(net.provider, raw);
+    noteNonce(signer.address, parsed.nonce);
+    try { await broadcast(net.provider, raw); }
+    catch (error) {
+      if (!await net.provider.getTransaction(parsed.hash).catch(() => null)) journal.retire(key, 'The network refused the transaction.');
+      throw error;
+    }
   }
   log(`  waiting for the network: ${net.txLink(entry.hash)}`);
   const receipt = await waitForReceipt(net.provider, entry.hash, timeoutMs);
@@ -169,32 +197,49 @@ async function sendStep(net, journal, key, signer, request, { timeoutMs = 10 * 6
 }
 
 // The escrow as Agent 3 and the operation checks see it, read at one block.
+// A public endpoint spreads requests over several nodes, and one of them may not have the newest
+// block yet ("Unknown block number", "header not found"). Such a read is repeated briefly; any
+// other error is thrown at once.
+const LAGGING_NODE = /unknown block|header not found|block not found|missing trie node/i;
+async function retryLagging(read, { tries = 20, waitMs = 1000 } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await read(); }
+    catch (error) {
+      const text = `${error?.error?.message ?? ''} ${error?.message ?? ''}`;
+      if (attempt >= tries || !LAGGING_NODE.test(text)) throw error;
+      await new Promise(resolve => setTimeout(resolve, waitMs));
+    }
+  }
+}
+
 async function readSnapshot(net, project, abi) {
   if (!project.contractAddress) return structuredClone(project);
-  const contract = new Contract(project.contractAddress, abi, net.provider);
-  const call = (name, ...args) => contract.getFunction(name)(...args);
-  // Read at a block that includes every transaction already recorded; an endpoint may lag a moment.
-  const floor = Math.max(0, ...project.transactions.map(tx => tx.blockNumber));
-  let blockTag = Number(await net.provider.send('eth_blockNumber', []));
-  for (let tries = 0; blockTag < floor && tries < 60; tries++) {
-    await new Promise(resolve => setTimeout(resolve, net.provider.pollingInterval));
-    blockTag = Number(await net.provider.send('eth_blockNumber', []));
-  }
-  if (blockTag < floor) throw new Error('The network endpoint is behind the transactions already sent. Try again shortly.');
-  const review = abi.some(item => item.type === 'function' && item.name === 'claimMilestone');
-  const milestones = await Promise.all(project.milestones.map(async m => ({ id: m.id, title: m.title,
-    amountWei: (await call('milestoneAmount', m.id, { blockTag })).toString(),
-    paid: await call('isPaid', m.id, { blockTag }),
-    ...(review ? { deliveredAt: Number(await call('deliveredAt', m.id, { blockTag })),
-      changeRequests: Number(await call('changeRequests', m.id, { blockTag })) } : {}) })));
-  return { ...structuredClone(project), milestones,
-    clientWallet: await call('client', { blockTag }), developerWallet: await call('provider', { blockTag }),
-    totalAmountWei: (await call('totalAmount', { blockTag })).toString(),
-    funded: await call('funded', { blockTag }),
-    escrowBalanceWei: (await net.provider.getBalance(project.contractAddress, blockTag)).toString(),
-    ...(review ? { review: { periodSeconds: Number(await call('reviewPeriod', { blockTag })),
-      changeRequestLimit: Number(await call('changeRequestLimit', { blockTag })),
-      chainTime: Number((await net.provider.getBlock(blockTag)).timestamp) } } : {}) };
+  return retryLagging(async () => {
+    const contract = new Contract(project.contractAddress, abi, net.provider);
+    const call = (name, ...args) => contract.getFunction(name)(...args);
+    // Read at a block that includes every transaction already recorded; an endpoint may lag a moment.
+    const floor = Math.max(0, ...project.transactions.map(tx => tx.blockNumber));
+    let blockTag = Number(await net.provider.send('eth_blockNumber', []));
+    for (let tries = 0; blockTag < floor && tries < 60; tries++) {
+      await new Promise(resolve => setTimeout(resolve, net.provider.pollingInterval));
+      blockTag = Number(await net.provider.send('eth_blockNumber', []));
+    }
+    if (blockTag < floor) throw new Error('The network endpoint is behind the transactions already sent. Try again shortly.');
+    const review = abi.some(item => item.type === 'function' && item.name === 'claimMilestone');
+    const milestones = await Promise.all(project.milestones.map(async m => ({ id: m.id, title: m.title,
+      amountWei: (await call('milestoneAmount', m.id, { blockTag })).toString(),
+      paid: await call('isPaid', m.id, { blockTag }),
+      ...(review ? { deliveredAt: Number(await call('deliveredAt', m.id, { blockTag })),
+        changeRequests: Number(await call('changeRequests', m.id, { blockTag })) } : {}) })));
+    return { ...structuredClone(project), milestones,
+      clientWallet: await call('client', { blockTag }), developerWallet: await call('provider', { blockTag }),
+      totalAmountWei: (await call('totalAmount', { blockTag })).toString(),
+      funded: await call('funded', { blockTag }),
+      escrowBalanceWei: (await net.provider.getBalance(project.contractAddress, blockTag)).toString(),
+      ...(review ? { review: { periodSeconds: Number(await call('reviewPeriod', { blockTag })),
+        changeRequestLimit: Number(await call('changeRequestLimit', { blockTag })),
+        chainTime: Number((await net.provider.getBlock(blockTag)).timestamp) } } : {}) };
+  });
 }
 
 function deployRequest(artifact, net, milestones) {
@@ -211,4 +256,4 @@ function actionRequest(net, address, abi, action, milestoneId, valueWei) {
 const bytecodeHash = bytecode => 'sha256:' + createHash('sha256').update(bytecode).digest('hex');
 
 module.exports = { SEPOLIA_CHAIN_ID, EXPLORER, readEnvFile, readSettings, createWallets, redactor, connect, openJournal,
-  sendStep, readSnapshot, deployRequest, actionRequest, bytecodeHash };
+  sendStep, broadcast, waitForReceipt, nextNonce, noteNonce, retryLagging, readSnapshot, deployRequest, actionRequest, bytecodeHash };

@@ -44,7 +44,7 @@ function openStateStore(directory) {
     }
     const exists = fs.existsSync(filename);
     const saved = exists ? JSON.parse(fs.readFileSync(filename, 'utf8')) : null;
-    if (exists && (saved?.format !== 1 || !saved.chain || !Array.isArray(saved.projects)
+    if (exists && (saved?.format !== 1 || !(saved.chain || saved.network) || !Array.isArray(saved.projects)
         || !Array.isArray(saved.deployments) || !Array.isArray(saved.draftOrigins)
         || !Array.isArray(saved.recoveredProjectIds) || !Array.isArray(saved.drafts)
         || !saved.generation || !['agreements', 'runs', 'keys'].every(k => Array.isArray(saved.generation[k]))))

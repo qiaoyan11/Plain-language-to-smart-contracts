@@ -14,6 +14,12 @@ def market(prices, provider='CoinGecko', stale=False):
             'asOf': '2026-11-27T17:40:00Z', 'stale': stale}
 
 
+
+def at_rate(amount, per_eth):
+    """Wei for an amount at a price per ETH, rounded to 6 ETH decimals as Agent 1 does."""
+    value = Fraction(amount) * 10**18 / Fraction(per_eth)
+    return int((value / currency.STEP + Fraction(1, 2)).__floor__() * currency.STEP)
+
 class ParseTests(unittest.TestCase):
     def test_everyday_amounts_in_english_and_chinese(self):
         cases = {'USD $8,000': ('USD', 8000), '$5k': ('USD', 5000), '1,800 dollars': ('USD', 1800),
@@ -247,14 +253,98 @@ class EverydayRequestTests(unittest.TestCase):
         self.assertEqual(sum(amounts), int(result['draftSpec']['totalAmountWei']))
         self.assertLessEqual(max(amounts) - min(amounts), currency.STEP)
 
-    def test_a_worked_out_figure_without_the_users_word_is_still_asked_about(self):
-        # Without "the rest" in the user's text, or with a figure that does not fit, it is asked.
+    def test_the_one_payment_left_is_the_total_minus_the_others_and_a_misfit_is_asked(self):
+        # The escrow holds exactly the total, so a single open payment can only be the difference.
+        # It is taken when the model's own figure is that difference; the program redoes the sum.
         message = 'Wedding photographer, \u00a31,800. \u00a3500 to book the date, then after the edited photos.'
         result = self.run_case(message, '\u00a31,800', ['\u00a3500', '\u00a31,300'], rates={'GBP': '1271.31'})
-        self.assertIsNone(result['draftSpec']['milestones'][1]['amountWei'])
+        amounts = [int(m['amountWei']) for m in result['draftSpec']['milestones']]
+        self.assertEqual(amounts, [at_rate(500, '1271.31'), at_rate(1300, '1271.31')])
+        self.assertEqual(int(result['draftSpec']['totalAmountWei']), sum(amounts))
+        self.assertFalse([q for q in result['questions'] if 'amountWei' in q['field']])
         message = 'Wedding photographer, \u00a31,800. \u00a3500 to book the date, the rest after the photos.'
         result = self.run_case(message, '\u00a31,800', ['\u00a3500', '\u00a31,000'], rates={'GBP': '1271.31'})
         self.assertIsNone(result['draftSpec']['milestones'][1]['amountWei'])
+
+    def test_worked_out_figures_are_recomputed_exactly(self):
+        eth = lambda text: int(Fraction(text) * 10**18)
+        result = self.run_case('Total 2 ETH. Design 0.5 ETH, build 0.7 ETH, and the final payment at launch closes it out.',
+                               '2 ETH', ['0.5 ETH', '0.7 ETH', '0.8 ETH'])
+        self.assertEqual([int(m['amountWei']) for m in result['draftSpec']['milestones']], [eth('0.5'), eth('0.7'), eth('0.8')])
+        self.assertEqual(int(result['draftSpec']['totalAmountWei']), eth('2'))
+        result = self.run_case('Logo work for 1 ETH: 30% when the sketches are approved, 70% for the final files.',
+                               '1 ETH', ['0.3 ETH', '0.7 ETH'])
+        self.assertEqual([int(m['amountWei']) for m in result['draftSpec']['milestones']], [eth('0.3'), eth('0.7')])
+        result = self.run_case('Logo: $300 for the first concepts and $500 for the final files.', '$800', ['$300', '$500'])
+        amounts = [int(m['amountWei']) for m in result['draftSpec']['milestones']]
+        self.assertEqual(amounts, [at_rate(300, '1667.36'), at_rate(500, '1667.36')])
+        self.assertEqual(int(result['draftSpec']['totalAmountWei']), sum(amounts))
+        self.assertFalse([q for q in result['questions'] if q['field'] == 'totalAmountWei'])
+
+    def test_a_figure_the_users_numbers_do_not_force_is_still_asked(self):
+        def open_fields(message, total, amounts):
+            result = self.run_case(message, total, amounts)
+            return [q['field'] for q in result['questions'] if 'Wallet' not in q['field']]
+        # The model's remainder does not add up to the total.
+        self.assertIn('milestones.3.amountWei', open_fields(
+            'Total 2 ETH. Design 0.5 ETH, build 0.7 ETH, and the final payment at launch closes it out.',
+            '2 ETH', ['0.5 ETH', '0.7 ETH', '0.9 ETH']))
+        # Two payments open and no equal split asked for: the model chose the split, so it is asked.
+        fields = open_fields('Total 2 ETH. Design 0.5 ETH, then the build and the launch.', '2 ETH',
+                             ['0.5 ETH', '0.75 ETH', '0.75 ETH'])
+        self.assertIn('milestones.2.amountWei', fields)
+        self.assertIn('milestones.3.amountWei', fields)
+        # "the same freelancer" is not "the same amount".
+        fields = open_fields('Total $900 to the same freelancer, paid over three stages.', '$900', ['$300', '$300', '$300'])
+        self.assertIn('milestones.1.amountWei', fields)
+        # Another amount the user wrote could be the real total.
+        self.assertIn('totalAmountWei', open_fields(
+            'Logo: $300 for the first concepts and $500 for the final files. I had budgeted $1,000.', '$800', ['$300', '$500']))
+        # Two currencies: the user decides.
+        self.assertIn('totalAmountWei', open_fields(
+            'Logo: $300 for the first concepts and 0.2 ETH for the final files.', '$633.47', ['$300', '0.2 ETH']))
+
+    def test_random_schedules_are_exact_and_wrong_figures_are_always_asked(self):
+        import random
+        rng = random.Random(4011)
+        def text(value, unit):
+            return (f'{value:.3f}'.rstrip('0').rstrip('.') + ' ETH') if unit == 'ETH' else f'${value:,}'
+        for case in range(240):
+            unit = 'ETH' if case % 2 else 'USD'
+            n = rng.randint(2, 4)
+            values = ([Fraction(rng.randint(1, 900), 1000) for _ in range(n)] if unit == 'ETH'
+                      else [rng.randint(50, 5000) for _ in range(n)])
+            whole = sum(values)
+            wrong = case % 4 >= 2
+            if case % 8 < 4:
+                # One payment left open; the model works out the remainder (or gets it wrong).
+                gap = rng.randrange(n)
+                named = [f'stage {i + 1}: {text(v, unit)}' for i, v in enumerate(values) if i != gap]
+                message = f'Total {text(whole, unit)}. ' + ', '.join(named) + f', and stage {gap + 1} closes it out.'
+                figures = list(values)
+                if wrong:
+                    figures[gap] += Fraction(1, 1000) if unit == 'ETH' else 1
+                result = self.run_case(message, text(whole, unit), [text(v, unit) for v in figures])
+                open_field = f'milestones.{gap + 1}.amountWei'
+            else:
+                # No total written; the model adds the payments up (or gets it wrong).
+                message = ', '.join(f'stage {i + 1}: {text(v, unit)}' for i, v in enumerate(values)) + '.'
+                claimed = whole + ((Fraction(1, 1000) if unit == 'ETH' else 1) if wrong else 0)
+                result = self.run_case(message, text(claimed, unit), [text(v, unit) for v in values])
+                open_field = 'totalAmountWei'
+            spec = result['draftSpec']
+            asked = {q['field'] for q in result['questions']}
+            with self.subTest(case=case, message=message):
+                if wrong:
+                    self.assertIn(open_field, asked)
+                    self.assertFalse(spec['totalAmountWei'] and all(m['amountWei'] for m in spec['milestones'])
+                                     and open_field not in asked)
+                    continue
+                self.assertNotIn(open_field, asked)
+                expected = ([int(v * 10**18) for v in values] if unit == 'ETH'
+                            else [at_rate(v, '1667.36') for v in values])
+                self.assertEqual([int(m['amountWei']) for m in spec['milestones']], expected)
+                self.assertEqual(int(spec['totalAmountWei']), sum(expected))
 
     def test_a_share_word_counts_only_as_a_whole_word_the_user_wrote(self):
         from agent1.service import natural_word

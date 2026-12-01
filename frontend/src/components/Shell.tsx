@@ -54,12 +54,7 @@ export function Shell({
           Accord
         </Link>
         <nav aria-label="Main" className="flex items-center gap-5 text-sm">
-          <span
-            className="network-badge"
-            title="Contracts run on a test network. Amounts are test ETH; no real money moves."
-          >
-            Test network
-          </span>
+          <NetworkBadge />
           <Link
             to="/projects"
             className="font-semibold text-primary hover:underline underline-offset-4"
@@ -114,6 +109,33 @@ export function Row({
         {value}
       </span>
     </div>
+  );
+}
+
+/** Which test network the server uses: its own private chain, or the public Sepolia network. */
+function NetworkBadge() {
+  const [sepolia, setSepolia] = useState(false);
+  useEffect(() => {
+    let current = true;
+    api
+      .getLocalAccounts()
+      .then((accounts) => current && setSepolia(accounts.mode === "sepolia"))
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+  }, []);
+  return (
+    <span
+      className="network-badge"
+      title={
+        sepolia
+          ? "Contracts run on Sepolia, Ethereum's public test network. Amounts are test ETH; no real money moves."
+          : "Contracts run on a test network. Amounts are test ETH; no real money moves."
+      }
+    >
+      {sepolia ? "Sepolia test network" : "Test network"}
+    </span>
   );
 }
 

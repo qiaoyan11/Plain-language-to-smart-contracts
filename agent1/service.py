@@ -440,6 +440,14 @@ def round_step(value):
     return int((Fraction(value) / currency.STEP + Fraction(1, 2)).__floor__()) * currency.STEP
 
 
+def asked_for(kind, sources):
+    """Whether the user wrote a share word of this kind ("equal", "rest"). A bare "the same"
+    ("the same freelancer") does not ask for equal payments."""
+    said = [' '.join(source.casefold().split()) for source in sources]
+    return any(_written(word, text) for group, _, words in SHARE_GROUPS if group == kind
+               for word in words if not (kind == 'equal' and word == 'the same') for text in said)
+
+
 def computed_shares(rows, milestones, total, sources, words):
     """Shares the model worked out although the user only said "the rest" or "equal payments".
 
@@ -448,11 +456,8 @@ def computed_shares(rows, milestones, total, sources, words):
     did write the matching share word and the figure agrees with it, the share word decides:
     the program computes the amount from the agreed total, exactly as if the word had been quoted.
     """
-    said = [' '.join(source.casefold().split()) for source in sources]
-
     def wrote(kind):
-        return any(_written(word, text) for group, _, group_words in SHARE_GROUPS if group == kind
-                   for word in group_words for text in said)
+        return asked_for(kind, sources)
 
     figures = {}
     for row, milestone in zip(rows, milestones):
@@ -552,6 +557,107 @@ def fill_cumulative_amounts(rows, milestones, total, sources):
     return resolved
 
 
+def money_of(quote):
+    """An amount in its own currency, ('ETH', value) or (fiat code, value); None for words or %."""
+    if not isinstance(quote, str):
+        return None
+    text = quote.strip()
+    match = AMOUNT.fullmatch(text)
+    if match:
+        kind = match[2].lower()
+        if kind == 'eth':
+            return ('ETH', Fraction(match[1]))
+        if kind == 'wei':
+            return ('ETH', Fraction(match[1]) / 10**18)
+        return None
+    fiat = currency.parse(text)
+    return (fiat[0], Fraction(fiat[1])) if fiat else None
+
+
+def stated_figures(sources):
+    """Every amount the user wrote, in its own currency, and every percentage in the order written.
+
+    Exchange rates ("1 ETH = 1,000 USD") are left out: they are not amounts of the agreement.
+    """
+    money, percents = [], []
+    for source in sources:
+        rates = [m.span() for pattern in (currency.RATE_AFTER, currency.RATE_BEFORE) for m in pattern.finditer(source)]
+        inside = lambda span: any(start <= span[0] and span[1] <= end for start, end in rates)
+        for found in AMOUNT.finditer(source):
+            if inside(found.span()) or re.match(r'\s*(?:=|\uff1d|equals\b|is worth\b)', source[found.end():], re.I):
+                continue
+            if found[2] in ('%', '\uff05'):
+                percents.append(Fraction(found[1]))
+            else:
+                money.append(money_of(found[0]))
+        for found in re.finditer(currency.AMOUNT_TEXT, source, re.I):
+            parsed = currency.parse(found[0].strip())
+            if parsed and not inside(found.span()):
+                money.append((parsed[0], Fraction(parsed[1])))
+    return [m for m in money if m], percents
+
+
+def wei_of(money, sources):
+    code, value = money
+    if code == 'ETH':
+        wei = value * 10**18
+        return str(int(wei)) if wei.denominator == 1 and 0 < wei <= MAX_UINT else None
+    wei = currency.wei_for(code, value, sources)
+    return str(wei) if wei and wei <= MAX_UINT else None
+
+
+def derive_stated_arithmetic(rows, milestones, total, total_quote, sources, protected):
+    """Accept figures the model worked out from the user's own figures, after redoing the arithmetic.
+
+    "2 ETH: 0.5 ETH for design, 0.7 ETH for the build, launch gets what's left over" -> 0.8 ETH;
+    "30% at design, 70% at launch" of 1 ETH -> 0.3 and 0.7 ETH; "$500 and $300" -> total $800.
+    The model's figure is never taken on trust. All arithmetic is exact, in the currency the user
+    wrote, and a figure is accepted only when:
+      - every amount involved is one the user wrote, in one currency;
+      - for open milestones: the user wrote the total, the schedule adds up to it exactly, and each
+        open milestone is the n-th percentage the user wrote for the n-th milestone, an equal share
+        the user asked for ("equal", "evenly"), or the single remainder;
+      - for the total: every milestone amount was written by the user, the total is their exact
+        sum, and the user wrote no other amount in that currency that could be a different total.
+    Anything else stays a question. Returns (total, ids of milestones filled here).
+    """
+    claims = [money_of(row['amount']) for row in rows]
+    if not rows or any(c is None for c in claims) or len({c[0] for c in claims}) != 1:
+        return total, set()
+    code = claims[0][0]
+    values = [c[1] for c in claims]
+    if any(v <= 0 for v in values):
+        return total, set()
+    stated, percents = stated_figures(sources)
+    if any(c != code for c, _ in stated):
+        return total, set()  # Mixed currencies: the user decides.
+    written = {v for _, v in stated}
+    claimed_total = money_of(total_quote)
+    if claimed_total and claimed_total[0] != code:
+        return total, set()
+    filled = set()
+    open_ids = [m['id'] for m in milestones if m['amountWei'] is None]
+    if (total and open_ids and claimed_total and claimed_total[1] in written and sum(values) == claimed_total[1]
+            and not any(f'milestones.{mid}.amountWei' in protected for mid in open_ids)
+            and all(values[m['id'] - 1] in written for m in milestones if m['id'] not in open_ids)):
+        whole = claimed_total[1]
+        explained = {mid for mid in open_ids
+                     if mid <= len(percents) and values[mid - 1] == whole * percents[mid - 1] / 100}
+        if asked_for('equal', sources) and len(set(values)) == 1:
+            explained |= set(open_ids)
+        if len([mid for mid in open_ids if mid not in explained]) <= 1:
+            amounts = {mid: wei_of((code, values[mid - 1]), sources) for mid in open_ids}
+            if all(amounts.values()):
+                for mid, wei in amounts.items():
+                    milestones[mid - 1]['amountWei'] = wei
+                filled = set(open_ids)
+    if (total is None and 'totalAmountWei' not in protected and claimed_total
+            and all(m['amountWei'] for m in milestones) and all(v in written for v in values)
+            and claimed_total[1] == sum(values) and all(v in values or v == sum(values) for v in written)):
+        total = wei_of(claimed_total, sources)
+    return total, filled
+
+
 def converted(quote):
     return isinstance(quote, str) and not AMOUNT.fullmatch(quote.strip()) and bool(currency.parse(quote))
 
@@ -571,13 +677,14 @@ def named_amounts(message):
     return tokens
 
 
-def complete_schedule(message, rows, milestones, row_units, total, disputed):
+def complete_schedule(message, rows, milestones, row_units, total, disputed, model_total=None):
     """Amount fields settled by one message that states every milestone amount in ETH or wei.
 
-    The total is settled too when the same message states it as the sum, or when the amounts
-    add up to the agreed total. Percentages always add up to the total, so they settle only
-    when the message also states that total. A message that also names another candidate
-    amount, or whose amounts the model disputes this turn, settles nothing.
+    The total is settled too when the same message states it as the sum, when the amounts
+    add up to the agreed total, or when the message states no total and the model's own total
+    is exactly their sum. Percentages always add up to the total, so they settle only when the
+    message also states that total. A message that also names another candidate amount, or
+    whose amounts the model disputes this turn, settles nothing.
     """
     if not rows or not all(m['amountWei'] for m in milestones):
         return set()
@@ -596,7 +703,10 @@ def complete_schedule(message, rows, milestones, row_units, total, disputed):
         allowed.add(('wei', Fraction(int(milestone['amountWei']))))
     calculated = str(sum(int(m['amountWei']) for m in milestones))
     # A total written in another currency may differ from the sum by the 6-decimal rounding.
-    slack = currency.STEP * len(milestones)
+    # With ETH or wei only there is no rounding, so a small milestone is never taken for the total.
+    fiat = any(converted(row['amount']) for row in rows) or any(
+        currency.parse(found[0].strip()) for found in re.finditer(currency.AMOUNT_TEXT, message, re.I))
+    slack = currency.STEP * len(milestones) if fiat else 0
     close = lambda token: token and token[0] == 'wei' and abs(token[1] - int(calculated)) <= slack
     allowed.add(('wei', Fraction(int(calculated))))
     # "1 ETH = 1,000 USD" is an exchange rate, not a candidate amount.
@@ -610,6 +720,12 @@ def complete_schedule(message, rows, milestones, row_units, total, disputed):
     if calculated in stated:
         return fields | {'totalAmountWei'}
     if absolute and total == calculated:
+        return fields | {'totalAmountWei'}
+    # "Milestone 1: 0.002 ETH. Milestone 2: 0.003 ETH" with no total: the model may add them up
+    # ("0.005 ETH"). That figure is not in the message, but the message names no other amount.
+    summed = (isinstance(model_total, str) and AMOUNT.fullmatch(model_total.strip()) is not None
+              and amount_token(model_total) == ('wei', Fraction(int(calculated))))
+    if absolute and total is None and summed:
         return fields | {'totalAmountWei'}
     return fields if absolute else set()
 
@@ -814,6 +930,13 @@ def reconcile(payload, extractor):
     cumulative = fill_cumulative_amounts(rows, milestones, total, sources)
     # "Half now and the rest on delivery": shares of the agreed total need no exact figure from the user.
     natural = fill_natural_amounts(rows, milestones, total, sources) | cumulative
+    # Figures the model worked out ("whatever is left", "30% of", a sum): kept only after the
+    # program redoes the arithmetic from the user's own figures.
+    had_total = total
+    total, derived = derive_stated_arithmetic(rows, milestones, total, total_quote, sources, protected_fields)
+    natural |= derived
+    if total and not had_total:
+        questions = [q for q in questions if q['field'] != 'totalAmountWei']
     for milestone in milestones:
         if not milestone['amountWei']:
             ask(f'milestones.{milestone["id"]}.amountWei', f'What exact amount is payable for milestone {milestone["id"]}?')
@@ -856,7 +979,7 @@ def reconcile(payload, extractor):
                 and value_of(row['amount'], current_sources, set(), total, row_units[index - 1]) == milestone['amountWei']):
             deterministic.add(f'milestones.{index}.amountWei')
     disputed = {canonical_field(q['field']) for q in terms['questions'] if q.get('kind') != 'missing'}
-    restated = complete_schedule(payload['message'], rows, milestones, row_units, total, disputed)
+    restated = complete_schedule(payload['message'], rows, milestones, row_units, total, disputed, total_quote)
     if restated:
         # The newest message states the whole schedule itself, so it answers every open amount
         # question, including a total the model could only quote in another currency.

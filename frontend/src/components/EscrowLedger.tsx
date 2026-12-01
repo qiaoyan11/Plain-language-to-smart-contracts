@@ -1,3 +1,4 @@
+import { txLink } from "@/lib/network";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatWei, type Project } from "@/api/client";
@@ -29,10 +30,38 @@ function transactionLabel(tx: Transaction) {
   return tx.action;
 }
 
-function Receipt({ tx }: { tx: Transaction }) {
+function TxHash({ project, hash }: { project: Project; hash: string }) {
+  const link = txLink(project, hash);
+  return link ? (
+    <a href={link} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+      {hash}
+    </a>
+  ) : (
+    <>{hash}</>
+  );
+}
+
+function Receipt({ project, tx }: { project: Project; tx: Transaction }) {
   return (
     <p className="mt-1 break-all font-mono text-xs text-muted-foreground">
-      Receipt · block {tx.blockNumber} · {tx.hash}
+      Receipt · block {tx.blockNumber} · <TxHash project={project} hash={tx.hash} />
+    </p>
+  );
+}
+
+/** Sepolia only: a transaction sent and still waiting for the network. The page refreshes itself. */
+export function PendingTransaction({ project }: { project: Project }) {
+  const tx = project.pendingTransaction;
+  if (!tx) return null;
+  const label =
+    tx.action === "deploy" ? "Deployment" : transactionLabel({ ...tx, blockNumber: 0, status: 1 });
+  return (
+    <p role="status" className="mt-4 rounded-xl border border-border bg-muted/40 p-3 text-sm">
+      Waiting for Sepolia to confirm: {label}. It was sent once and will not be sent again; this
+      page updates when it is confirmed.{" "}
+      <span className="break-all font-mono text-xs">
+        <TxHash project={project} hash={tx.hash} />
+      </span>
     </p>
   );
 }
@@ -145,7 +174,7 @@ export function MilestoneLedger({
           <p className="mt-1 text-xs text-muted-foreground" title={project.clientWallet}>
             From the client, {shortAddress(project.clientWallet)}
           </p>
-          {deposit && <Receipt tx={deposit} />}
+          {deposit && <Receipt project={project} tx={deposit} />}
         </li>
         {project.milestones.map((m) => {
           const receipt = m.paid
@@ -171,7 +200,7 @@ export function MilestoneLedger({
                   {shortAddress(project.developerWallet)}
                 </span>
               </p>
-              {receipt && <Receipt tx={receipt} />}
+              {receipt && <Receipt project={project} tx={receipt} />}
             </li>
           );
         })}
@@ -190,7 +219,7 @@ export function TransactionHistory({ project }: { project: Project }) {
           <li key={tx.hash} className="border-b border-border py-3 text-sm">
             {transactionLabel(tx)} · block {tx.blockNumber}
             <span className="block break-all font-mono text-xs text-muted-foreground">
-              {tx.hash}
+              <TxHash project={project} hash={tx.hash} />
             </span>
           </li>
         ))}

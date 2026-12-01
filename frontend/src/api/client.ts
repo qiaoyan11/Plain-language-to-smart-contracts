@@ -78,6 +78,10 @@ export interface Project extends Omit<ProjectDraft, "milestones"> {
     status: number;
   }[];
   createdAt: string;
+  /** Sepolia only: the public network and its block explorer. */
+  network?: { chainId: number; name: "sepolia"; explorer: string | null };
+  /** Sepolia only: a signed transaction the network has not confirmed yet. */
+  pendingTransaction?: { action: string; milestoneId?: number; hash: string };
 }
 export type ProjectAction =
   { action: "deploy" } | { action: "deposit" } | { action: "acceptMilestone"; milestoneId: number };
@@ -376,7 +380,11 @@ export const api = {
     if (MOCK_MODE) throw new Error("No session in mock mode.");
     return request("/session");
   },
-  async getLocalAccounts(): Promise<{ clientWallet: string; developerWallet: string }> {
+  async getLocalAccounts(): Promise<{
+    clientWallet: string;
+    developerWallet: string;
+    mode?: "local-chain" | "sepolia";
+  }> {
     return request("/local-accounts");
   },
   getSimulateFailure(): boolean {

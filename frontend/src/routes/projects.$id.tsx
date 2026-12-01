@@ -15,7 +15,9 @@ import {
   ProjectLink,
   RefreshHelp,
   TransactionHistory,
+  PendingTransaction,
 } from "@/components/EscrowLedger";
+import { addressLink, onSepolia } from "@/lib/network";
 import { amountText, rateText, singleRate } from "@/lib/money";
 import { takeAutoDeploy } from "@/lib/autoDeploy";
 import {
@@ -86,7 +88,8 @@ export function DetailPage({ id }: { id: string }) {
     refetchOnReconnect: "always",
     refetchInterval: (q) =>
       reconnectDelay(q.state.error) ||
-      (q.state.data?.run && !q.state.data.run.finishedAt ? 2000 : false),
+      (q.state.data?.run && !q.state.data.run.finishedAt ? 2000 : false) ||
+      (q.state.data?.project.pendingTransaction ? 5000 : false),
   });
   const originId = query.data?.context.draftOrigin?.draftId;
   const origin = useQuery({
@@ -354,11 +357,27 @@ export function DetailPage({ id }: { id: string }) {
                 naturalLanguageEnabled={Boolean(context.operationsEnabled)}
               />
               <PaymentLimits review={Boolean(project.review)} />
+              <PendingTransaction project={project} />
               <TransactionHistory project={project} />
               <details className="mt-4">
                 <summary>Deployment details</summary>
                 <Row label="Contract address" value={deployment.contractAddress} mono />
-                <Row label="Network (chain ID)" value={`Test network (${deployment.chainId})`} />
+                <Row
+                  label="Network (chain ID)"
+                  value={`${onSepolia(project) ? "Sepolia" : "Test network"} (${deployment.chainId})`}
+                />
+                {addressLink(project, deployment.contractAddress) && (
+                  <p className="text-sm">
+                    <a
+                      href={addressLink(project, deployment.contractAddress)!}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-2"
+                    >
+                      View the contract on Etherscan
+                    </a>
+                  </p>
+                )}
                 <Row label="Generation run" value={deployment.runId} mono />
                 <Row label="Source hash" value={deployment.sourceHash} mono />
               </details>

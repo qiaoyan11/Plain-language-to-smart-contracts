@@ -1,3 +1,4 @@
+import { onSepolia } from "@/lib/network";
 import { useEffect, useRef, useState } from "react";
 import {
   api,
@@ -253,6 +254,7 @@ export function OperationAssistant({
               requested={nextMilestone.changeRequests ?? 0}
               disabled={disabled || busy !== null || !project.contractAddress}
               skipping={busy === "clock"}
+              canSkip={!onSepolia(project)}
               onAction={known}
               onSkip={() => void skipReview()}
             />
@@ -347,6 +349,7 @@ function ReviewActions({
   requested,
   disabled,
   skipping,
+  canSkip,
   onAction,
   onSkip,
 }: {
@@ -359,6 +362,8 @@ function ReviewActions({
   requested: number;
   disabled: boolean;
   skipping: boolean;
+  /** Not on Sepolia, where the review period runs in real time. */
+  canSkip: boolean;
   onAction: (action: MilestoneAction) => void;
   onSkip: () => void;
 }) {
@@ -407,7 +412,7 @@ function ReviewActions({
           No change requests left for this milestone under the agreement.
         </p>
       )}
-      {stage.kind === "inReview" && (
+      {stage.kind === "inReview" && canSkip && (
         <button
           className="mt-3 text-xs underline underline-offset-2 disabled:opacity-50"
           disabled={disabled}

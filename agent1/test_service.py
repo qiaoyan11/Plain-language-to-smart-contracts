@@ -717,3 +717,44 @@ class FinanceAmountTests(unittest.TestCase):
             self.assertEqual(result['status'], 'needsClarification')
             self.record(history, message, result, 'milestones.1.amountWei')
             previous = result
+
+
+class StatedScheduleTotalTests(unittest.TestCase):
+    """Every milestone stated in ETH and no total: the total is their sum, not a question."""
+
+    CLIENT, PROVIDER = '0x' + '1' * 40, '0x' + '2' * 40
+
+    def draft(self, amounts, model_total, extra=''):
+        parts = [f'Milestone {i}: stage {i}, {amount}.' for i, amount in enumerate(amounts, 1)]
+        message = (f'Website build. Client {self.CLIENT}, provider {self.PROVIDER}. ' + ' '.join(parts) + extra
+                   + ' The client has 7 days to review each delivery and may request changes up to 2 times.')
+        terms = dict(name='Website build', clientWallet=self.CLIENT, developerWallet=self.PROVIDER, total=model_total,
+                     milestones=[dict(title=f'stage {i}', amount=a) for i, a in enumerate(amounts, 1)],
+                     revisionRiskOpen=False, questions=[], resolvedQuestions=[], changedFields=[], unsupportedTerms=[],
+                     blockingTerms=[], separateTerms=[], withdrawals=[], revisionResolutionQuote=None,
+                     reviewPeriodQuote='7 days', changeRequestLimitQuote='up to 2 times')
+        return clarify(dict(message=message, history=[], draftSpec=None), lambda *_: terms)
+
+    def test_a_total_the_model_added_up_is_accepted(self):
+        result = self.draft(['0.002 ETH', '0.003 ETH'], '0.005 ETH')
+        self.assertEqual(result['status'], 'readyForConfirmation')
+        self.assertEqual(result['draftSpec']['totalAmountWei'], '5000000000000000')
+
+    def test_a_model_total_that_is_not_the_sum_is_still_asked(self):
+        result = self.draft(['0.002 ETH', '0.003 ETH'], '0.006 ETH')
+        self.assertEqual(result['status'], 'needsClarification')
+        self.assertEqual([q['field'] for q in result['questions']], ['totalAmountWei'])
+
+    def test_a_stated_total_that_differs_from_the_sum_is_still_asked(self):
+        result = self.draft(['0.002 ETH', '0.003 ETH'], '0.006 ETH', ' Total 0.006 ETH.')
+        self.assertEqual(result['status'], 'needsClarification')
+        self.assertIsNone(result['draftSpec']['totalAmountWei'])
+
+    def test_a_small_milestone_is_not_taken_for_a_different_total(self):
+        # 0.000011 differs from the 0.000012 sum by less than the rounding step for other currencies.
+        result = self.draft(['0.00001 ETH', '0.000002 ETH'], '0.000011 ETH', ' Total 0.000011 ETH.')
+        self.assertEqual(result['status'], 'needsClarification')
+        self.assertIsNone(result['draftSpec']['totalAmountWei'])
+        result = self.draft(['0.00001 ETH', '0.000002 ETH'], '0.000012 ETH')
+        self.assertEqual(result['status'], 'readyForConfirmation')
+        self.assertEqual(result['draftSpec']['totalAmountWei'], '12000000000000')
