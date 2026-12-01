@@ -1,0 +1,220 @@
+# Agent 2 fine-tuning
+
+This folder contains the data and the tools to fine-tune an open code model for
+Agent 2. Agent 2 writes Solidity source from a confirmed specification.
+
+Owner: Xiangyi Zhu. Branch: `feature/agent2-finetune`.
+
+## 1. Purpose
+
+The team wants to replace the hosted model of Agent 2 with a local fine-tuned
+model. `docs/LOCAL_MODELS.md` gives the server settings.
+
+This work answers one question: does fine-tuning make a small open model write
+contracts that pass the independent validator?
+
+The course does not require fine-tuning. The course requires a test set that is
+fixed before the work starts, a baseline, and a failure analysis. This work
+obeys these rules.
+
+## 2. Terms
+
+- **Specification**: the confirmed payment rules (`ConfirmedSpec`).
+- **v1 specification**: the client approves each milestone.
+- **v2 specification**: v1 plus a review period after each delivery.
+- **Teacher**: the hosted model `gpt-5.6-luna`. It writes the example contracts.
+- **Validator**: the independent checks of the project (compilation, Slither,
+  clause tests). Only the validator decides that a contract is correct.
+- **LoRA**: Low-Rank Adaptation. It trains a small set of added weights and
+  keeps the base model unchanged.
+- **Adapter**: the file set that LoRA training writes.
+
+## 3. Status (2026-11-30)
+
+| Item | Status |
+| --- | --- |
+| Specification generator and fixed splits (`specs.py`) | Complete |
+| Teacher data (`data/teacher/`, 90 records) | Complete |
+| Training files (`data/train.jsonl`, `data/valid.jsonl`) | Complete |
+| Offline tests (`tests/finetune_test.py`, 8 tests) | Pass |
+| Training (`train.py`) | Complete. One run on an RTX 5080 (16 GB), 3 epochs, approximately 19 minutes. |
+| Evaluation of the base model and the fine-tuned model | Complete on the 30 synthetic test specifications. See section 6. |
+| Base model with the code fence removed (section 5.3, step 5) | Not started |
+| Hosted reference models (section 5.6) | Not started |
+| Evaluation on the team agreements in `data/cases` (section 5.8) | Not started. The cases are not written. |
+
+## 4. Data
+
+`specs.py` makes 120 synthetic specifications from fixed random seeds.
+
+| Split | v1 | v2 | Use |
+| --- | --- | --- | --- |
+| train | 40 | 40 | Teacher examples for training |
+| valid | 5 | 5 | Validation loss during training |
+| test | 15 | 15 | Evaluation only |
+
+Rules:
+
+- The splits do not share a specification.
+- `collect.py` refuses the test split. Do not put test specifications in
+  training data or in a prompt.
+- The specifications are synthetic. They are not real agreements. Say this in
+  the report.
+
+Teacher results: 89 of 90 specifications gave a validated contract (59 on the
+first attempt). One training specification did not pass after 3 repairs and is
+not used. The teacher used approximately 465,000 tokens.
+
+Each model call of a validated record gives one example. The prompt is the exact
+prompt that Agent 2 sent (first generation or repair). The answer is the
+validated final source in the format `{"source": "<Solidity>"}`.
+
+| File | Examples | Repair examples |
+| --- | --- | --- |
+| `data/train.jsonl` | 109 | 30 |
+| `data/valid.jsonl` | 13 | 3 |
+
+## 5. Procedure on a computer with an NVIDIA GPU
+
+### 5.1 Prerequisites
+
+- An NVIDIA GPU. 12 GB of GPU memory or more is sufficient for the 7B model in
+  4-bit mode. With less memory, use `Qwen/Qwen2.5-Coder-3B-Instruct` or
+  `Qwen/Qwen2.5-Coder-1.5B-Instruct`.
+- The project environment from the main `README.md` (Node.js, Python, Slither).
+  The evaluation needs the validator. On Windows, WSL2 with Ubuntu is the
+  recommended environment.
+- For the hosted baseline only: `OPENAI_API_KEY` in `.env`. Do not commit it.
+
+### 5.2 Prepare
+
+1. Clone the repository and check out `feature/agent2-finetune`.
+2. Do the setup steps of the main `README.md`.
+3. Run `npm run test:agent2` and
+   `python -m unittest discover -s tests -p 'finetune_test.py'`. All tests must pass.
+4. Install the PyTorch build for your CUDA version (https://pytorch.org/get-started/locally/).
+5. Run `pip install -r finetune/requirements-train.txt`.
+
+### 5.3 Evaluate the base model (baseline)
+
+1. Start the server:
+   `python -m finetune.serve --base Qwen/Qwen2.5-Coder-7B-Instruct --name coder-base --port 8001`
+2. In a second terminal, set the Agent 2 server:
+   `export AGENT2_BASE_URL=http://127.0.0.1:8001/v1 AGENT2_MODEL=coder-base`
+3. Run `python -m finetune.evaluate --label base-7b --max-repairs 3`.
+4. Stop the server.
+5. Do steps 1 to 4 again with `--strip-fence` on the server and the label
+   `base-7b-nofence`. The base model puts its JSON in a Markdown code fence, and
+   the parser of Agent 2 refuses that. This run shows the quality of its
+   Solidity apart from the format fault. Report the two runs.
+
+### 5.4 Train
+
+1. Run `python -m finetune.train --base Qwen/Qwen2.5-Coder-7B-Instruct --out checkpoints/agent2-7b`.
+2. Make sure that the validation loss decreases. The script keeps the epoch
+   with the lowest validation loss. `checkpoints/` is ignored by Git.
+
+### 5.5 Evaluate the fine-tuned model
+
+1. Start the server with the adapter:
+   `python -m finetune.serve --base Qwen/Qwen2.5-Coder-7B-Instruct --adapter checkpoints/agent2-7b --name coder-ft --port 8001`
+2. Set `AGENT2_MODEL=coder-ft` and keep `AGENT2_BASE_URL`.
+3. Run `python -m finetune.evaluate --label ft-7b --max-repairs 3`.
+
+### 5.6 Evaluate the hosted teacher (reference)
+
+1. Remove `AGENT2_BASE_URL` and `AGENT2_MODEL` from the environment.
+2. Run `python -m finetune.evaluate --label teacher-luna --hosted gpt-5.6-luna --max-repairs 3`.
+
+### 5.7 Results
+
+Each run writes `artifacts/finetune/eval/<label>.json`. The summary gives, for
+all specifications and for v1 and v2 separately:
+
+- the share of first attempts that pass each check, and that pass all checks;
+- the share of specifications that are validated after repair;
+- the number of Slither findings before and after repair;
+- the mean number of model calls and the mean time.
+
+Each attempt also has its failure codes. Use them for the failure analysis.
+
+Copy the result files into `finetune/results/` and commit them. Do not
+commit `checkpoints/`.
+
+### 5.8 Evaluate on the team agreements
+
+`docs/EVALUATION.md` gives the team experiment. It uses the agreements in
+`data/cases` and the final scoring tests. Do this step when the cases are
+frozen.
+
+1. Start the server with the adapter (section 5.5, step 1).
+2. Set `AGENT2_BASE_URL` and `AGENT2_MODEL=coder-ft`.
+3. Run `npm run experiment -- run --name ft-7b-final --split final --model-label qwen2.5-coder-7b-ft`.
+4. Run `npm run experiment -- report --name ft-7b-final`.
+5. Do steps 1 to 4 for the base model with a different name and label.
+
+## 6. Results (2026-11-28, RTX 5080)
+
+Base model: `Qwen/Qwen2.5-Coder-7B-Instruct`, 4-bit. Test set: 30 synthetic
+specifications (15 v1, 15 v2). Maximum 3 repairs. One run for each model.
+The result files are in `finetune/results/`.
+
+| Measure | Base model | Fine-tuned model |
+| --- | --- | --- |
+| Reply accepted by the parser | 0 of 30 | 30 of 30 |
+| First attempt compiles | 0 of 30 | 29 of 30 |
+| First attempt has no blocking Slither finding | 0 of 30 | 29 of 30 |
+| First attempt passes all clause tests | 0 of 30 | 26 of 30 |
+| Validated on the first attempt | 0 of 30 | 26 of 30 (v1 15 of 15, v2 11 of 15) |
+| Validated after repair | 0 of 30 | 26 of 30 |
+| Blocking Slither findings, first and last attempt | no source | 0 and 0 |
+| Mean model calls | 1.0 | 1.4 |
+| Mean time for each specification | 24 s | 102 s |
+
+Training: validation loss 0.0439, 0.0393, 0.0366 after epochs 1, 2 and 3.
+Peak GPU memory 10.1 GB.
+
+Failure analysis:
+
+- **Base model.** All 30 replies had the JSON in a Markdown code fence. The
+  parser of Agent 2 refused them (`MODEL_FORMAT`), and no repair ran. Thus 0 of
+  30 is a format result. It does not show the quality of the Solidity. Section
+  5.3, step 5 measures that.
+- **Fine-tuned model, v2.** 4 of 15 v2 specifications failed. Three sources
+  compiled but failed the same four clause tests (deposit and access rules).
+  One source did not compile (`SOLC_9582`, a member that does not exist). The
+  failed specifications have 2 or 3 milestones and change-request limits 0, 1
+  and 3. Specifications with the same values passed. The cause is not one
+  specification type.
+- **Repair.** The 4 failed specifications used all 3 repairs. Each repair gave
+  the same failure codes. The fine-tuned model did not use the validator
+  report. The training data has only 30 repair examples, and each repair answer
+  is the final correct source, not a small change to the failed source.
+
+Examination of the training data (2026-11-30):
+
+- No test specification, wallet address or milestone amount list is in the
+  training specifications.
+- The 109 training examples have 79 different answers (40 v1, 39 v2). The
+  teacher does not write one fixed text: with addresses and numbers masked,
+  two answers are 39% the same on average (v1) and 24% (v2).
+- All agreements in the training data and the test data are synthetic. The
+  contracts come from one teacher model. None of the data is from a real
+  agreement or from public Solidity code.
+
+## 7. Limits
+
+- The parties and the amounts of a v1 contract are constructor arguments. A
+  correct v1 contract thus does not depend much on the specification. The
+  model learns the interface and when to add the review-period rules. Do not
+  report this as general Solidity skill.
+- `serve.py` does not enforce the JSON schema. A reply that is not
+  `{"source": ...}` fails in the parser of Agent 2. This is the same for the
+  base model and the fine-tuned model. A server with guided decoding (for
+  example vLLM) can give different numbers.
+- The teacher and the training data come from one model. The fine-tuned model
+  can copy the faults of the teacher that the validator does not find.
+- The test set is small (30 specifications). Run each configuration more than
+  one time if the results are near each other.
+- The team test set from real agreements is not complete. When it is complete,
+  run the fine-tuned model on it too.

@@ -1,0 +1,14 @@
+{
+ "train": {
+  "specifications": 79,
+  "notValidated": 1,
+  "examples": 109,
+  "repairExamples": 30
+ },
+ "valid": {
+  "specifications": 10,
+  "notValidated": 0,
+  "examples": 13,
+  "repairExamples": 3
+ }
+}
