@@ -1,0 +1,266 @@
+{
+  "api": "http://127.0.0.1:3103/api",
+  "cases": "/Users/jiahaowang/Desktop/Plain-language-to-smart-contracts/finetune/agent1/requests/test.json",
+  "summary": {
+    "total": 30,
+    "passed": 25,
+    "firstMessage": 21,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "ft-test-001",
+      "first": "网店搭建的付款就这么安排吧：店铺设计完成时付总价的25%，商品上架完成时付总价的75%。",
+      "turns": 2,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-002",
+      "first": "For the promo video edit, I'll pay $1,080 at the rough cut, $1,440 at the fine cut, and $1,080 at the color and sound final.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-003",
+      "first": "The custom dining table total is 0.5 ETH. Pay 0.2 ETH when wood ordered, 30% of the total when table finished, and the remaining balance when delivered and installed. If I haven't objected within 7 days after a delivery, it counts as approved.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-004",
+      "first": "Company event planning total: $10,000. Pay $2,000 when venue booked, $3,000 when program and suppliers confirmed, and $5,000 on event day.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-005",
+      "first": "Please set up the milestone payments for the promo video edit, with a total of $5,000. The first payment of $1,250 is due upon delivery of the rough cut. The second payment of $3,750 is due upon delivery of the fine cut.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-006",
+      "first": "For the restaurant website, the total is $3,600. Please arrange a single payment of $3,600 upon completion of two weeks of fixes.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification"
+      ],
+      "question": "The payment is set to be released upon completion of two weeks of fixes, which is a time-based payment condition. Should that timing stay in the contract, or should the payment instead be released only when the client approves the completed work?"
+    },
+    {
+      "id": "ft-test-007",
+      "first": "For the market research report, pay $2,000 at survey design and $6,000 when data is collected.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-008",
+      "first": "I'm getting interior design done for my two-bedroom flat. I'll pay 0.3 ETH when the floor plan is ready, then 0.7 ETH when the 3D renderings are ready.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification"
+      ],
+      "question": "What total amount in ETH have both parties agreed?"
+    },
+    {
+      "id": "ft-test-009",
+      "first": "hey, online store setup total is HKD 20000. HKD 8000 when store design is done, then HKD 12000 when products uploaded. thats the payment split",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-010",
+      "first": "Please set up the payments for the custom dining table as follows: the total price is €3600, with 25% of the total payable when the wood is ordered, and the remaining balance payable when the table is finished.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-011",
+      "first": "For the company event planning, pay 50% of the total when the venue is booked, 25% when the program and suppliers are confirmed, and 25% on event day.",
+      "turns": 2,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-012",
+      "first": "这次是公司宣传片的剪辑项目，主要用于品牌展示，想把现有素材整理得更有叙事感，整体节奏和画面风格保持统一。项目总价为50000元，款项在调色混音定稿时支付，金额为50000元。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-013",
+      "first": "Please arrange milestone payments for the online store setup. The total price is €1500. The first payment of €600 is due upon completion of the store design. The second payment of 30% of the total is due when the products are uploaded. The final payment is the remaining balance, due upon store launch. If I have not objected within 3 days after a delivery, that delivery counts as approved.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-014",
+      "first": "For the garden landscaping, pay CAD 500 when planting is done.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-015",
+      "first": "I'm arranging our wedding photography and would like a mix of ceremony coverage, family portraits and candid photos of our guests. Please structure the payments as 40% of the total when booking the date, followed by 60% of the total when the wedding day shoot takes place.",
+      "turns": 2,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-016",
+      "first": "ok restaurant website, total is €800. €200 when design mockups are done, €200 when homepage live, €200 at full site launch, then €200 after two weeks of fixes. thats the split",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-017",
+      "first": "这次是家里的花园景观改造，主要想把原来比较零散的绿植和活动区域重新梳理一下，让整体更协调，日常走动和打理也方便些。付款按项目进度分两笔安排：设计方案完成时，支付总价的25%；铺装完工时，支付总价的75%。请按这个安排整理付款里程碑。",
+      "turns": 2,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-018",
+      "first": "我们要给餐厅做一个网站，主要用来展示菜单、餐厅环境和门店信息，希望整体风格能体现餐厅的特色，手机上浏览也要方便。项目总价是8000美元，付款按以下节点安排：设计稿完成时支付总价的20%；首页上线时支付总价的30%；全站上线时支付总价的50%。请按这个安排整理成付款里程碑。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-019",
+      "first": "数学家教20节课，总价1.2 ETH。前10节课支付总价的25%，后10节课支付总价的75%。每次交付后3天内我没提出异议，就算通过。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-020",
+      "first": "这次童书插画总共8000美元，角色草图完成后付1600美元，一半插画完成后付6400美元。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-021",
+      "first": "I’m arranging the translation of a 40-page manual so our team can use it in their day-to-day work. The total price is ¥50,000. The first payment is 30% of the total, payable when the first half is translated. The second payment is the remaining balance, payable when the full draft is ready. Please set up the milestones around those stages.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "no JPY rate recorded",
+        "milestone 1 is 1.33, expected 15000",
+        "milestone 2 is 3.11, expected 35000",
+        "total 4.44, expected 50000"
+      ],
+      "question": null
+    },
+    {
+      "id": "ft-test-022",
+      "first": "hey so online store setup, total is 0.5 ETH. pay 0.2 ETH when store design is done, then 0.3 ETH when products uploaded. thats the plan",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-023",
+      "first": "For the custom dining table, I'll pay 0.15 ETH when the wood is ordered, then 0.15 ETH when the table is finished.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification"
+      ],
+      "question": "What total amount in ETH have both parties agreed?"
+    },
+    {
+      "id": "ft-test-024",
+      "first": "Please structure the payments for the promo video edit as follows. The total is $800. Payment 1 is 20% of the total upon delivery of the rough cut. Payment 2 is $240 upon delivery of the fine cut. Payment 3 is the remaining balance upon delivery of the color and sound final.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-025",
+      "first": "我们咖啡店正在做logo和品牌设计，希望整体风格温暖、简洁，有一点社区小店的亲切感，后续会用在招牌、咖啡杯和菜单上。这次设计的总价是3000美元。付款按交付节点分成两笔：交付初稿时支付总价的50%；交付最终源文件时支付总价的50%。请按这个安排整理成付款里程碑。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-026",
+      "first": "podcast editing for 8 episodes, payment for the last 4 episodes is $1500. thats the setup",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-027",
+      "first": "ok so wedding photography, total is €600. 20% of the total when booking the date, then 30% of the total for the wedding day shoot, and 50% of the total when edited photos delivered. if i havent objected within 10 days after a delivery, it counts as approved.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification",
+        "milestone 1 has no amount"
+      ],
+      "question": "How much is paid for milestone 1 (“Booking the date”)? Give an amount in EUR, or a share of the total such as \"half\"."
+    },
+    {
+      "id": "ft-test-028",
+      "first": "ok so custom dining table, total is £800. £200 when wood ordered, then £600 when table finished",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-029",
+      "first": "For translating the 40-page manual, the total is $2000. Pay 40% of the total when the first half is translated, and 60% of the total on delivery of the full draft. If I haven’t objected within 3 days after a delivery, it counts as approved.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "ft-test-030",
+      "first": "For the restaurant website, pay £6000 after two weeks of fixes. If I haven't objected within 10 days after a delivery, it counts as approved.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    }
+  ]
+}
