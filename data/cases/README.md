@@ -51,26 +51,31 @@ with `_` are skipped; `_example/` shows the format. Check everything with `npm r
   anything else.
 - `reviewers`: who checked the gold rules. A final case needs at least one, not its author.
 
-## Real contracts from CUAD
+## Real contracts (CUAD and SEC EDGAR)
 
-`npm run cases:cuad` builds real-contract cases from CUAD v1 (510 public EDGAR contracts, CC BY 4.0,
-Hendrycks et al. 2021) without anyone writing gold rules by hand:
+Two commands build real-contract cases without anyone writing gold rules by hand:
+`npm run cases:cuad` (CUAD v1: 510 public EDGAR contracts, CC BY 4.0, Hendrycks et al. 2021) and
+`npm run cases:edgar` (exhibits found by SEC EDGAR full-text search, for example small companies'
+website and software development agreements). Both run the same steps:
 
-1. `npm run cases:cuad -- prepare` clones the CUAD repository into `data/private/cuad`, keeps the
-   service-type contracts that name payment events and dollar amounts, and cuts each one with the
-   app's own upload code (`frontend/src/lib/contractFile.ts`), so the case text is exactly the
+1. `fetch` (EDGAR only) searches for a set of phrases and downloads each exhibit once. SEC asks
+   every request to say who sends it, so set `SEC_USER_AGENT` in `.env` to your name and contact
+   address. CUAD needs no fetch: `prepare` clones its repository.
+2. `prepare` keeps documents that name payment events and dollar amounts and cuts each one with
+   the app's own upload code (`frontend/src/lib/contractFile.ts`), so the case text is exactly the
    message a user's upload would send to Agent 1. Needs Node 22.18 or later.
-2. `npm run cases:cuad -- gold --limit 5` asks two models from different vendors to read each text
-   on its own (default `anthropic:claude-opus-5-5` and `openai:gpt-6.1-sol`; change with
-   `--models a,b`). Keys come from `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` in `.env`. Readings are
-   saved, so a rerun only asks for the missing ones. The run prints tokens and an estimated cost.
-3. `npm run cases:cuad -- write --final 15` keeps a contract only when both readings say it fits a
-   milestone escrow, every amount is quoted word for word from the text (or is a quoted percentage
-   of a quoted total), the payments add up to the total, and the two readings agree on currency,
-   amounts, review period, change-request limit and whether anything cannot be enforced. The first
-   model's wording becomes the gold rules. A fixed hash order picks the final cases; the rest are
-   development cases. Frozen cases are never rewritten. `data/private/cuad/report.json` lists every
-   contract that was dropped and why.
+3. `gold` asks two models from different vendors to read each text on its own (default
+   `anthropic:claude-opus-5-5` and `openai:gpt-6.1-sol`; change with `--models a,b`). The second
+   model reads first; a contract it rejects is not sent to the first, since a case needs both
+   (`--no-screen` asks both anyway). Keys come from `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` in
+   `.env`. Readings are saved, so a rerun only asks for missing ones. It prints tokens and cost.
+4. `write --final N` keeps a contract only when both readings say it fits a milestone escrow,
+   every amount is quoted word for word from the text (or is a quoted percentage of a quoted
+   total), the payments add up to the total, and the two readings agree on currency, amounts,
+   review period and change-request limit. Unenforceable terms from both readings are merged. The
+   first model's wording becomes the gold rules. A fixed hash order picks at most N final cases
+   (never more than half); the rest are development cases. Frozen cases are never rewritten.
+   `data/private/<source>/report.json` lists every document that was dropped and why.
 
 The texts stay in `data/private` (git-ignored); anyone can rebuild them with the same commands. Only
 `case.json` is committed. In the report, say that these gold rules come from two-model agreement

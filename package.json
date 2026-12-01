@@ -23,12 +23,13 @@
     "eval:agent1": "node scripts/eval-agent1.cjs",
     "cases:check": "node scripts/check-cases.cjs",
     "cases:freeze": "node scripts/check-cases.cjs freeze",
-    "cases:cuad": "node scripts/cuad-cases.cjs",
+    "cases:cuad": "node scripts/real-cases.cjs --from cuad",
+    "cases:edgar": "node scripts/real-cases.cjs --from edgar",
     "prompts:freeze": "node scripts/check-cases.cjs freeze-prompts",
     "experiment": "node scripts/experiment.cjs",
     "eval:cases": "node scripts/eval-cases.cjs",
     "scoring:check": "node scoring/check.cjs",
-    "test:eval": "node --test tests/experiment.test.cjs tests/eval-cases.test.cjs tests/cuad-cases.test.cjs",
+    "test:eval": "node --test tests/experiment.test.cjs tests/eval-cases.test.cjs tests/real-cases.test.cjs",
     "test:v2": "node scripts/test-v2.cjs"
   },
   "engines": {

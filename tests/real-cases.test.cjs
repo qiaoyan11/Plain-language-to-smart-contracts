@@ -1,5 +1,6 @@
-// Real-contract cases from CUAD: the checks on a model's reading, and the whole run (prepare, two
-// readings, write) against loopback stand-ins for the two model vendors, so no paid call is made.
+// Real-contract cases from CUAD and SEC EDGAR: the checks on a model's reading, and whole runs
+// (fetch, prepare, two readings, write) against loopback stand-ins for SEC and the two model
+// vendors, so no network or paid call is made.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const http = require('node:http');
 const { execFile } = require('node:child_process');
-const { verifyReading, agree, isCandidate } = require('../scripts/cuad-cases.cjs');
+const { verifyReading, agree, isCandidate, htmlToText, mergeTerms } = require('../scripts/real-cases.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const RATES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cases/rates.json'), 'utf8')).unitsPerEth;
@@ -56,18 +57,20 @@ test('a percentage counts only when the text states it and it is exactly that sh
   assert.match(verifyReading(guess, redacted, RATES).problems.join(), /does not contain 5000/);
 });
 
-test('two readings agree on amounts, review period and whether anything is unenforceable, not on wording', () => {
+test('two readings agree on amounts and review period, not on wording; unenforceable terms are merged', () => {
   const a = verifyReading(READING, TEXT, RATES).gold;
   const b = { ...a, name: 'Site', milestones: a.milestones.map(m => ({ ...m, title: m.title.toUpperCase() })) };
   assert.deepEqual(agree(a, b), []);
   assert.match(agree(a, { ...b, milestones: [a.milestones[0], { title: 'Launch', amount: '36001' }] }).join(), /payment 2: 36000 vs 36001/);
   assert.match(agree(a, { ...b, reviewPeriodDays: null, changeRequestLimit: null }).join(), /review period 10 vs null/);
+  assert.deepEqual(agree(a, { ...b, unsupportedTerms: [] }), []);
+  assert.deepEqual(mergeTerms(['late fees', 'Refunds'], ['refunds', 'expense reimbursement']), ['late fees', 'Refunds', 'expense reimbursement']);
   assert.equal(isCandidate('ACME CONSULTING AGREEMENT', 'Fees of $5,000 are payable upon completion.'), true);
   assert.equal(isCandidate('ACME LICENSE AGREEMENT', 'Fees of $5,000 are payable upon completion.'), false);
 });
 
 function run(args, env) {
-  return new Promise(resolve => execFile(process.execPath, [path.join(ROOT, 'scripts/cuad-cases.cjs'), ...args],
+  return new Promise(resolve => execFile(process.execPath, [path.join(ROOT, 'scripts/real-cases.cjs'), ...args],
     { cwd: ROOT, env: { ...process.env, ...env } }, (error, stdout, stderr) => resolve({ code: error ? error.code : 0, stdout, stderr })));
 }
 
@@ -109,9 +112,9 @@ test('prepare, read with two vendors and write: only agreeing readings become ca
   const env = { CUAD_DIR: work, ACCORD_CASES_DIR: cases, ANTHROPIC_API_KEY: 'test-anthropic-key', ANTHROPIC_BASE_URL: base,
     OPENAI_API_KEY: 'test-openai-key', GOLD_OPENAI_BASE_URL: `${base}/v1` };
   try {
-    const first = await run(['all', '--source', path.join(tmp, 'CUADv1.json'), '--final', '1'], env);
+    const first = await run(['all', '--from', 'cuad', '--source', path.join(tmp, 'CUADv1.json'), '--final', '1'], env);
     assert.equal(first.code, 0, first.stderr + first.stdout);
-    assert.match(first.stdout, /3 CUAD contracts; 2 candidates/);
+    assert.match(first.stdout, /3 contracts; 2 candidates/);
     assert.match(first.stdout, /2 contracts with both readings; 2 passed both checks; 1 agreed/);
     assert.equal(calls.length, 4);
     assert.ok(calls.every(c => /test-(anthropic|openai)-key/.test(c.auth)));
@@ -130,11 +133,100 @@ test('prepare, read with two vendors and write: only agreeing readings become ca
     const { loadCases } = require('../scripts/lib/cases.cjs');
     const loaded = loadCases(cases);
     assert.deepEqual(loaded.report.find(r => r.id === 'cuad-alpha-services-agreement').problems, []);
-    const again = await run(['gold'], env);
+    const again = await run(['gold', '--from', 'cuad'], env);
     assert.equal(again.code, 0, again.stderr);
     assert.equal(calls.length, 4, 'readings already on disk are not asked again');
   } finally {
     server.close();
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+// A loopback model server: Sol (OpenAI format) screens, Opus (Anthropic format) reads what passes.
+function modelServer(readingFor) {
+  const calls = [];
+  const server = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', c => { body += c; });
+    req.on('end', () => {
+      const request = JSON.parse(body), anthropic = req.url === '/v1/messages';
+      const text = anthropic ? request.messages[0].content : request.messages[1].content;
+      calls.push({ vendor: anthropic ? 'anthropic' : 'openai', text });
+      const reading = readingFor(text, anthropic ? 'anthropic' : 'openai');
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(anthropic
+        ? { content: [{ type: 'text', text: JSON.stringify(reading) }], usage: { input_tokens: 10, output_tokens: 5 } }
+        : { choices: [{ message: { content: JSON.stringify(reading) } }], usage: { prompt_tokens: 10, completion_tokens: 5 } }));
+    });
+  });
+  return { server, calls };
+}
+
+test('EDGAR: search, download once, screen with one model, and write cases with their filing link', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'edgar-'));
+  const cases = path.join(tmp, 'cases'), work = path.join(tmp, 'edgar');
+  fs.mkdirSync(cases, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'data/cases/rates.json'), path.join(cases, 'rates.json'));
+  const site = '<html><body><p>WEBSITE DEVELOPMENT AGREEMENT</p><p>Venyra Corp shall pay the Developer a total of $3,000.</p>'
+    + '<p>$1,000 is payable upon approval of the design mockups.</p><p>$2,000 is payable upon launch of the website.</p>'
+    + '<table><tr><td>Signed&nbsp;by</td><td>the parties</td></tr></table></body></html>';
+  const hourly = '<p>Consultant is paid $150 per hour, invoiced monthly, payable upon receipt.</p>';
+  const sec = [], agents = new Set();
+  const edgar = http.createServer((req, res) => {
+    sec.push(req.url);
+    agents.add(req.headers['user-agent']);
+    if (req.url.startsWith('/search')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ hits: { total: { value: 3 }, hits: [
+        { _id: '0002074652-25-000002:ex10_2website.htm', _source: { ciks: ['0002074652'], display_names: ['Venyra Corp  (CIK 0002074652)'], form: 'S-1', file_date: '2025-07-18' } },
+        { _id: '0002074652-25-000009:ex10_2website.htm', _source: { ciks: ['0002074652'], display_names: ['Venyra Corp  (CIK 0002074652)'], form: 'S-1/A', file_date: '2025-08-01' } },
+        { _id: '0000000001-25-000001:ex10_1.htm', _source: { ciks: ['0000000001'], display_names: ['Hourly Co'], form: '8-K', file_date: '2025-01-01' } },
+      ] } }));
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end(req.url.includes('ex10_1') ? hourly : site);
+  });
+  await new Promise(resolve => edgar.listen(0, '127.0.0.1', resolve));
+  const reading = { fits: true, reason: 'Two fixed payments.', name: 'Venyra website', currency: 'USD',
+    total: { amount: '3000', quote: 'a total of $3,000' },
+    milestones: [{ title: 'Design approved', amount: '1000', quote: '$1,000 is payable upon approval of the design mockups', percent: null },
+      { title: 'Website launched', amount: '2000', quote: '$2,000 is payable upon launch of the website', percent: null }],
+    reviewPeriodDays: null, reviewQuote: null, changeRequestLimit: null, unsupportedTerms: [] };
+  const { server: models, calls } = modelServer(text => (text.includes('per hour') ? { fits: false, reason: 'Hourly billing.' } : reading));
+  await new Promise(resolve => models.listen(0, '127.0.0.1', resolve));
+  const base = port => `http://127.0.0.1:${port}`;
+  const env = { EDGAR_DIR: work, ACCORD_CASES_DIR: cases, EDGAR_SEARCH_URL: `${base(edgar.address().port)}/search`,
+    EDGAR_ARCHIVE_URL: `${base(edgar.address().port)}/archive`, ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: base(models.address().port),
+    OPENAI_API_KEY: 'k', GOLD_OPENAI_BASE_URL: `${base(models.address().port)}/v1` };
+  try {
+    const refused = await run(['fetch', '--from', 'edgar', '--queries', '"website development agreement"'], { ...env, SEC_USER_AGENT: '' });
+    assert.notEqual(refused.code, 0);
+    assert.match(refused.stderr, /SEC_USER_AGENT/);
+    const done = await run(['all', '--from', 'edgar', '--queries', '"website development agreement"'], { ...env, SEC_USER_AGENT: 'Test Student test@example.edu' });
+    assert.equal(done.code, 0, done.stderr + done.stdout);
+    assert.match(done.stdout, /3 matching exhibits, 2 new, 1 duplicate texts/);
+    assert.deepEqual([...agents], ['Test Student test@example.edu']);
+    assert.ok(sec.includes('/archive/2074652/000207465225000002/ex10_2website.htm'));
+    assert.match(done.stdout, /1 contracts screened out by gpt-6.1-sol/);
+    assert.equal(calls.filter(c => c.vendor === 'anthropic').length, 1, 'the hourly contract never reaches the second model');
+    const id = fs.readdirSync(cases).find(f => f.startsWith('edgar-venyra'));
+    const written = JSON.parse(fs.readFileSync(path.join(cases, id, 'case.json'), 'utf8'));
+    assert.equal(written.origin.source, 'sec-edgar');
+    assert.match(written.origin.url, /ex10_2website\.htm$/);
+    assert.deepEqual(written.gold.milestones.map(m => m.amount), ['1000', '2000']);
+    const sent = fs.readFileSync(path.join(tmp, 'private/cases', `${id}.txt`), 'utf8');
+    assert.match(sent, /^Contract file: Venyra Corp ex10_2website\.txt\./);
+    assert.match(sent, /Signed by the parties/);
+    const { loadCases } = require('../scripts/lib/cases.cjs');
+    assert.deepEqual(loadCases(cases).report.find(r => r.id === id).problems, []);
+    const report = JSON.parse(fs.readFileSync(path.join(work, 'report.json'), 'utf8'));
+    assert.match(JSON.stringify(report.report), /not read: gpt-6.1-sol found it does not fit/);
+  } finally {
+    edgar.close(); models.close();
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('EDGAR exhibits become plain text with entities and table cells kept readable', () => {
+  assert.equal(htmlToText('<p>Fee:&nbsp;$1,000 &amp; costs&#8217;</p><script>x()</script><div>Next</div>'), "Fee: $1,000 & costs\u2019\nNext");
 });

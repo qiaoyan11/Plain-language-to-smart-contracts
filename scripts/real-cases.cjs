@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Real-contract cases from CUAD v1 (510 public EDGAR contracts, CC BY 4.0). Each contract is cut
-// to the text the app's upload step would send to Agent 1 (frontend/src/lib/contractFile.ts), so
-// a case shows Agent 1 exactly what a user's upload would. Two strong models from different
-// vendors then read that text independently. A contract becomes a case only when both say it is
-// a milestone escrow, every amount is quoted word for word from the text, the amounts add up, and
-// the two readings agree. Nobody edits the gold rules by hand. See data/cases/README.md.
-//   npm run cases:cuad -- prepare
-//   npm run cases:cuad -- gold --limit 5
-//   npm run cases:cuad -- write --final 15
-// Preparing the texts needs Node 22.18 or later, which loads the app's TypeScript upload code
-// directly; reading and writing work on any supported Node.
+// Real-contract cases from two public sources: CUAD v1 (510 EDGAR contracts, CC BY 4.0) and SEC
+// EDGAR full-text search. Each contract is cut to the text the app's upload step would send to
+// Agent 1 (frontend/src/lib/contractFile.ts), so a case shows Agent 1 exactly what a user's upload
+// would. Two strong models from different vendors then read that text independently. A contract
+// becomes a case only when both say it is a milestone escrow, every amount is quoted word for word
+// from the text, the amounts add up, and the two readings agree. Nobody edits the gold rules by
+// hand. See data/cases/README.md.
+//   npm run cases:cuad -- prepare | gold | write
+//   npm run cases:edgar -- fetch | prepare | gold | write
+// "prepare" needs Node 22.18 or later, which loads the app's TypeScript upload code directly;
+// the other steps work on any supported Node.
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -18,13 +18,22 @@ const { parseUnits, formatUnits } = require('ethers');
 const { readEnvFile } = require('../backend/sepolia.cjs');
 const { readRates, ROOT } = require('./lib/cases.cjs');
 
+const SOURCES = {
+  cuad: { id: 'cuad-v1', prefix: 'cuad', dirEnv: 'CUAD_DIR' },
+  edgar: { id: 'sec-edgar', prefix: 'edgar', dirEnv: 'EDGAR_DIR' },
+};
 const CUAD_REPO = 'https://github.com/TheAtticusProject/cuad.git';
-const SOURCE_ID = 'cuad-v1';
-const WORK = process.env.CUAD_DIR ? path.resolve(process.env.CUAD_DIR) : path.join(ROOT, 'data', 'private', 'cuad');
+const workDir = from => process.env[SOURCES[from].dirEnv] ? path.resolve(process.env[SOURCES[from].dirEnv]) : path.join(ROOT, 'data', 'private', from);
 const CASES = process.env.ACCORD_CASES_DIR ? path.resolve(process.env.ACCORD_CASES_DIR) : path.join(ROOT, 'data', 'cases');
 const PRIVATE_CASES = process.env.ACCORD_CASES_DIR ? path.join(CASES, '..', 'private', 'cases') : path.join(ROOT, 'data', 'private', 'cases');
 const DEFAULT_MODELS = ['anthropic:claude-opus-5-5', 'openai:gpt-6.1-sol'];
 const MESSAGE_LIMIT = 20000;
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function env() {
+  const file = readEnvFile(path.join(ROOT, '.env'));
+  return name => String(process.env[name] || file[name] || '').trim();
+}
 
 // ------------------------------------------------------------------ Choosing contracts
 
@@ -37,10 +46,11 @@ function isCandidate(title, text) {
   return SERVICE.test(title) && PAYMENT.test(text) && MONEY.test(text);
 }
 
-function caseId(title, taken) {
-  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50).replace(/-+$/, '');
-  let id = `cuad-${slug || 'contract'}`, n = 2;
-  while (taken.has(id)) id = `cuad-${slug.slice(0, 46)}-${n++}`;
+function caseId(title, taken, prefix = 'cuad') {
+  const room = 58 - prefix.length;
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, room).replace(/-+$/, '');
+  let id = `${prefix}-${slug || 'contract'}`, n = 2;
+  while (taken.has(id)) id = `${prefix}-${slug.slice(0, room - 4).replace(/-+$/, '')}-${n++}`;
   taken.add(id);
   return id;
 }
@@ -61,37 +71,128 @@ async function uploadText(title, raw) {
 
 function sha256File(file) { return createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }
 
-function fetchCuad() {
-  const repo = path.join(WORK, 'repo');
+function fetchCuad(work) {
+  const repo = path.join(work, 'repo');
   if (!fs.existsSync(path.join(repo, 'data.zip'))) {
-    fs.mkdirSync(WORK, { recursive: true });
+    fs.mkdirSync(work, { recursive: true });
     execFileSync('git', ['clone', '--depth', '1', '-q', CUAD_REPO, repo], { stdio: 'inherit' });
   }
-  const json = path.join(WORK, 'CUADv1.json');
+  const json = path.join(work, 'CUADv1.json');
   if (!fs.existsSync(json)) {
-    try { execFileSync('unzip', ['-o', '-q', path.join(repo, 'data.zip'), 'CUADv1.json', '-d', WORK]); }
-    catch { execFileSync('python3', ['-c', 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extract("CUADv1.json", sys.argv[2])', path.join(repo, 'data.zip'), WORK]); }
+    try { execFileSync('unzip', ['-o', '-q', path.join(repo, 'data.zip'), 'CUADv1.json', '-d', work]); }
+    catch { execFileSync('python3', ['-c', 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extract("CUADv1.json", sys.argv[2])', path.join(repo, 'data.zip'), work]); }
   }
   const commit = execFileSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   return { json, source: { repo: CUAD_REPO, commit, dataZipSha256: sha256File(path.join(repo, 'data.zip')) } };
 }
 
-async function prepare({ sourceJson } = {}) {
-  const { json, source } = sourceJson ? { json: sourceJson, source: { file: sourceJson } } : fetchCuad();
-  const contracts = JSON.parse(fs.readFileSync(json, 'utf8')).data;
-  const taken = new Set(), candidates = [];
-  fs.mkdirSync(path.join(WORK, 'texts'), { recursive: true });
-  for (const contract of contracts) {
-    const raw = contract.paragraphs?.[0]?.context ?? '';
-    if (!isCandidate(contract.title, raw)) continue;
-    const { message, fullLength, condensed } = await uploadText(contract.title, raw);
-    if (message.length > MESSAGE_LIMIT) continue;
-    const id = caseId(contract.title, taken);
-    fs.writeFileSync(path.join(WORK, 'texts', `${id}.txt`), message);
-    candidates.push({ id, title: contract.title, fullLength, sentLength: message.length, condensed });
+// ------------------------------------------------------------------ SEC EDGAR full-text search
+
+const EDGAR_QUERIES = ['"website development agreement"', '"web development agreement"', '"web design agreement"',
+  '"software development agreement"', '"app development agreement"', '"application development agreement"',
+  '"development services agreement"', '"statement of work" "milestone"'];
+const EDGAR_FORMS = '8-K,S-1,10-Q,10-K';
+
+/** Plain text from an EDGAR exhibit (HTML or text). */
+function htmlToText(html) {
+  return String(html)
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|tr|li|h[1-6]|table|title)>/gi, '\n')
+    .replace(/<\/t[dh]>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;|&#160;|&#xa0;/gi, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&amp;/gi, '&')
+    .replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function edgarSettings() {
+  const get = env();
+  const agent = get('SEC_USER_AGENT');
+  if (!/\S+@\S+/.test(agent)) throw new Error('SEC asks every request to name who sends it. Add SEC_USER_AGENT="Your Name your@email" to .env.');
+  return { agent, search: (get('EDGAR_SEARCH_URL') || 'https://efts.sec.gov/LATEST/search-index').replace(/\/+$/, ''),
+    archive: (get('EDGAR_ARCHIVE_URL') || 'https://www.sec.gov/Archives/edgar/data').replace(/\/+$/, '') };
+}
+
+async function secGet(url, agent, as) {
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(url, { headers: { 'User-Agent': agent, Accept: as === 'json' ? 'application/json' : 'text/html,text/plain' },
+      signal: AbortSignal.timeout(30000) }).catch(error => ({ ok: false, status: 0, error }));
+    await pause(150); // SEC allows at most 10 requests a second
+    if (response.ok) return as === 'json' ? response.json() : response.text();
+    if ([0, 429, 500, 502, 503].includes(response.status) && attempt < 3) { await pause(2000 * attempt); continue; }
+    throw new Error(`${url}: ${response.status ? `HTTP ${response.status}` : response.error?.cause?.code || 'no answer'}`);
   }
-  fs.writeFileSync(path.join(WORK, 'candidates.json'), JSON.stringify({ source, contracts: contracts.length, candidates }, null, 1) + '\n');
-  return { contracts: contracts.length, candidates };
+}
+
+/** Searches EDGAR and downloads each matching exhibit once into raw/. */
+async function fetchEdgar({ queries = EDGAR_QUERIES, perQuery = 200, forms = EDGAR_FORMS } = {}) {
+  const work = workDir('edgar'), sec = edgarSettings();
+  fs.mkdirSync(path.join(work, 'raw'), { recursive: true });
+  const indexFile = path.join(work, 'fetched.json');
+  const index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : { documents: [] };
+  const known = new Set(index.documents.map(d => d.key)), hashes = new Set(index.documents.map(d => d.sha256));
+  let found = 0, added = 0, duplicates = 0, failed = 0;
+  for (const query of queries) {
+    for (let from = 0; from < perQuery; from += 100) {
+      const data = await secGet(`${sec.search}?q=${encodeURIComponent(query)}&forms=${encodeURIComponent(forms)}&from=${from}`, sec.agent, 'json');
+      const hits = data?.hits?.hits ?? [];
+      for (const hit of hits) {
+        const [adsh, file] = String(hit._id ?? '').split(':');
+        const cik = hit._source?.ciks?.[0];
+        if (!adsh || !file || !cik || !/\.(htm|html|txt)$/i.test(file)) continue;
+        found++;
+        const key = `${adsh}:${file}`;
+        if (known.has(key)) continue;
+        known.add(key);
+        const url = `${sec.archive}/${Number(cik)}/${adsh.replace(/-/g, '')}/${file}`;
+        let text;
+        try { text = htmlToText(await secGet(url, sec.agent, 'text')); } catch (error) { failed++; console.log(`  could not download ${url}: ${error.message}`); continue; }
+        const sha256 = createHash('sha256').update(text.replace(/\s+/g, ' ')).digest('hex');
+        if (hashes.has(sha256)) { duplicates++; continue; }
+        hashes.add(sha256);
+        const company = (hit._source?.display_names?.[0] ?? '').replace(/\s*\(CIK.*$/, '').trim();
+        const name = `${company} ${file.replace(/\.[a-z]+$/i, '')}`.trim();
+        const rawFile = `${createHash('sha256').update(key).digest('hex').slice(0, 16)}.txt`;
+        fs.writeFileSync(path.join(work, 'raw', rawFile), text);
+        index.documents.push({ key, url, company, form: hit._source?.form ?? null, filed: hit._source?.file_date ?? null, name, query, rawFile, sha256 });
+        added++;
+      }
+      fs.writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');
+      if (hits.length < 100 || from + 100 >= (data?.hits?.total?.value ?? 0)) break;
+    }
+  }
+  return { found, added, duplicates, failed, total: index.documents.length };
+}
+
+/** Writes texts/<id>.txt (the upload message) and candidates.json for one source. */
+async function prepare(from, { sourceJson } = {}) {
+  const work = workDir(from), taken = new Set(), candidates = [];
+  let documents, source;
+  if (from === 'cuad') {
+    const fetched = sourceJson ? { json: sourceJson, source: { file: sourceJson } } : fetchCuad(work);
+    source = fetched.source;
+    documents = JSON.parse(fs.readFileSync(fetched.json, 'utf8')).data.map(c => ({ name: c.title, text: c.paragraphs?.[0]?.context ?? '',
+      keep: t => isCandidate(c.title, t), meta: {} }));
+  } else {
+    const index = JSON.parse(fs.readFileSync(path.join(work, 'fetched.json'), 'utf8'));
+    source = { search: 'SEC EDGAR full-text search', fetchedDocuments: index.documents.length };
+    documents = index.documents.map(d => ({ name: d.name, text: fs.readFileSync(path.join(work, 'raw', d.rawFile), 'utf8'),
+      keep: t => PAYMENT.test(t) && MONEY.test(t), meta: { url: d.url, company: d.company, form: d.form, filed: d.filed } }));
+  }
+  fs.mkdirSync(path.join(work, 'texts'), { recursive: true });
+  for (const doc of documents) {
+    if (!doc.keep(doc.text)) continue;
+    const { message, fullLength, condensed } = await uploadText(doc.name, doc.text);
+    if (message.length > MESSAGE_LIMIT) continue;
+    const id = caseId(doc.name, taken, SOURCES[from].prefix);
+    fs.writeFileSync(path.join(work, 'texts', `${id}.txt`), message);
+    candidates.push({ id, title: doc.name, fullLength, sentLength: message.length, condensed, ...doc.meta });
+  }
+  fs.writeFileSync(path.join(work, 'candidates.json'), JSON.stringify({ source, contracts: documents.length, candidates }, null, 1) + '\n');
+  return { contracts: documents.length, candidates };
 }
 
 // ------------------------------------------------------------------ Two independent readings
@@ -149,7 +250,10 @@ Rules for the fields:
 - unsupportedTerms: payment-related terms an escrow cannot enforce, such as refunds, termination
   fees, late fees or interest, expense reimbursement, hourly extras, deadlines with penalties.
   Merge terms of the same kind; at most six; empty list if none.
+- Do not put people's names, addresses, phone numbers or bank details in the fields you write
+  yourself (name, title, unsupportedTerms). Company names are fine. Quotes are copied as written.
 - When "fits" is false, still give "reason"; the other fields may be null.`;
+const PROMPT_SHA = createHash('sha256').update(GOLD_INSTRUCTIONS).digest('hex').slice(0, 12);
 
 function parseModelJson(text) {
   const body = String(text ?? '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
@@ -159,8 +263,7 @@ function parseModelJson(text) {
 }
 
 function settings() {
-  const file = readEnvFile(path.join(ROOT, '.env'));
-  const get = name => String(process.env[name] || file[name] || '').trim();
+  const get = env();
   return {
     anthropic: { key: get('ANTHROPIC_API_KEY'), base: (get('ANTHROPIC_BASE_URL') || 'https://api.anthropic.com').replace(/\/+$/, '') },
     openai: { key: get('OPENAI_API_KEY'), base: (get('GOLD_OPENAI_BASE_URL') || 'https://api.openai.com/v1').replace(/\/+$/, '') },
@@ -207,33 +310,52 @@ async function read(model, message, config, { timeoutMs = 300000 } = {}) {
 
 const label = model => model.split(':')[1].replace(/[^A-Za-z0-9._-]/g, '_');
 
-async function gold({ models = DEFAULT_MODELS, limit = Infinity, ids = null, jobs = 3, config = settings() } = {}) {
-  const { candidates } = JSON.parse(fs.readFileSync(path.join(WORK, 'candidates.json'), 'utf8'));
+/**
+ * Two readings per contract. With screening (the default) the second model reads first, and a
+ * contract it rejects is not sent to the first: a case needs both to accept it anyway.
+ */
+async function gold(from, { models = DEFAULT_MODELS, limit = Infinity, ids = null, jobs = 3, screen = true, config = settings() } = {}) {
+  const work = workDir(from);
+  const { candidates } = JSON.parse(fs.readFileSync(path.join(work, 'candidates.json'), 'utf8'));
   const chosen = candidates.filter(c => !ids || ids.includes(c.id)).slice(0, limit);
-  fs.mkdirSync(path.join(WORK, 'gold'), { recursive: true });
-  const work = chosen.flatMap(c => models.map(model => ({ c, model, file: path.join(WORK, 'gold', `${c.id}.${label(model)}.json`) })))
-    .filter(w => !fs.existsSync(w.file));
+  fs.mkdirSync(path.join(work, 'gold'), { recursive: true });
+  const fileFor = (c, model) => path.join(work, 'gold', `${c.id}.${label(model)}.json`);
+  const todo = chosen.filter(c => models.some(m => !fs.existsSync(fileFor(c, m))));
+  const order = screen ? [models[1], models[0]] : models;
   const usage = {};
-  let next = 0, failed = 0;
+  let next = 0, asked = 0, failed = 0, screened = 0;
+  const ask = async (c, model) => {
+    const file = fileFor(c, model);
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+    const message = fs.readFileSync(path.join(work, 'texts', `${c.id}.txt`), 'utf8');
+    asked++;
+    const { text, usage: u } = await read(model, message, config);
+    const entry = { model, prompt: PROMPT_SHA, at: new Date().toISOString(), usage: u, text };
+    try { entry.reading = parseModelJson(text); } catch (error) { entry.error = error.message; }
+    fs.writeFileSync(file, JSON.stringify(entry, null, 1) + '\n');
+    usage[model] = { input: (usage[model]?.input ?? 0) + u.input, output: (usage[model]?.output ?? 0) + u.output };
+    console.log(`${c.id}  ${label(model)}  ${entry.reading ? (entry.reading.fits ? 'fits' : 'does not fit') : 'unreadable answer'}`);
+    return entry;
+  };
   const worker = async () => {
-    while (next < work.length) {
-      const { c, model, file } = work[next++];
-      const message = fs.readFileSync(path.join(WORK, 'texts', `${c.id}.txt`), 'utf8');
+    while (next < todo.length) {
+      const c = todo[next++];
       try {
-        const { text, usage: u } = await read(model, message, config);
-        const entry = { model, at: new Date().toISOString(), usage: u, text };
-        try { entry.reading = parseModelJson(text); } catch (error) { entry.error = error.message; }
-        fs.writeFileSync(file, JSON.stringify(entry, null, 1) + '\n');
-        usage[model] = { input: (usage[model]?.input ?? 0) + u.input, output: (usage[model]?.output ?? 0) + u.output };
-        console.log(`${c.id}  ${label(model)}  ${entry.reading ? (entry.reading.fits ? 'fits' : 'does not fit') : 'unreadable answer'}`);
+        const first = await ask(c, order[0]);
+        if (screen && first.reading?.fits === false && !fs.existsSync(fileFor(c, order[1]))) {
+          fs.writeFileSync(fileFor(c, order[1]), JSON.stringify({ model: order[1], skipped: `${label(order[0])} found it does not fit` }, null, 1) + '\n');
+          screened++;
+          continue;
+        }
+        await ask(c, order[1]);
       } catch (error) {
         failed++;
-        console.log(`${c.id}  ${label(model)}  failed: ${error.message}`);
+        console.log(`${c.id}  failed: ${error.message}`);
       }
     }
   };
   await Promise.all(Array.from({ length: Math.max(1, jobs) }, worker));
-  return { asked: work.length, failed, usage };
+  return { asked, failed, screened, usage };
 }
 
 // ------------------------------------------------------------------ Checking the readings
@@ -306,7 +428,10 @@ function verifyReading(reading, text, rates) {
     reviewPeriodDays: review, changeRequestLimit: limit, unsupportedTerms: unsupported.map(t => t.trim()) } };
 }
 
-/** Whether two checked readings give the same rules. Titles and wording may differ. */
+/**
+ * Whether two checked readings give the same rules: currency, amounts, review period and change
+ * requests. Titles and wording may differ. Unenforceable terms are merged, not compared.
+ */
 function agree(a, b) {
   const differences = [];
   if (a.currency !== b.currency) differences.push(`currency ${a.currency} vs ${b.currency}`);
@@ -314,7 +439,6 @@ function agree(a, b) {
   else a.milestones.forEach((m, i) => { if (units(m.amount) !== units(b.milestones[i].amount)) differences.push(`payment ${i + 1}: ${m.amount} vs ${b.milestones[i].amount}`); });
   if ((a.reviewPeriodDays ?? null) !== (b.reviewPeriodDays ?? null)) differences.push(`review period ${a.reviewPeriodDays} vs ${b.reviewPeriodDays}`);
   if ((a.changeRequestLimit ?? null) !== (b.changeRequestLimit ?? null)) differences.push(`change requests ${a.changeRequestLimit} vs ${b.changeRequestLimit}`);
-  if ((a.unsupportedTerms.length > 0) !== (b.unsupportedTerms.length > 0)) differences.push('one lists unenforceable terms, the other none');
   return differences;
 }
 
@@ -335,37 +459,51 @@ function answers(g) {
   };
 }
 
-function write({ models = DEFAULT_MODELS, final = 15 } = {}) {
-  const { candidates, source } = JSON.parse(fs.readFileSync(path.join(WORK, 'candidates.json'), 'utf8'));
+function mergeTerms(a, b) {
+  const seen = new Set(), out = [];
+  for (const term of [...a, ...b]) { const key = term.toLowerCase().replace(/\s+/g, ' '); if (!seen.has(key)) { seen.add(key); out.push(term); } }
+  return out;
+}
+
+function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
+  const work = workDir(from), sourceId = SOURCES[from].id;
+  const { candidates, source } = JSON.parse(fs.readFileSync(path.join(work, 'candidates.json'), 'utf8'));
   const rates = readRates(CASES);
   const frozenFile = path.join(CASES, 'FROZEN.json');
-  const frozen = fs.existsSync(frozenFile) ? new Set(Object.keys(JSON.parse(fs.readFileSync(frozenFile, 'utf8')).cases ?? {})) : new Set();
+  const frozen = new Set(fs.existsSync(frozenFile) ? Object.keys(JSON.parse(fs.readFileSync(frozenFile, 'utf8')).files ?? {}).map(f => f.split('/')[0]) : []);
   const report = [], accepted = [];
   for (const c of candidates) {
-    const files = models.map(model => path.join(WORK, 'gold', `${c.id}.${label(model)}.json`));
+    const files = models.map(model => path.join(work, 'gold', `${c.id}.${label(model)}.json`));
     if (!files.every(f => fs.existsSync(f))) continue;
-    const text = fs.readFileSync(path.join(WORK, 'texts', `${c.id}.txt`), 'utf8');
-    const checks = files.map(f => { const e = JSON.parse(fs.readFileSync(f, 'utf8')); return e.reading ? verifyReading(e.reading, text, rates) : { ok: false, problems: [e.error ?? 'no reading'] }; });
+    const text = fs.readFileSync(path.join(work, 'texts', `${c.id}.txt`), 'utf8');
+    const checks = files.map(f => {
+      const e = JSON.parse(fs.readFileSync(f, 'utf8'));
+      if (e.skipped) return { ok: false, problems: [`not read: ${e.skipped}`] };
+      return e.reading ? verifyReading(e.reading, text, rates) : { ok: false, problems: [e.error ?? 'no reading'] };
+    });
     const row = { id: c.id, title: c.title, readings: checks.map((r, i) => ({ model: models[i], ok: r.ok, problems: r.problems })) };
     if (checks.every(r => r.ok)) {
       row.differences = agree(checks[0].gold, checks[1].gold);
-      if (!row.differences.length) { row.accepted = true; accepted.push({ c, gold: checks[0].gold }); }
+      if (!row.differences.length) {
+        row.accepted = true;
+        accepted.push({ c, gold: { ...checks[0].gold, unsupportedTerms: mergeTerms(checks[0].gold.unsupportedTerms, checks[1].gold.unsupportedTerms) } });
+      }
     }
     report.push(row);
   }
   accepted.sort((x, y) => order(x.c.id).localeCompare(order(y.c.id)));
-  const finalCount = Math.min(final, Math.floor(accepted.length / 2));
+  const finalCount = Math.min(final ?? 15, Math.floor(accepted.length / 2));
   const written = { final: 0, development: 0, skipped: [] };
   fs.mkdirSync(PRIVATE_CASES, { recursive: true });
   accepted.forEach(({ c, gold: g }, i) => {
     const folder = path.join(CASES, c.id), file = path.join(folder, 'case.json');
     if (frozen.has(c.id)) { written.skipped.push(`${c.id} (frozen)`); return; }
-    if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).origin?.source !== SOURCE_ID) { written.skipped.push(`${c.id} (not a CUAD case)`); return; }
+    if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).origin?.source !== sourceId) { written.skipped.push(`${c.id} (another source)`); return; }
     const split = i < finalCount ? 'final' : 'development';
     fs.mkdirSync(folder, { recursive: true });
-    fs.copyFileSync(path.join(WORK, 'texts', `${c.id}.txt`), path.join(PRIVATE_CASES, `${c.id}.txt`));
+    fs.copyFileSync(path.join(work, 'texts', `${c.id}.txt`), path.join(PRIVATE_CASES, `${c.id}.txt`));
     fs.writeFileSync(file, JSON.stringify({
-      id: c.id, split, origin: { kind: 'real', source: SOURCE_ID, document: c.title },
+      id: c.id, split, origin: { kind: 'real', source: sourceId, document: c.title, ...(c.url ? { url: c.url, filed: c.filed } : {}) },
       agreement: `private:${c.id}.txt`, currency: g.currency,
       gold: { name: g.name, milestones: g.milestones, reviewPeriodDays: g.reviewPeriodDays, changeRequestLimit: g.changeRequestLimit, unsupportedTerms: g.unsupportedTerms },
       answers: answers(g),
@@ -376,23 +514,25 @@ function write({ models = DEFAULT_MODELS, final = 15 } = {}) {
   });
   const summary = { source, candidates: candidates.length, read: report.length,
     fitBoth: report.filter(r => r.readings.every(x => x.ok)).length, accepted: accepted.length, written };
-  fs.writeFileSync(path.join(WORK, 'report.json'), JSON.stringify({ summary, report }, null, 1) + '\n');
+  fs.writeFileSync(path.join(work, 'report.json'), JSON.stringify({ summary, report }, null, 1) + '\n');
   return summary;
 }
 
 // ------------------------------------------------------------------ Command line
 
 function parseArgs(argv) {
-  const [command, ...rest] = argv, flags = {};
-  for (let i = 0; i < rest.length; i++) {
-    const arg = rest[i];
-    if (!arg.startsWith('--')) throw new Error(`Unexpected argument ${arg}`);
-    const key = arg.slice(2), value = rest[i + 1];
-    if (['limit', 'jobs', 'final'].includes(key)) { flags[key] = Number(value); i++; }
-    else if (['ids', 'models', 'source'].includes(key)) { flags[key] = value; i++; }
+  const flags = {}, words = [];
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (!arg.startsWith('--')) { words.push(arg); continue; }
+    const key = arg.slice(2), value = argv[i + 1];
+    if (['limit', 'jobs', 'final', 'per-query'].includes(key)) { flags[key] = Number(value); i++; }
+    else if (['ids', 'models', 'source', 'from', 'queries'].includes(key)) { flags[key] = value; i++; }
+    else if (key === 'no-screen') flags.noScreen = true;
     else throw new Error(`Unknown option --${key}`);
   }
-  return { command, flags };
+  if (words.length !== 1) throw new Error('Give one command.');
+  return { command: words[0], flags };
 }
 
 function priceOf(model) {
@@ -402,16 +542,27 @@ function priceOf(model) {
 
 async function main(argv) {
   const { command, flags } = parseArgs(argv);
+  const from = flags.from ?? 'cuad';
+  if (!SOURCES[from]) throw new Error('--from must be cuad or edgar');
   const models = flags.models ? flags.models.split(',') : DEFAULT_MODELS;
   if (models.length !== 2) throw new Error('Give exactly two models, from different vendors.');
+  const known = ['fetch', 'prepare', 'gold', 'write', 'all'];
+  if (!known.includes(command) || (command === 'fetch' && from !== 'edgar'))
+    throw new Error('Usage: npm run cases:cuad -- prepare | gold [--limit N] [--jobs N] [--no-screen] | write [--final N] | all\n'
+      + '       npm run cases:edgar -- fetch [--per-query N] | prepare | gold | write | all');
+  if (from === 'edgar' && (command === 'fetch' || command === 'all')) {
+    const queries = flags.queries ? flags.queries.split('|') : EDGAR_QUERIES;
+    const r = await fetchEdgar({ queries, perQuery: flags['per-query'] ?? 200 });
+    console.log(`EDGAR: ${r.found} matching exhibits, ${r.added} new, ${r.duplicates} duplicate texts, ${r.failed} failed; ${r.total} downloaded in all.`);
+  }
   if (command === 'prepare' || command === 'all') {
-    const { contracts, candidates } = await prepare({ sourceJson: flags.source });
-    console.log(`${contracts} CUAD contracts; ${candidates.length} candidates written to ${path.relative(ROOT, WORK)}/texts.`);
+    const { contracts, candidates } = await prepare(from, { sourceJson: flags.source });
+    console.log(`${contracts} contracts; ${candidates.length} candidates written to ${path.relative(ROOT, workDir(from))}/texts.`);
   }
   if (command === 'gold' || command === 'all') {
-    const { asked, failed, usage } = await gold({ models, limit: flags.limit ?? Infinity, jobs: flags.jobs ?? 3,
-      ids: flags.ids ? flags.ids.split(',') : null });
-    console.log(`${asked} readings asked, ${failed} failed.`);
+    const { asked, failed, screened, usage } = await gold(from, { models, limit: flags.limit ?? Infinity, jobs: flags.jobs ?? 3,
+      ids: flags.ids ? flags.ids.split(',') : null, screen: !flags.noScreen });
+    console.log(`${asked} readings asked, ${failed} failed, ${screened} contracts screened out by ${label(models[1])}.`);
     for (const [model, u] of Object.entries(usage)) {
       const p = priceOf(model);
       const cost = p ? ` about $${((u.input * p.inputPerMillion + u.output * p.outputPerMillion) / 1e6).toFixed(2)}` : '';
@@ -419,15 +570,13 @@ async function main(argv) {
     }
   }
   if (command === 'write' || command === 'all') {
-    const s = write({ models, final: flags.final ?? 15 });
+    const s = write(from, { models, final: flags.final ?? null });
     console.log(`${s.read} contracts with both readings; ${s.fitBoth} passed both checks; ${s.accepted} agreed.`);
     console.log(`Wrote ${s.written.final} final and ${s.written.development} development cases.${s.written.skipped.length ? ` Skipped: ${s.written.skipped.join(', ')}.` : ''}`);
-    console.log(`Details: ${path.relative(ROOT, path.join(WORK, 'report.json'))}. Next: npm run cases:check`);
+    console.log(`Details: ${path.relative(ROOT, path.join(workDir(from), 'report.json'))}. Next: npm run cases:check`);
   }
-  if (!['prepare', 'gold', 'write', 'all'].includes(command))
-    throw new Error('Usage: npm run cases:cuad -- prepare | gold [--limit N] [--ids a,b] [--jobs N] [--models a,b] | write [--final N] | all');
 }
 
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
 
-module.exports = { isCandidate, caseId, uploadText, verifyReading, agree, answers, parseModelJson, prepare, gold, write, GOLD_INSTRUCTIONS };
+module.exports = { isCandidate, caseId, uploadText, htmlToText, verifyReading, agree, mergeTerms, answers, parseModelJson, fetchEdgar, prepare, gold, write, GOLD_INSTRUCTIONS };
