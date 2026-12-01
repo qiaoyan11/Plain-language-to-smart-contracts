@@ -1,0 +1,52 @@
+{
+  "id": "edgar-touchpoint-metrics-inc-mccx-exh10-29",
+  "split": "final",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "Touchpoint Metrics, Inc.  (MCCX) exh10-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/1535079/000100201413000210/exh10-29.htm",
+    "filed": "2013-05-15"
+  },
+  "agreement": "private:edgar-touchpoint-metrics-inc-mccx-exh10-29.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "Quadrant Homes Customer Experience Design (Touchpoint Mapping)",
+    "milestones": [
+      {
+        "title": "SOW effective date (signing)",
+        "amount": "35333"
+      },
+      {
+        "title": "Completion of Phase 2 (Insights)",
+        "amount": "35333"
+      },
+      {
+        "title": "Delivery of final report and all deliverables",
+        "amount": "35334"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "final invoice no earlier than ten weeks after effective date",
+      "Net 15 payment terms",
+      "fee changes via signed addendum for scope changes",
+      "Initial invoice due upon receipt; subsequent invoices due Net 15 days",
+      "Final invoice cannot be issued before ten weeks after the Effective Date",
+      "Fee changes for scope changes require advance client authorization through a signed Estimated Addendum"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Three payments: USD 35,333 for SOW effective date (signing); USD 35,333 for Completion of Phase 2 (Insights); USD 35,334 for Delivery of final report and all deliverables.",
+    "totalAmountWei": "The total is USD 106,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

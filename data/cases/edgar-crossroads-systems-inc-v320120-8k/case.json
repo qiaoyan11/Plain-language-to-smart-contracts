@@ -1,0 +1,49 @@
+{
+  "id": "edgar-crossroads-systems-inc-v320120-8k",
+  "split": "development",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "CROSSROADS SYSTEMS INC v320120_8k",
+    "url": "https://www.sec.gov/Archives/edgar/data/1093207/000114420412042480/v320120_8k.htm",
+    "filed": "2012-08-02"
+  },
+  "agreement": "private:edgar-crossroads-systems-inc-v320120-8k.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "Crossroads Systems / Iron Mountain professional services milestones",
+    "milestones": [
+      {
+        "title": "Initial services (non-recurring engineering)",
+        "amount": "550000"
+      },
+      {
+        "title": "Second milestone completed",
+        "amount": "550000"
+      },
+      {
+        "title": "Delivery of third milestone specified in statement of work",
+        "amount": "550000"
+      },
+      {
+        "title": "Final acceptance of deliverables per agreed acceptance criteria",
+        "amount": "550000"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": []
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Four payments: USD 550,000 for Initial services (non-recurring engineering); USD 550,000 for Second milestone completed; USD 550,000 for Delivery of third milestone specified in statement of work; USD 550,000 for Final acceptance of deliverables per agreed acceptance criteria.",
+    "totalAmountWei": "The total is USD 2,200,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

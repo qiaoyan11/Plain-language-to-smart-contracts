@@ -1,0 +1,58 @@
+{
+  "id": "edgar-touchpoint-metrics-inc-mccx-exh10-1",
+  "split": "development",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "Touchpoint Metrics, Inc.  (MCCX) exh10-1",
+    "url": "https://www.sec.gov/Archives/edgar/data/1535079/000100201414000594/exh10-1.htm",
+    "filed": "2014-11-06"
+  },
+  "agreement": "private:edgar-touchpoint-metrics-inc-mccx-exh10-1.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "Guest Experience Insights – Touchpoint Metrics for lululemon",
+    "milestones": [
+      {
+        "title": "Execution of the SOW",
+        "amount": "92800"
+      },
+      {
+        "title": "Completion of Milestone 1: Qualitative (Online Community) Research Report",
+        "amount": "46400"
+      },
+      {
+        "title": "Completion of Milestone 2: Quantitative Research Analysis and Report",
+        "amount": "46400"
+      },
+      {
+        "title": "Completion of Milestone 3: Findings and Recommendations for Current State Improvement",
+        "amount": "46400"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "out-of-pocket expense reimbursement with cap",
+      "50% deposit on large approved expenses",
+      "net 10 and net 30 invoice payment terms",
+      "termination for uncured material breach",
+      "suspension of work during cure period",
+      "Expense reimbursement at cost, subject to an approval cap and advance deposits for larger expenses",
+      "Initial invoice due net 10 days; subsequent invoices due net 30 days",
+      "Client responsibility for research participant incentives"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Four payments: USD 92,800 for Execution of the SOW; USD 46,400 for Completion of Milestone 1: Qualitative (Online Community) Research Report; USD 46,400 for Completion of Milestone 2: Quantitative Research Analysis and Report; USD 46,400 for Completion of Milestone 3: Findings and Recommendations for Current State Improvement.",
+    "totalAmountWei": "The total is USD 232,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

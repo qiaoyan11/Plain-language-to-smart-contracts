@@ -1,0 +1,47 @@
+{
+  "id": "cuad-conformisinc-20191101-10-q-ex-10-6-11861402-ex-10",
+  "split": "final",
+  "origin": {
+    "kind": "real",
+    "source": "cuad-v1",
+    "document": "ConformisInc_20191101_10-Q_EX-10.6_11861402_EX-10.6_Development Agreement"
+  },
+  "agreement": "private:cuad-conformisinc-20191101-10-q-ex-10-6-11861402-ex-10.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "Conformis KIB Patient-Specific Instrumentation Development for Stryker",
+    "milestones": [
+      {
+        "title": "Stryker receives first prototype of the Patient-Specific Instrumentation",
+        "amount": "2000000"
+      },
+      {
+        "title": "Design freeze of the Patient-Specific Instrumentation for the KIB Product",
+        "amount": "3000000"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "payment due within 30 days after milestone",
+      "termination after three rejections or late delivery",
+      "payments non-refundable except under related agreements",
+      "indemnification and liability cap",
+      "each party bears own expenses",
+      "Payment within thirty days after each milestone event",
+      "Payments are non-refundable and non-creditable except as provided in the Other Agreements"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Two payments: USD 2,000,000 for Stryker receives first prototype of the Patient-Specific Instrumentation; USD 3,000,000 for Design freeze of the Patient-Specific Instrumentation for the KIB Product.",
+    "totalAmountWei": "The total is USD 5,000,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

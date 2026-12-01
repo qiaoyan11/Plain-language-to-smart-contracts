@@ -1,0 +1,51 @@
+{
+  "id": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+  "split": "development",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "SPELZON CORP spelzonagreementforgamedesig",
+    "url": "https://www.sec.gov/Archives/edgar/data/1605330/000160533014000002/spelzonagreementforgamedesig.htm",
+    "filed": "2014-08-25"
+  },
+  "agreement": "private:edgar-spelzon-corp-spelzonagreementforgamedesig.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "Spelzon Corp mobile game design and development",
+    "milestones": [
+      {
+        "title": "Signing of the contract",
+        "amount": "1000"
+      },
+      {
+        "title": "Completion of the demo version of the game",
+        "amount": "1000"
+      },
+      {
+        "title": "End of the 90-day Support Period after delivery of the Application System",
+        "amount": "5000"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "payment for services rendered before termination",
+      "prevailing party attorneys' fees and costs",
+      "indemnification for claims, taxes and penalties",
+      "Indemnification and reimbursement of litigation costs",
+      "Assignment of payment rights"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Three payments: USD 1,000 for Signing of the contract; USD 1,000 for Completion of the demo version of the game; USD 5,000 for End of the 90-day Support Period after delivery of the Application System.",
+    "totalAmountWei": "The total is USD 7,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

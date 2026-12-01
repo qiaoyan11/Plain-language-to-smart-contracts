@@ -1,0 +1,51 @@
+{
+  "id": "edgar-luvulis-corp-ex10-3",
+  "split": "final",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "Luvulis Corp ex10_3",
+    "url": "https://www.sec.gov/Archives/edgar/data/2123169/000212316926000004/ex10_3.htm",
+    "filed": "2026-05-27"
+  },
+  "agreement": "private:edgar-luvulis-corp-ex10-3.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "Luvulis FX Currency Conversion API Development by Centuno",
+    "milestones": [
+      {
+        "title": "Execution of the agreement (Stages 1-2: architecture and core conversion engine)",
+        "amount": "8800"
+      },
+      {
+        "title": "Completion of the services (Milestones 3-8: remaining development scope)",
+        "amount": "23600"
+      }
+    ],
+    "reviewPeriodDays": 3,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "second installment due by fixed date or within 30 days after completion",
+      "review period counted in business days",
+      "payment for completed work on termination",
+      "payments non-refundable",
+      "IP retained by developer until full payment",
+      "Second installment due within thirty days after completion or by June 30, 2026, whichever occurs earlier",
+      "Payments are non-refundable except as otherwise provided in the agreement",
+      "On termination, payment is owed for completed development stages and work performed",
+      "Client may elect to prepay any installment or the full fee"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Two payments: USD 8,800 for Execution of the agreement (Stages 1-2: architecture and core conversion engine); USD 23,600 for Completion of the services (Milestones 3-8: remaining development scope).",
+    "totalAmountWei": "The total is USD 32,400.",
+    "reviewPeriodSeconds": "3 days.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

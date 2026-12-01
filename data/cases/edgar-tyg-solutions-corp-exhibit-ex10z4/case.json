@@ -1,0 +1,48 @@
+{
+  "id": "edgar-tyg-solutions-corp-exhibit-ex10z4",
+  "split": "development",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "TYG Solutions Corp. exhibit_ex10z4",
+    "url": "https://www.sec.gov/Archives/edgar/data/1615999/000161599916000035/exhibit_ex10z4.htm",
+    "filed": "2016-06-22"
+  },
+  "agreement": "private:edgar-tyg-solutions-corp-exhibit-ex10z4.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "TYG Solutions - Five iPhone and Android Apps for Mobile NC",
+    "milestones": [
+      {
+        "title": "Completion of the apps",
+        "amount": "24000"
+      },
+      {
+        "title": "End of the 3-month support period",
+        "amount": "16000"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "payment for services rendered on termination",
+      "termination for timeline delays",
+      "prevailing party attorneys' fees and costs",
+      "Payment for services rendered before termination",
+      "Indemnification obligations",
+      "Prevailing-party legal fees and litigation expenses"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Two payments: USD 24,000 for Completion of the apps; USD 16,000 for End of the 3-month support period.",
+    "totalAmountWei": "The total is USD 40,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

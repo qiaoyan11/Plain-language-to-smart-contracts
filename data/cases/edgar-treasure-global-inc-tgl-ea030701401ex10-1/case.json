@@ -1,0 +1,51 @@
+{
+  "id": "edgar-treasure-global-inc-tgl-ea030701401ex10-1",
+  "split": "final",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "TREASURE GLOBAL INC  (TGL) ea030701401ex10-1",
+    "url": "https://www.sec.gov/Archives/edgar/data/1905956/000121390026104429/ea030701401ex10-1.htm",
+    "filed": "2026-09-29"
+  },
+  "agreement": "private:edgar-treasure-global-inc-tgl-ea030701401ex10-1.txt",
+  "currency": "USD",
+  "gold": {
+    "name": "Treasure Global Power BI Business Intelligence Solution",
+    "milestones": [
+      {
+        "title": "Signing of the Original Agreement and mobilisation of Phase 1",
+        "amount": "500000"
+      },
+      {
+        "title": "Mobilisation of Phase 2",
+        "amount": "250000"
+      },
+      {
+        "title": "Mobilisation of Phase 3",
+        "amount": "250000"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "fees may be paid in TGL shares at the Company's discretion",
+      "Milestone 1 already paid by share issuance",
+      "Appendix C payment methods and terms not shown",
+      "Company may satisfy fees in cash, TGL shares, or a combination at its sole discretion",
+      "First milestone already fully discharged through issuance and allotment of TGL shares; no further payment is due for it"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Three payments: USD 500,000 for Signing of the Original Agreement and mobilisation of Phase 1; USD 250,000 for Mobilisation of Phase 2; USD 250,000 for Mobilisation of Phase 3.",
+    "totalAmountWei": "The total is USD 1,000,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}
