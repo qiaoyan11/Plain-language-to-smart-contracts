@@ -181,6 +181,17 @@ async function fetchEdgar({ queries = EDGAR_QUERIES, perQuery = 1000, forms = ED
   return { found, added, duplicates, failed, total: index.documents.length };
 }
 
+/**
+ * The EDGAR document type written at the top of a downloaded document: "EX-10.2" for an exhibit,
+ * "8-K" or "S-1/A" for the filing itself. A filing only describes an agreement in a paragraph
+ * ("the Company agreed to pay $7,500 upon execution"), so it is not a contract a user would upload.
+ */
+function edgarDocType(message) {
+  const lines = message.split('\n').slice(1).map(l => l.trim()).filter(Boolean).slice(0, 6);
+  return lines.find(l => /^(?:EX-[\w.()-]+|8-K(?:\/A)?|S-1(?:\/A)?|F-1(?:\/A)?|10-Q(?:\/A)?|10-K(?:\/A)?|10-12G(?:\/A)?|424B\d|DEF 14A)$/i.test(l)) ?? null;
+}
+const isFilingBody = message => { const type = edgarDocType(message); return Boolean(type) && !/^EX-/i.test(type); };
+
 /** Writes texts/<id>.txt (the upload message) and candidates.json for one source. */
 async function prepare(from, { sourceJson } = {}) {
   const work = workDir(from), taken = new Set(), candidates = [];
@@ -336,7 +347,8 @@ const MAX_CHARS = 150000;
 async function gold(from, { models = DEFAULT_MODELS, limit = Infinity, ids = null, jobs = 3, screen = true, maxChars = MAX_CHARS, config = settings() } = {}) {
   const work = workDir(from);
   const { candidates } = JSON.parse(fs.readFileSync(path.join(work, 'candidates.json'), 'utf8'));
-  const chosen = candidates.filter(c => (!ids || ids.includes(c.id)) && !(c.fullLength > maxChars)).slice(0, limit);
+  const filing = c => from === 'edgar' && isFilingBody(fs.readFileSync(path.join(work, 'texts', `${c.id}.txt`), 'utf8'));
+  const chosen = candidates.filter(c => (!ids || ids.includes(c.id)) && !(c.fullLength > maxChars) && !filing(c)).slice(0, limit);
   fs.mkdirSync(path.join(work, 'gold'), { recursive: true });
   const fileFor = (c, model) => path.join(work, 'gold', `${c.id}.${label(model)}.json`);
   const todo = chosen.filter(c => models.some(m => !fs.existsSync(fileFor(c, m))));
@@ -501,7 +513,8 @@ function write(from, { models = DEFAULT_MODELS, final = null, reassign = false }
       return e.reading ? verifyReading(e.reading, text, rates) : { ok: false, problems: [e.error ?? 'no reading'] };
     });
     const row = { id: c.id, title: c.title, readings: checks.map((r, i) => ({ model: models[i], ok: r.ok, problems: r.problems })) };
-    if (checks.every(r => r.ok)) {
+    if (from === 'edgar' && isFilingBody(text)) row.notAgreement = `${edgarDocType(text)} filing that only describes the agreement`;
+    else if (checks.every(r => r.ok)) {
       row.differences = agree(checks[0].gold, checks[1].gold);
       if (!row.differences.length) {
         row.accepted = true;
@@ -583,6 +596,7 @@ function write(from, { models = DEFAULT_MODELS, final = null, reassign = false }
     }, null, 2) + '\n');
     written[split]++;
   });
+  written.filings = report.filter(r => r.notAgreement).length;
   const summary = { source, candidates: candidates.length, read: report.length,
     fitBoth: report.filter(r => r.readings.every(x => x.ok)).length, accepted: kept.length, written };
   fs.writeFileSync(path.join(work, 'report.json'), JSON.stringify({ summary, report }, null, 1) + '\n');
@@ -698,6 +712,7 @@ async function main(argv) {
     console.log(`Wrote ${s.written.final} final and ${s.written.development} development cases.`
       + (s.written.duplicates ? ` ${s.written.duplicates} duplicate(s) skipped (same amounts as another case).` : '')
       + (s.written.removed ? ` ${s.written.removed} older case(s) from this source removed.` : '')
+      + (s.written.filings ? ` ${s.written.filings} filing(s) that only describe an agreement left out.` : '')
       + (s.written.skipped.length ? ` Skipped: ${s.written.skipped.join(', ')}.` : ''));
     console.log(`Details: ${path.relative(ROOT, path.join(workDir(from), 'report.json'))}. Next: npm run cases:check`);
   }
@@ -705,4 +720,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
 
-module.exports = { isCandidate, caseId, uploadText, htmlToText, verifyReading, agree, mergeTerms, answers, parseModelJson, fetchEdgar, prepare, gold, write, restore, GOLD_INSTRUCTIONS };
+module.exports = { isCandidate, caseId, uploadText, htmlToText, edgarDocType, isFilingBody, verifyReading, agree, mergeTerms, answers, parseModelJson, fetchEdgar, prepare, gold, write, restore, GOLD_INSTRUCTIONS };

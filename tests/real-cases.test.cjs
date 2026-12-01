@@ -8,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const http = require('node:http');
 const { execFile } = require('node:child_process');
-const { verifyReading, agree, isCandidate, htmlToText, mergeTerms } = require('../scripts/real-cases.cjs');
+const { verifyReading, agree, isCandidate, htmlToText, mergeTerms, edgarDocType, isFilingBody } = require('../scripts/real-cases.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const RATES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cases/rates.json'), 'utf8')).unitsPerEth;
@@ -325,4 +325,14 @@ test('a case keeps its split when more contracts are added later', async () => {
   for (const [id, split] of Object.entries(first)) assert.equal(second[id], split, `${id} kept its split`);
   assert.equal(Object.values(second).filter(x => x === 'final').length, 3);
   fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('an EDGAR filing that only describes an agreement is not a contract; its exhibit is', () => {
+  const exhibit = 'Contract file: Unity Forge Inc unit_ex102.txt.\n\nEX-10.2\n2\nunit_ex102.htm\nSOFTWARE DEVELOPMENT AGREEMENT';
+  const filing = 'Contract file: Golf fs1a2.txt.\n\nS-1/A\n1\nfs1a2.htm\nREGISTRATION STATEMENT ... the Company agreed to pay $7,500 upon execution.';
+  assert.equal(edgarDocType(exhibit), 'EX-10.2');
+  assert.equal(isFilingBody(exhibit), false);
+  assert.equal(edgarDocType(filing), 'S-1/A');
+  assert.equal(isFilingBody(filing), true);
+  assert.equal(isFilingBody('Contract file: x.txt.\n\nWEBSITE AGREEMENT\nThe Client pays $500.'), false, 'no type line: judged by the readings');
 });
