@@ -295,3 +295,33 @@ test('one agreement, one case: repeats are skipped, a template stays together in
   assert.equal(JSON.parse(fs.readFileSync(path.join(cases, 'edgar-other-2', 'case.json'), 'utf8')).split, 'development');
   fs.rmSync(tmp, { recursive: true, force: true });
 });
+
+test('a case keeps its split when more contracts are added later', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stable-'));
+  const cases = path.join(tmp, 'cases'), work = path.join(tmp, 'edgar');
+  for (const d of [cases, path.join(work, 'texts'), path.join(work, 'gold')]) fs.mkdirSync(d, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'data/cases/rates.json'), path.join(cases, 'rates.json'));
+  const make = (id, n) => {
+    const text = `Contract file: ${id}.txt.\n\nAgreement ${id} number ${n}. ` + 'Unique clause '.repeat(n) + ` The total fee is $${n}00. $${n}00 is payable upon launch.`;
+    fs.writeFileSync(path.join(work, 'texts', `${id}.txt`), text);
+    const reading = { fits: true, name: id, currency: 'USD', total: { amount: `${n}00`, quote: `The total fee is $${n}00` },
+      milestones: [{ title: 'Launch', amount: `${n}00`, quote: `$${n}00 is payable upon launch`, percent: null }],
+      reviewPeriodDays: null, changeRequestLimit: null, unsupportedTerms: [] };
+    for (const model of ['claude-opus-5-5', 'gpt-6.1-sol']) fs.writeFileSync(path.join(work, 'gold', `${id}.${model}.json`), JSON.stringify({ model, reading }));
+    return { id };
+  };
+  const ids = Array.from({ length: 6 }, (_, i) => make(`edgar-c${i + 1}`, (i + 1) * 7));
+  const splits = () => Object.fromEntries(fs.readdirSync(cases).filter(f => f.startsWith('edgar-'))
+    .map(f => [f, JSON.parse(fs.readFileSync(path.join(cases, f, 'case.json'), 'utf8')).split]));
+  const env = { EDGAR_DIR: work, ACCORD_CASES_DIR: cases };
+  fs.writeFileSync(path.join(work, 'candidates.json'), JSON.stringify({ source: {}, candidates: ids.slice(0, 4) }));
+  assert.equal((await run(['write', '--from', 'edgar', '--final', '2'], env)).code, 0);
+  const first = splits();
+  assert.equal(Object.values(first).filter(x => x === 'final').length, 2);
+  fs.writeFileSync(path.join(work, 'candidates.json'), JSON.stringify({ source: {}, candidates: ids }));
+  assert.equal((await run(['write', '--from', 'edgar', '--final', '3'], env)).code, 0);
+  const second = splits();
+  for (const [id, split] of Object.entries(first)) assert.equal(second[id], split, `${id} kept its split`);
+  assert.equal(Object.values(second).filter(x => x === 'final').length, 3);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});

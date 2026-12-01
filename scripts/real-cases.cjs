@@ -479,7 +479,7 @@ function mergeTerms(a, b) {
   return out;
 }
 
-function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
+function write(from, { models = DEFAULT_MODELS, final = null, reassign = false } = {}) {
   const work = workDir(from), sourceId = SOURCES[from].id;
   const { candidates, source } = JSON.parse(fs.readFileSync(path.join(work, 'candidates.json'), 'utf8'));
   const rates = readRates(CASES);
@@ -532,14 +532,22 @@ function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
     if (i >= fixed.length || j >= fixed.length) if (similarity(all[i].text, all[j].text) >= 0.6) parent[root(i)] = root(j);
   const groups = new Map();
   all.forEach((x, i) => { const r = root(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(x); });
+  // A case keeps the split it was first written with, so a teammate who trained on a development
+  // case never finds it in the final set later. Only new cases are assigned.
+  // --reassign ignores earlier splits; use it only before any case has been shared.
+  const previous = new Map(reassign ? [] : caseFiles.map(f => JSON.parse(fs.readFileSync(path.join(CASES, f, 'case.json'), 'utf8')))
+    .filter(c => c.origin?.source === sourceId).map(c => [c.id, c.split]));
+  const splitOf = x => x.split ?? previous.get(x.id);
   const finalCount = Math.min(final ?? 15, Math.floor(kept.length / 2));
-  let finals = 0;
-  for (const item of kept) {
+  let finals = kept.filter(x => previous.get(x.id) === 'final').length;
+  for (const item of [...kept.filter(x => previous.has(x.id)), ...kept.filter(x => !previous.has(x.id))]) {
     const group = groups.get(root(all.indexOf(item)));
-    const anchor = group.find(x => fixed.includes(x));
+    const anchor = group.find(x => x !== item && splitOf(x));
     if (group.length > 1) report.find(r => r.id === item.id).sameTemplateAs = group.filter(x => x !== item).map(x => x.id);
-    item.split = anchor ? anchor.split : group.length > 1 || finals >= finalCount ? 'development' : 'final';
-    if (item.split === 'final' && !anchor) finals++;
+    if (previous.has(item.id)) item.split = previous.get(item.id);
+    else if (anchor) item.split = splitOf(anchor);
+    else if (group.length > 1 || finals >= finalCount) item.split = 'development';
+    else { item.split = 'final'; finals++; }
   }
   const written = { final: 0, development: 0, skipped: [], duplicates: accepted.length - kept.length, removed: 0 };
   fs.mkdirSync(PRIVATE_CASES, { recursive: true });
@@ -629,6 +637,7 @@ function parseArgs(argv) {
     if (['limit', 'jobs', 'final', 'per-query'].includes(key)) { flags[key] = Number(value); i++; }
     else if (['ids', 'models', 'source', 'from', 'queries', 'forms'].includes(key)) { flags[key] = value; i++; }
     else if (key === 'no-screen') flags.noScreen = true;
+    else if (key === 'reassign') flags.reassign = true;
     else throw new Error(`Unknown option --${key}`);
   }
   if (words.length !== 1) throw new Error('Give one command.');
@@ -656,7 +665,7 @@ async function main(argv) {
   }
   const known = ['fetch', 'prepare', 'gold', 'write', 'all'];
   if (!known.includes(command) || (command === 'fetch' && from !== 'edgar'))
-    throw new Error('Usage: npm run cases:cuad -- prepare | gold [--limit N] [--jobs N] [--no-screen] | write [--final N] | all\n'
+    throw new Error('Usage: npm run cases:cuad -- prepare | gold [--limit N] [--jobs N] [--no-screen] | write [--final N] [--reassign] | all\n'
       + '       npm run cases:edgar -- fetch [--per-query N] | prepare | gold | write | all\n'
       + '       npm run cases:restore   (rebuild the private texts of the committed real-contract cases)');
   if (from === 'edgar' && (command === 'fetch' || command === 'all')) {
@@ -679,7 +688,7 @@ async function main(argv) {
     }
   }
   if (command === 'write' || command === 'all') {
-    const s = write(from, { models, final: flags.final ?? null });
+    const s = write(from, { models, final: flags.final ?? null, reassign: Boolean(flags.reassign) });
     console.log(`${s.read} contracts with both readings; ${s.fitBoth} passed both checks; ${s.accepted} agreed and are new.`);
     console.log(`Wrote ${s.written.final} final and ${s.written.development} development cases.`
       + (s.written.duplicates ? ` ${s.written.duplicates} duplicate(s) skipped (same amounts as another case).` : '')
