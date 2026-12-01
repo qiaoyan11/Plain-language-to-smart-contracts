@@ -25,6 +25,7 @@ const READING = {
   changeRequestLimit: 2, unsupportedTerms: ['late payment interest'],
 };
 const copy = value => JSON.parse(JSON.stringify(value));
+const report_sameTemplate = work => JSON.parse(fs.readFileSync(path.join(work, 'report.json'), 'utf8')).report.find(r => r.id === 'edgar-other').sameTemplateAs;
 
 test('a reading is kept only when every amount is quoted from the text and the payments add up', () => {
   const ok = verifyReading(READING, TEXT, RATES);
@@ -231,7 +232,7 @@ test('EDGAR exhibits become plain text with entities and table cells kept readab
   assert.equal(htmlToText('<p>Fee:&nbsp;$1,000 &amp; costs&#8217;</p><script>x()</script><div>Next</div>'), "Fee: $1,000 & costs\u2019\nNext");
 });
 
-test('one agreement, one case: a contract another source already has is skipped, and stale cases go', async () => {
+test('one agreement, one case: repeats are skipped, a template stays together in development, stale cases go', async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dedupe-'));
   const cases = path.join(tmp, 'cases'), work = path.join(tmp, 'edgar'), priv = path.join(tmp, 'private/cases');
   for (const d of [cases, path.join(work, 'texts'), path.join(work, 'gold'), priv]) fs.mkdirSync(d, { recursive: true });
@@ -245,23 +246,32 @@ test('one agreement, one case: a contract another source already has is skipped,
   };
   caseFile('cuad-acme-site', 'cuad-v1', ['12000', '36000']);
   caseFile('edgar-stale', 'sec-edgar', ['1', '2']);
-  const candidates = [{ id: 'edgar-acme-copy' }, { id: 'edgar-other' }];
+  const candidates = [{ id: 'edgar-acme-copy' }, { id: 'edgar-other' }, { id: 'edgar-other-2' }];
   fs.writeFileSync(path.join(work, 'candidates.json'), JSON.stringify({ source: {}, contracts: 2, candidates }));
   // edgar-acme-copy repeats the CUAD case's amounts; edgar-other is a different agreement.
   const otherText = TEXT.replace('$48,000', '$60,000').replace('$12,000', '$20,000').replace('$36,000', '$40,000');
   const otherReading = { ...READING, name: 'Other', total: { amount: '60000', quote: 'a total fee of $60,000' }, milestones: [
     { ...READING.milestones[0], amount: '20000', quote: 'Payment of $20,000 is due upon approval of the design' },
     { ...READING.milestones[1], amount: '40000', quote: 'The remaining $40,000 is due upon launch' }] };
+  // edgar-other-2 is the same template as edgar-other with other amounts.
+  const secondText = otherText.replace('$60,000', '$90,000').replace('$20,000', '$30,000').replace('$40,000', '$60,000');
+  const secondReading = { ...otherReading, total: { amount: '90000', quote: 'a total fee of $90,000' }, milestones: [
+    { ...otherReading.milestones[0], amount: '30000', quote: 'Payment of $30,000 is due upon approval of the design' },
+    { ...otherReading.milestones[1], amount: '60000', quote: 'The remaining $60,000 is due upon launch' }] };
+  const texts = { 'edgar-acme-copy': TEXT, 'edgar-other': otherText, 'edgar-other-2': secondText };
+  const readings = { 'edgar-acme-copy': READING, 'edgar-other': otherReading, 'edgar-other-2': secondReading };
   for (const { id } of candidates) {
-    fs.writeFileSync(path.join(work, 'texts', `${id}.txt`), id === 'edgar-other' ? otherText : TEXT);
+    fs.writeFileSync(path.join(work, 'texts', `${id}.txt`), texts[id]);
     for (const model of ['claude-opus-5-5', 'gpt-6.1-sol']) fs.writeFileSync(path.join(work, 'gold', `${id}.${model}.json`),
-      JSON.stringify({ model, reading: id === 'edgar-other' ? otherReading : READING }));
+      JSON.stringify({ model, reading: readings[id] }));
   }
   const result = await run(['write', '--from', 'edgar'], { EDGAR_DIR: work, ACCORD_CASES_DIR: cases });
   assert.equal(result.code, 0, result.stderr);
-  assert.match(result.stdout, /Wrote 0 final and 1 development cases\. 1 duplicate\(s\) of existing cases skipped\. 1 older case\(s\) from this source removed/);
-  assert.deepEqual(fs.readdirSync(cases).filter(f => f !== 'rates.json').sort(), ['cuad-acme-site', 'edgar-other']);
+  assert.match(result.stdout, /Wrote 0 final and 2 development cases\. 1 duplicate\(s\) skipped \(same amounts as another case\)\. 1 older case\(s\) from this source removed/);
+  assert.deepEqual(fs.readdirSync(cases).filter(f => f !== 'rates.json').sort(), ['cuad-acme-site', 'edgar-other', 'edgar-other-2']);
+  assert.deepEqual(report_sameTemplate(work), ['edgar-other-2']);
   const report = JSON.parse(fs.readFileSync(path.join(work, 'report.json'), 'utf8')).report;
   assert.equal(report.find(r => r.id === 'edgar-acme-copy').duplicateOf, 'cuad-acme-site');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(cases, 'edgar-other-2', 'case.json'), 'utf8')).split, 'development');
   fs.rmSync(tmp, { recursive: true, force: true });
 });

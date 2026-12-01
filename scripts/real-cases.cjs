@@ -492,31 +492,46 @@ function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
     report.push(row);
   }
   accepted.sort((x, y) => order(x.c.id).localeCompare(order(y.c.id)));
-  // One agreement, one case: the same contract can come from both sources (CUAD is drawn from
-  // EDGAR) or be filed twice. As in npm run cases:check, the same amounts or a text overlap of
-  // 0.6 or more count as the same agreement. Cases already written from another source, and frozen
-  // ones, stay; a duplicate found here is skipped.
+  // One agreement, one case. The same amounts mean the same contract filed twice (an exhibit and
+  // its 8-K, an S-1 and its amendment, or CUAD and EDGAR): only the first is kept. Different amounts
+  // in nearly the same text (overlap of 0.6 or more, as npm run cases:check measures it) are one
+  // template signed several times: all are kept, in the same split, so no template appears on both
+  // sides. Final cases are drawn only from agreements that share their text with no other case.
   const ruleKey = g => JSON.stringify([g.currency, g.milestones.map(m => m.amount)]);
-  const existing = fs.existsSync(CASES) ? fs.readdirSync(CASES).filter(f => fs.existsSync(path.join(CASES, f, 'case.json')))
-    .map(f => JSON.parse(fs.readFileSync(path.join(CASES, f, 'case.json'), 'utf8')))
-    .filter(c => c.origin?.source !== sourceId || frozen.has(c.id)) : [];
+  const caseFiles = fs.existsSync(CASES) ? fs.readdirSync(CASES).filter(f => fs.existsSync(path.join(CASES, f, 'case.json'))) : [];
+  const existing = caseFiles.map(f => JSON.parse(fs.readFileSync(path.join(CASES, f, 'case.json'), 'utf8')))
+    .filter(c => c.origin?.source !== sourceId || frozen.has(c.id));
   const textOf = c => { const file = c.agreement?.startsWith('private:') ? path.join(PRIVATE_CASES, c.agreement.slice(8)) : path.join(CASES, c.id, c.agreement ?? '');
     return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''; };
-  const seen = existing.map(c => ({ id: c.id, key: c.gold ? ruleKey({ currency: c.currency, milestones: c.gold.milestones }) : null, text: textOf(c) }));
+  const fixed = existing.map(c => ({ id: c.id, key: c.gold ? ruleKey({ currency: c.currency, milestones: c.gold.milestones }) : null, text: textOf(c), split: c.split }));
   const kept = [];
   for (const item of accepted) {
-    const text = fs.readFileSync(path.join(work, 'texts', `${item.c.id}.txt`), 'utf8'), key = ruleKey(item.gold);
-    const same = seen.find(x => x.id !== item.c.id && (x.key === key || similarity(x.text, text) >= 0.6));
+    const key = ruleKey(item.gold);
+    const same = [...fixed, ...kept].find(x => x.key === key);
     if (same) { report.find(r => r.id === item.c.id).duplicateOf = same.id; continue; }
-    seen.push({ id: item.c.id, key, text });
-    kept.push(item);
+    kept.push({ ...item, id: item.c.id, key, text: fs.readFileSync(path.join(work, 'texts', `${item.c.id}.txt`), 'utf8') });
   }
+  // Templates: groups of near-identical texts among the new cases and the cases that stay.
+  const all = [...fixed, ...kept], parent = all.map((_, i) => i);
+  const root = i => (parent[i] === i ? i : (parent[i] = root(parent[i])));
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++)
+    if (i >= fixed.length || j >= fixed.length) if (similarity(all[i].text, all[j].text) >= 0.6) parent[root(i)] = root(j);
+  const groups = new Map();
+  all.forEach((x, i) => { const r = root(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(x); });
   const finalCount = Math.min(final ?? 15, Math.floor(kept.length / 2));
+  let finals = 0;
+  for (const item of kept) {
+    const group = groups.get(root(all.indexOf(item)));
+    const anchor = group.find(x => fixed.includes(x));
+    if (group.length > 1) report.find(r => r.id === item.id).sameTemplateAs = group.filter(x => x !== item).map(x => x.id);
+    item.split = anchor ? anchor.split : group.length > 1 || finals >= finalCount ? 'development' : 'final';
+    if (item.split === 'final' && !anchor) finals++;
+  }
   const written = { final: 0, development: 0, skipped: [], duplicates: accepted.length - kept.length, removed: 0 };
   fs.mkdirSync(PRIVATE_CASES, { recursive: true });
   // A case this source wrote before that is no longer kept (and not frozen) is removed.
   const keep = new Set(kept.map(k => k.c.id));
-  for (const folder of fs.existsSync(CASES) ? fs.readdirSync(CASES) : []) {
+  for (const folder of caseFiles) {
     const file = path.join(CASES, folder, 'case.json');
     if (!fs.existsSync(file) || keep.has(folder) || frozen.has(folder)) continue;
     const old = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -525,11 +540,10 @@ function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
     if (old.agreement?.startsWith('private:')) fs.rmSync(path.join(PRIVATE_CASES, old.agreement.slice(8)), { force: true });
     written.removed++;
   }
-  kept.forEach(({ c, gold: g }, i) => {
+  kept.forEach(({ c, gold: g, split }) => {
     const folder = path.join(CASES, c.id), file = path.join(folder, 'case.json');
     if (frozen.has(c.id)) { written.skipped.push(`${c.id} (frozen)`); return; }
     if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).origin?.source !== sourceId) { written.skipped.push(`${c.id} (another source)`); return; }
-    const split = i < finalCount ? 'final' : 'development';
     fs.mkdirSync(folder, { recursive: true });
     fs.copyFileSync(path.join(work, 'texts', `${c.id}.txt`), path.join(PRIVATE_CASES, `${c.id}.txt`));
     fs.writeFileSync(file, JSON.stringify({
@@ -603,7 +617,7 @@ async function main(argv) {
     const s = write(from, { models, final: flags.final ?? null });
     console.log(`${s.read} contracts with both readings; ${s.fitBoth} passed both checks; ${s.accepted} agreed and are new.`);
     console.log(`Wrote ${s.written.final} final and ${s.written.development} development cases.`
-      + (s.written.duplicates ? ` ${s.written.duplicates} duplicate(s) of existing cases skipped.` : '')
+      + (s.written.duplicates ? ` ${s.written.duplicates} duplicate(s) skipped (same amounts as another case).` : '')
       + (s.written.removed ? ` ${s.written.removed} older case(s) from this source removed.` : '')
       + (s.written.skipped.length ? ` Skipped: ${s.written.skipped.join(', ')}.` : ''));
     console.log(`Details: ${path.relative(ROOT, path.join(workDir(from), 'report.json'))}. Next: npm run cases:check`);
