@@ -51,4 +51,24 @@ def extract(instructions, payload):
         choice = response.json()['choices'][0]
     if choice['finish_reason'] != 'stop':
         raise ValueError('Model did not finish the extraction.')
+    record_call(model, body['messages'], choice['message']['content'])
     return json.loads(choice['message']['content'])
+
+
+def record_call(model, messages, reply):
+    """With AGENT1_RECORD set (fine-tuning data collection only), append the exact request and
+    reply as one JSON line to that file. Off by default; the file may hold agreement text and
+    must stay in data/private."""
+    target = os.getenv('AGENT1_RECORD')
+    if not target:
+        return
+    line = json.dumps({'time': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'model': model,
+                       'messages': messages, 'reply': reply}, ensure_ascii=False) + '\n'
+    os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
+    with open(target, 'a', encoding='utf-8') as stream:
+        try:
+            import fcntl
+            fcntl.flock(stream, fcntl.LOCK_EX)
+        except ImportError:  # Windows: lines are only appended
+            pass
+        stream.write(line)

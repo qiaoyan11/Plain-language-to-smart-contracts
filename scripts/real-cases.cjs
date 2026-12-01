@@ -742,4 +742,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(process.env.DEBUG ? error.stack : error.message); process.exitCode = 1; });
 
-module.exports = { isCandidate, caseId, uploadText, htmlToText, edgarDocType, isFilingBody, verifyReading, agree, mergeTerms, answers, parseModelJson, fetchEdgar, prepare, gold, write, restore, GOLD_INSTRUCTIONS };
+module.exports = { isCandidate, caseId, uploadText, htmlToText, edgarDocType, isFilingBody, verifyReading, agree, mergeTerms, answers, parseModelJson, post, fetchEdgar, prepare, gold, write, restore, GOLD_INSTRUCTIONS };

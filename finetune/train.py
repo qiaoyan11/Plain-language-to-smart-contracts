@@ -13,8 +13,8 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent / 'data'
 
 
-def load(name):
-    return [json.loads(line)['messages'] for line in (DATA / name).read_text().splitlines() if line.strip()]
+def load(name, data=DATA):
+    return [json.loads(line)['messages'] for line in (Path(data) / name).read_text().splitlines() if line.strip()]
 
 
 def encode(tokenizer, messages, max_tokens):
@@ -32,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--base', default='Qwen/Qwen2.5-Coder-7B-Instruct')
     parser.add_argument('--out', required=True)
+    parser.add_argument('--data', default=str(DATA), help='folder with train.jsonl and valid.jsonl (Agent 1: data/private/agent1-finetune)')
     parser.add_argument('--epochs', type=int, default=3)
     parser.add_argument('--lr', type=float, default=1e-4)
     parser.add_argument('--rank', type=int, default=16)
@@ -66,7 +67,7 @@ def main():
 
     sets = {}
     for name in ('train', 'valid'):
-        rows = [encode(tokenizer, m, args.max_tokens) for m in load(name + '.jsonl')]
+        rows = [encode(tokenizer, m, args.max_tokens) for m in load(name + '.jsonl', args.data)]
         sets[name] = [r for r in rows if r]
         print(f'{name}: {len(sets[name])} examples used, {len(rows) - len(sets[name])} too long, '
               f'longest {max(len(r["input_ids"]) for r in sets[name])} tokens', flush=True)
