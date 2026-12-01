@@ -8,8 +8,9 @@
 // hand. See data/cases/README.md.
 //   npm run cases:cuad -- prepare | gold | write
 //   npm run cases:edgar -- fetch | prepare | gold | write
-// "prepare" needs Node 22.18 or later, which loads the app's TypeScript upload code directly;
-// the other steps work on any supported Node.
+//   npm run cases:restore     (a teammate rebuilds the texts the committed cases need)
+// "prepare" and "restore" need Node 22.18 or later, which loads the app's TypeScript upload code
+// directly; the other steps work on any supported Node.
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -70,6 +71,7 @@ async function uploadText(title, raw) {
 }
 
 function sha256File(file) { return createHash('sha256').update(fs.readFileSync(file)).digest('hex'); }
+const textHash = text => createHash('sha256').update(text).digest('hex');
 
 function fetchCuad(work) {
   const repo = path.join(work, 'repo');
@@ -548,7 +550,7 @@ function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
     fs.copyFileSync(path.join(work, 'texts', `${c.id}.txt`), path.join(PRIVATE_CASES, `${c.id}.txt`));
     fs.writeFileSync(file, JSON.stringify({
       id: c.id, split, origin: { kind: 'real', source: sourceId, document: c.title, ...(c.url ? { url: c.url, filed: c.filed } : {}) },
-      agreement: `private:${c.id}.txt`, currency: g.currency,
+      agreement: `private:${c.id}.txt`, textSha256: textHash(fs.readFileSync(path.join(work, 'texts', `${c.id}.txt`), 'utf8')), currency: g.currency,
       gold: { name: g.name, milestones: g.milestones, reviewPeriodDays: g.reviewPeriodDays, changeRequestLimit: g.changeRequestLimit, unsupportedTerms: g.unsupportedTerms },
       answers: answers(g),
       reviewers: models.map(m => `${label(m)} (independent reading; both agreed and every amount was checked against the text)`),
@@ -560,6 +562,48 @@ function write(from, { models = DEFAULT_MODELS, final = null } = {}) {
     fitBoth: report.filter(r => r.readings.every(x => x.ok)).length, accepted: kept.length, written };
   fs.writeFileSync(path.join(work, 'report.json'), JSON.stringify({ summary, report }, null, 1) + '\n');
   return summary;
+}
+
+// ------------------------------------------------------------------ Rebuilding the texts
+
+/**
+ * Rebuilds data/private/cases/<id>.txt for every committed real-contract case from its source:
+ * the CUAD contract named in origin.document, or the EDGAR exhibit at origin.url, cut the same way
+ * as before. A text is saved only when its fingerprint equals the case's textSha256, so a
+ * teammate gets exactly the text the gold rules were checked against.
+ */
+async function restore({ sourceJson } = {}) {
+  const result = { present: 0, restored: 0, mismatched: [], failed: [] };
+  const folders = fs.existsSync(CASES) ? fs.readdirSync(CASES).filter(f => fs.existsSync(path.join(CASES, f, 'case.json'))) : [];
+  const cases = folders.map(f => JSON.parse(fs.readFileSync(path.join(CASES, f, 'case.json'), 'utf8')))
+    .filter(c => [SOURCES.cuad.id, SOURCES.edgar.id].includes(c.origin?.source) && c.agreement?.startsWith('private:'));
+  let cuad = null, sec = null;
+  fs.mkdirSync(PRIVATE_CASES, { recursive: true });
+  for (const c of cases) {
+    const file = path.join(PRIVATE_CASES, c.agreement.slice('private:'.length));
+    if (fs.existsSync(file) && (!c.textSha256 || textHash(fs.readFileSync(file, 'utf8')) === c.textSha256)) { result.present++; continue; }
+    try {
+      let raw;
+      if (c.origin.source === SOURCES.cuad.id) {
+        if (!cuad) {
+          const json = sourceJson ?? fetchCuad(workDir('cuad')).json;
+          cuad = new Map(JSON.parse(fs.readFileSync(json, 'utf8')).data.map(d => [d.title, d.paragraphs?.[0]?.context ?? '']));
+        }
+        raw = cuad.get(c.origin.document);
+        if (raw === undefined) throw new Error(`"${c.origin.document}" is not in CUAD`);
+      } else {
+        sec ??= edgarSettings();
+        raw = htmlToText(await secGet(c.origin.url, sec.agent, 'text'));
+      }
+      const { message } = await uploadText(c.origin.document, raw);
+      if (c.textSha256 && textHash(message) !== c.textSha256) { result.mismatched.push(c.id); continue; }
+      fs.writeFileSync(file, message);
+      result.restored++;
+    } catch (error) {
+      result.failed.push(`${c.id}: ${error.message}`);
+    }
+  }
+  return { cases: cases.length, ...result };
 }
 
 // ------------------------------------------------------------------ Command line
@@ -590,10 +634,19 @@ async function main(argv) {
   if (!SOURCES[from]) throw new Error('--from must be cuad or edgar');
   const models = flags.models ? flags.models.split(',') : DEFAULT_MODELS;
   if (models.length !== 2) throw new Error('Give exactly two models, from different vendors.');
+  if (command === 'restore') {
+    const r = await restore({ sourceJson: flags.source });
+    console.log(`${r.cases} real-contract cases: ${r.present} texts already in place, ${r.restored} rebuilt.`);
+    if (r.mismatched.length) console.log(`Not saved, the rebuilt text differs from the one the gold rules were checked against: ${r.mismatched.join(', ')}`);
+    if (r.failed.length) console.log(`Failed: ${r.failed.join('; ')}`);
+    if (r.mismatched.length || r.failed.length) process.exitCode = 1;
+    return;
+  }
   const known = ['fetch', 'prepare', 'gold', 'write', 'all'];
   if (!known.includes(command) || (command === 'fetch' && from !== 'edgar'))
     throw new Error('Usage: npm run cases:cuad -- prepare | gold [--limit N] [--jobs N] [--no-screen] | write [--final N] | all\n'
-      + '       npm run cases:edgar -- fetch [--per-query N] | prepare | gold | write | all');
+      + '       npm run cases:edgar -- fetch [--per-query N] | prepare | gold | write | all\n'
+      + '       npm run cases:restore   (rebuild the private texts of the committed real-contract cases)');
   if (from === 'edgar' && (command === 'fetch' || command === 'all')) {
     const queries = flags.queries ? flags.queries.split('|') : EDGAR_QUERIES;
     const r = await fetchEdgar({ queries, perQuery: flags['per-query'] ?? 200 });
@@ -626,4 +679,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
 
-module.exports = { isCandidate, caseId, uploadText, htmlToText, verifyReading, agree, mergeTerms, answers, parseModelJson, fetchEdgar, prepare, gold, write, GOLD_INSTRUCTIONS };
+module.exports = { isCandidate, caseId, uploadText, htmlToText, verifyReading, agree, mergeTerms, answers, parseModelJson, fetchEdgar, prepare, gold, write, restore, GOLD_INSTRUCTIONS };

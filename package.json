@@ -25,6 +25,7 @@
     "cases:freeze": "node scripts/check-cases.cjs freeze",
     "cases:cuad": "node scripts/real-cases.cjs --from cuad",
     "cases:edgar": "node scripts/real-cases.cjs --from edgar",
+    "cases:restore": "node scripts/real-cases.cjs restore",
     "prompts:freeze": "node scripts/check-cases.cjs freeze-prompts",
     "experiment": "node scripts/experiment.cjs",
     "eval:cases": "node scripts/eval-cases.cjs",

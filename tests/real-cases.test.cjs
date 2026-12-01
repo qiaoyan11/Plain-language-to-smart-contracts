@@ -137,6 +137,12 @@ test('prepare, read with two vendors and write: only agreeing readings become ca
     const again = await run(['gold', '--from', 'cuad'], env);
     assert.equal(again.code, 0, again.stderr);
     assert.equal(calls.length, 4, 'readings already on disk are not asked again');
+    const textFile = path.join(tmp, 'private/cases/cuad-alpha-services-agreement.txt');
+    fs.rmSync(textFile);
+    const restored = await run(['restore', '--source', path.join(tmp, 'CUADv1.json')], env);
+    assert.equal(restored.code, 0, restored.stderr + restored.stdout);
+    assert.equal(fs.readFileSync(textFile, 'utf8'), sent);
+    assert.match(written.textSha256, /^[0-9a-f]{64}$/);
   } finally {
     server.close();
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -173,6 +179,7 @@ test('EDGAR: search, download once, screen with one model, and write cases with 
     + '<table><tr><td>Signed&nbsp;by</td><td>the parties</td></tr></table></body></html>';
   const hourly = '<p>Consultant is paid $150 per hour, invoiced monthly, payable upon receipt.</p>';
   const sec = [], agents = new Set();
+  let changed = false;
   const edgar = http.createServer((req, res) => {
     sec.push(req.url);
     agents.add(req.headers['user-agent']);
@@ -185,7 +192,7 @@ test('EDGAR: search, download once, screen with one model, and write cases with 
       ] } }));
     }
     res.writeHead(200, { 'Content-Type': 'text/html' });
-    res.end(req.url.includes('ex10_1') ? hourly : site);
+    res.end(req.url.includes('ex10_1') ? hourly : changed ? site.replace('$2,000 is payable', '$2,500 is payable') : site);
   });
   await new Promise(resolve => edgar.listen(0, '127.0.0.1', resolve));
   const reading = { fits: true, reason: 'Two fixed payments.', name: 'Venyra website', currency: 'USD',
@@ -222,6 +229,19 @@ test('EDGAR: search, download once, screen with one model, and write cases with 
     assert.deepEqual(loadCases(cases).report.find(r => r.id === id).problems, []);
     const report = JSON.parse(fs.readFileSync(path.join(work, 'report.json'), 'utf8'));
     assert.match(JSON.stringify(report.report), /not read: gpt-6.1-sol found it does not fit/);
+    // A teammate without the texts rebuilds them from the filing, checked against the fingerprint.
+    const textFile = path.join(tmp, 'private/cases', `${id}.txt`);
+    fs.rmSync(textFile);
+    const restored = await run(['restore'], { ...env, SEC_USER_AGENT: 'Test Student test@example.edu' });
+    assert.equal(restored.code, 0, restored.stderr + restored.stdout);
+    assert.match(restored.stdout, /1 real-contract cases: 0 texts already in place, 1 rebuilt/);
+    assert.equal(fs.readFileSync(textFile, 'utf8'), sent);
+    fs.rmSync(textFile);
+    changed = true;
+    const differs = await run(['restore'], { ...env, SEC_USER_AGENT: 'Test Student test@example.edu' });
+    assert.notEqual(differs.code, 0);
+    assert.match(differs.stdout, new RegExp(`Not saved, the rebuilt text differs.*${id}`));
+    assert.equal(fs.existsSync(textFile), false);
   } finally {
     edgar.close(); models.close();
     fs.rmSync(tmp, { recursive: true, force: true });

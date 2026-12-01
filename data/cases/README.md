@@ -77,8 +77,11 @@ website and software development agreements). Both run the same steps:
    (never more than half); the rest are development cases. Frozen cases are never rewritten.
    `data/private/<source>/report.json` lists every document that was dropped and why.
 
-The texts stay in `data/private` (git-ignored); anyone can rebuild them with the same commands. Only
-`case.json` is committed. In the report, say that these gold rules come from two-model agreement
+The texts stay in `data/private` (git-ignored). Only `case.json` is committed, with the source of
+the text and its fingerprint (`textSha256`). A teammate rebuilds the texts with
+`npm run cases:restore` (Node 22.18 or later; EDGAR texts also need `SEC_USER_AGENT`): it takes
+each text from CUAD or from the filing's URL, cuts it the same way, and saves it only if the
+fingerprint matches, so everyone scores against exactly the text the gold rules were checked on. In the report, say that these gold rules come from two-model agreement
 with automatic checks, not from a person.
 
 ## Freezing
