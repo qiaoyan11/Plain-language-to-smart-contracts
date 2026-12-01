@@ -9,6 +9,7 @@
     "filed": "2026-05-27"
   },
   "agreement": "private:edgar-luvulis-corp-ex10-3.txt",
+  "textSha256": "864a57aa3305f34b25cd32f2c15916db0e67ae162f2ad93375f1e044de9b1e86",
   "currency": "USD",
   "gold": {
     "name": "Luvulis FX Currency Conversion API Development by Centuno",
