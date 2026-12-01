@@ -1,7 +1,29 @@
 {
   "note": "USD per million tokens, standard API rates. Cost in the experiment report is computed from these at report time.",
   "models": {
-    "gpt-5.4-mini-2026-03-17": { "inputPerMillion": 0.75, "outputPerMillion": 4.5,
-      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini", "checked": "2026-11-28" }
+    "gpt-5.4-mini-2026-03-17": {
+      "inputPerMillion": 0.75,
+      "outputPerMillion": 4.5,
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+      "checked": "2026-11-28"
+    },
+    "claude-opus-5-5": {
+      "inputPerMillion": 4,
+      "outputPerMillion": 20,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked": "2026-11-30"
+    },
+    "claude-fable-5-2": {
+      "inputPerMillion": 8,
+      "outputPerMillion": 40,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked": "2026-11-30"
+    },
+    "gpt-6.1-sol": {
+      "inputPerMillion": 2,
+      "outputPerMillion": 10,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checked": "2026-11-30"
+    }
   }
 }
