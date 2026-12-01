@@ -328,10 +328,15 @@ const label = model => model.split(':')[1].replace(/[^A-Za-z0-9._-]/g, '_');
  * Two readings per contract. With screening (the default) the second model reads first, and a
  * contract it rejects is not sent to the first: a case needs both to accept it anyway.
  */
-async function gold(from, { models = DEFAULT_MODELS, limit = Infinity, ids = null, jobs = 3, screen = true, config = settings() } = {}) {
+// Whole registration statements and annual reports (hundreds of pages) almost never hold one
+// fixed-fee service agreement: on EDGAR, 1 of 1,666 documents over 150,000 characters fitted, and it
+// was a repeat. They are not read unless asked for with --max-chars.
+const MAX_CHARS = 150000;
+
+async function gold(from, { models = DEFAULT_MODELS, limit = Infinity, ids = null, jobs = 3, screen = true, maxChars = MAX_CHARS, config = settings() } = {}) {
   const work = workDir(from);
   const { candidates } = JSON.parse(fs.readFileSync(path.join(work, 'candidates.json'), 'utf8'));
-  const chosen = candidates.filter(c => !ids || ids.includes(c.id)).slice(0, limit);
+  const chosen = candidates.filter(c => (!ids || ids.includes(c.id)) && !(c.fullLength > maxChars)).slice(0, limit);
   fs.mkdirSync(path.join(work, 'gold'), { recursive: true });
   const fileFor = (c, model) => path.join(work, 'gold', `${c.id}.${label(model)}.json`);
   const todo = chosen.filter(c => models.some(m => !fs.existsSync(fileFor(c, m))));
@@ -634,7 +639,7 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (!arg.startsWith('--')) { words.push(arg); continue; }
     const key = arg.slice(2), value = argv[i + 1];
-    if (['limit', 'jobs', 'final', 'per-query'].includes(key)) { flags[key] = Number(value); i++; }
+    if (['limit', 'jobs', 'final', 'per-query', 'max-chars'].includes(key)) { flags[key] = Number(value); i++; }
     else if (['ids', 'models', 'source', 'from', 'queries', 'forms'].includes(key)) { flags[key] = value; i++; }
     else if (key === 'no-screen') flags.noScreen = true;
     else if (key === 'reassign') flags.reassign = true;
@@ -665,7 +670,7 @@ async function main(argv) {
   }
   const known = ['fetch', 'prepare', 'gold', 'write', 'all'];
   if (!known.includes(command) || (command === 'fetch' && from !== 'edgar'))
-    throw new Error('Usage: npm run cases:cuad -- prepare | gold [--limit N] [--jobs N] [--no-screen] | write [--final N] [--reassign] | all\n'
+    throw new Error('Usage: npm run cases:cuad -- prepare | gold [--limit N] [--jobs N] [--no-screen] [--max-chars N] | write [--final N] [--reassign] | all\n'
       + '       npm run cases:edgar -- fetch [--per-query N] | prepare | gold | write | all\n'
       + '       npm run cases:restore   (rebuild the private texts of the committed real-contract cases)');
   if (from === 'edgar' && (command === 'fetch' || command === 'all')) {
@@ -679,7 +684,7 @@ async function main(argv) {
   }
   if (command === 'gold' || command === 'all') {
     const { asked, failed, screened, usage } = await gold(from, { models, limit: flags.limit ?? Infinity, jobs: flags.jobs ?? 3,
-      ids: flags.ids ? flags.ids.split(',') : null, screen: !flags.noScreen });
+      ids: flags.ids ? flags.ids.split(',') : null, screen: !flags.noScreen, maxChars: flags['max-chars'] ?? MAX_CHARS });
     console.log(`${asked} readings asked, ${failed} failed, ${screened} contracts screened out by ${label(models[1])}.`);
     for (const [model, u] of Object.entries(usage)) {
       const p = priceOf(model);

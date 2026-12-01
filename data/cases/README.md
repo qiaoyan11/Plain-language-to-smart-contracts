@@ -67,7 +67,9 @@ website and software development agreements). Both run the same steps:
 3. `gold` asks two models from different vendors to read each text on its own (default
    `anthropic:claude-opus-5-5` and `openai:gpt-6.1-sol`; change with `--models a,b`). The second
    model reads first; a contract it rejects is not sent to the first, since a case needs both
-   (`--no-screen` asks both anyway). Keys come from `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` in
+   (`--no-screen` asks both anyway). Documents over 150,000 characters (whole registration
+   statements and annual reports, which almost never hold one fixed-fee agreement) are skipped
+   unless `--max-chars` is raised. Keys come from `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` in
    `.env`. Readings are saved, so a rerun only asks for missing ones. It prints tokens and cost.
 4. `write --final N` keeps a contract only when both readings say it fits a milestone escrow,
    every amount is quoted word for word from the text (or is a quoted percentage of a quoted
