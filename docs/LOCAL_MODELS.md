@@ -19,6 +19,24 @@ vllm serve ./checkpoints/agent2-escrow --served-model-name escrow-coder-ft --por
 AGENT2_MODE=live AGENT2_BASE_URL=http://127.0.0.1:8001/v1 AGENT2_MODEL=escrow-coder-ft npm run demo:web
 ```
 
+## Run the app on the fine-tuned models (Apple silicon Mac)
+
+Agent 1 (Qwen3-4B, `finetune/agent1/`) and Agent 2 (Qwen2.5-Coder-7B, `finetune/`) run on the Mac
+with MLX; Agent 3 keeps the hosted model.
+
+1. Each fine-tuner uploads a merged model once to a private Hugging Face repository and gives the
+   teammate who runs the app read access:
+   `python -m finetune.merge --base <base> --adapter <adapter folder> --out <folder> --push <name>/<repo>`,
+   or `--merged <folder> --push <name>/<repo>` for a model that is already merged (an MLX 4-bit
+   folder works too).
+2. On the Mac, once: `.venv/bin/python -m pip install mlx-lm huggingface_hub`, and in `.env`
+   `AGENT1_HF_REPO=<name>/<repo>`, `AGENT2_HF_REPO=<name>/<repo>` and `HF_TOKEN=<read token>`.
+3. `npm run models:get` downloads both models and converts them to MLX 4-bit in
+   `data/private/models/` (skipped for a model that is already MLX).
+4. `npm run demo:local` starts one `mlx_lm` server per model found there (ports 8081 and 8082),
+   then the app. A model that is missing keeps the hosted model. Agent 1 waits up to 5 minutes and
+   Agent 2 up to 15 minutes for a reply (`AGENT1_TIMEOUT_SECONDS`, `AGENT2_TIMEOUT_SECONDS`).
+
 ## What stays the same
 
 - Agents still only propose. Node checks every rule, the validator compiles and tests the source, and the user confirms each transaction. A local model gets no extra authority.

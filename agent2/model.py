@@ -104,7 +104,9 @@ def call_model(system, user, model):
     start = time.monotonic()
     requests = 0
     try:
-        with httpx.Client(timeout=httpx.Timeout(300, connect=15), follow_redirects=False,
+        # A 7B model on a laptop can need more than 5 minutes for one contract: AGENT2_TIMEOUT_SECONDS.
+        wait = float(os.getenv('AGENT2_TIMEOUT_SECONDS') or 300)
+        with httpx.Client(timeout=httpx.Timeout(wait, connect=15), follow_redirects=False,
                           trust_env=not (server and server['loopback'])) as client:
             for default_delay in (*RETRY_DELAYS, None):
                 requests += 1

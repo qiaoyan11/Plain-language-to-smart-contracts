@@ -33,7 +33,9 @@
     "test:eval": "node --test tests/experiment.test.cjs tests/eval-cases.test.cjs tests/real-cases.test.cjs tests/scoring-generate.test.cjs tests/agent1-finetune.test.cjs",
     "test:v2": "node scripts/test-v2.cjs",
     "ft:agent1": "node scripts/agent1-finetune.cjs",
-    "scoring:generate": "node scoring/generate.cjs"
+    "scoring:generate": "node scoring/generate.cjs",
+    "models:get": "node scripts/local-models.cjs get",
+    "demo:local": "node scripts/local-models.cjs start"
   },
   "engines": {
     "node": ">=20 <23"
