@@ -37,6 +37,13 @@ with MLX; Agent 3 keeps the hosted model.
    then the app. A model that is missing keeps the hosted model. Agent 1 waits up to 5 minutes and
    Agent 2 up to 15 minutes for a reply (`AGENT1_TIMEOUT_SECONDS`, `AGENT2_TIMEOUT_SECONDS`).
 
+## The hosted app (Railway) on the fine-tuned models
+
+Railway has no GPU, so the two models are served on Modal (`finetune/modal_deploy.py`: deploy,
+Railway variables and the commands that stop everything). A container stops after 5 idle minutes;
+opening the app wakes both (`backend/warm-models.cjs`), and the first reply after a long pause can
+still take a minute or two. Stop the Modal app and delete its volume when the course is graded.
+
 ## What stays the same
 
 - Agents still only propose. Node checks every rule, the validator compiles and tests the source, and the user confirms each transaction. A local model gets no extra authority.

@@ -7,6 +7,7 @@ const { randomUUID, createHash } = require('node:crypto');
 const hre = require('hardhat');
 const { BrowserProvider, ContractFactory, Contract, Transaction, getAddress, getCreateAddress, MaxUint256, formatEther, toQuantity } = require('ethers');
 const { milestoneArtifact } = require('../scripts/compile.cjs');
+const { warmModels } = require('./warm-models.cjs');
 const { createGeneration, fields } = require('./generation.cjs');
 const { createOperations } = require('./operations.cjs');
 const { createDrafting } = require('./drafting.cjs');
@@ -376,8 +377,10 @@ async function buildServer({ generation: generationOptions, operations: operatio
       const mode = publicNet ? 'sepolia' : 'local-chain';
       if (req.method === 'GET' && path === '/api/local-accounts')
         return send(200, { ...accounts, chainId: CHAIN_ID, mode, ...(publicNet ? { explorer: publicNet.explorer } : {}) });
-      if (req.method === 'GET' && path === '/api/drafts/context')
+      if (req.method === 'GET' && path === '/api/drafts/context') {
+        if (drafting.enabled) warmModels();
         return send(200, { clarificationEnabled: drafting.enabled, mode, ...accounts });
+      }
       if (req.method === 'GET' && path === '/api/drafts') return send(200, { drafts: drafting.list(hosted ? owner : undefined) });
       if (req.method === 'POST' && path === '/api/drafts') return send(201, drafting.create(await body(req), owner));
       const dr = path.match(/^\/api\/drafts\/([^/]+)(?:\/(messages|confirmation|discard))?$/);
