@@ -79,6 +79,8 @@ function context(c, artifact, spec, caseData) {
       assert.ok(rejected, message);
     },
     balance: address => c.provider.getBalance(address),
+    // Puts ether in a contract without a deposit (as a forced transfer could), to test that only a deposit funds it.
+    async setBalance(address, wei) { await c.provider.send('hardhat_setBalance', [address, '0x' + BigInt(wei).toString(16)]); },
     async increaseTime(seconds) { await c.provider.send('evm_increaseTime', [Number(seconds)]); await c.provider.send('evm_mine', []); },
   };
 }

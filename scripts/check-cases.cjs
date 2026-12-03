@@ -24,8 +24,13 @@ function main(argv) {
   console.log(`\n${cases.length} valid case(s): ${dev.length} development, ${fin.length} final, `
     + `${cases.filter(c => c.origin.kind === 'real').length} real contract(s).`);
   const duplicates = crossSplitDuplicates(cases);
-  for (const d of duplicates) console.log(`FAIL near-duplicate across the split: ${d.development} (development) and ${d.final} (final)`
-    + `, text overlap ${d.textOverlap}${d.sameRules ? ', same milestones and amounts' : ''}`);
+  for (const d of duplicates) console.log(`FAIL same source on both sides of the split: ${d.development} (development) and ${d.final} (final)`
+    + [d.textOverlap !== null && `${d.textOverlap} of the shorter text shared`, d.sameFiler && 'same SEC filer',
+      d.sameRules && 'same milestones and amounts'].filter(Boolean).map(x => `, ${x}`).join(''));
+  const textless = cases.filter(c => !c.hasText).length;
+  if (textless) console.log(`${textless} case(s) have no agreement text on this machine: their text overlap and fingerprint were not checked (npm run cases:restore).`);
+  const unscored = cases.filter(c => c.gold.reviewPeriodScored === false);
+  if (unscored.length) console.log(`Review period not scored in ${unscored.length} case(s) (gold.reviewPeriodNote says why).`);
   if (duplicates.length) failed = true;
   const frozen = checkFrozen(cases);
   if (frozen.frozen) {

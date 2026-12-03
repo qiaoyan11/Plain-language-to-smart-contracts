@@ -19,10 +19,29 @@ vllm serve ./checkpoints/agent2-escrow --served-model-name escrow-coder-ft --por
 AGENT2_MODE=live AGENT2_BASE_URL=http://127.0.0.1:8001/v1 AGENT2_MODEL=escrow-coder-ft npm run demo:web
 ```
 
+## Run the app on the fine-tuned models (Apple silicon Mac)
+
+Agent 1 (Qwen3-4B, `finetune/agent1/`) and Agent 2 (Qwen2.5-Coder-7B, `finetune/`) run on the Mac
+with MLX; Agent 3 keeps the hosted model.
+
+1. Each fine-tuner uploads a merged model once to a private Hugging Face repository and gives the
+   teammate who runs the app read access:
+   `python -m finetune.merge --base <base> --adapter <adapter folder> --out <folder> --push <name>/<repo>`,
+   or `--merged <folder> --push <name>/<repo>` for a model that is already merged (an MLX 4-bit
+   folder works too).
+2. On the Mac, once: `.venv/bin/python -m pip install mlx-lm huggingface_hub`, and in `.env`
+   `AGENT1_HF_REPO=<name>/<repo>`, `AGENT2_HF_REPO=<name>/<repo>` and `HF_TOKEN=<read token>`.
+3. `npm run models:get` downloads both models and converts them to MLX 4-bit in
+   `data/private/models/` (skipped for a model that is already MLX).
+4. `npm run demo:local` starts one `mlx_lm` server per model found there (ports 8081 and 8082),
+   then the app. A model that is missing keeps the hosted model. Agent 1 waits up to 5 minutes and
+   Agent 2 up to 15 minutes for a reply (`AGENT1_TIMEOUT_SECONDS`, `AGENT2_TIMEOUT_SECONDS`).
+
 ## What stays the same
 
 - Agents still only propose. Node checks every rule, the validator compiles and tests the source, and the user confirms each transaction. A local model gets no extra authority.
 - Output validation is shared: a local reply is converted to the same shape and checked by the same parser as the hosted API, so malformed, refused or truncated output fails the same way.
+- Agent 1 waits 45 seconds for a reply by default. A model on one GPU can take minutes for a long contract: set `AGENT1_TIMEOUT_SECONDS` (for example 300); the backend's limit for an Agent 1 turn follows it. `npm run ft:agent1 -- eval` sets 300 seconds for a local server.
 - Agent 3 keeps its 8-second model deadline and the 10-second bridge limit. A slower local model needs those limits raised deliberately.
 
 ## Comparing hosted and fine-tuned models

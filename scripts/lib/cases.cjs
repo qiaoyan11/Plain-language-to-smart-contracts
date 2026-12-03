@@ -53,6 +53,8 @@ function checkCase(c, folder, { sources, rates }) {
   need(g.changeRequestLimit === null || g.changeRequestLimit === undefined
     || (Number.isInteger(g.changeRequestLimit) && g.changeRequestLimit >= 0 && g.changeRequestLimit <= 20 && review),
   'gold.changeRequestLimit must be null, or 0–20 with a review period (0 means no limit)');
+  need(g.reviewPeriodScored === undefined || (g.reviewPeriodScored === false && typeof g.reviewPeriodNote === 'string' && g.reviewPeriodNote.trim()),
+    'gold.reviewPeriodScored may only be false, with a reviewPeriodNote that says why');
   need(Array.isArray(g.unsupportedTerms) && g.unsupportedTerms.every(t => typeof t === 'string' && t.trim()),
     'gold.unsupportedTerms must be a list of strings (empty if none)');
   need(c.answers && typeof c.answers === 'object' && typeof c.answers.default === 'string'
@@ -75,6 +77,8 @@ function loadCases(dir = CASES) {
     const text = c?.agreement && result.problems.length === 0 ? agreementPath(c, dir) : null;
     if (text && !fs.existsSync(text)) (c.agreement.startsWith('private:') ? result.warn : result.problems)
       .push(`agreement text not found: ${path.relative(ROOT, text)}`);
+    if (text && fs.existsSync(text) && c.textSha256 && createHash('sha256').update(fs.readFileSync(text, 'utf8')).digest('hex') !== c.textSha256)
+      result.problems.push('the agreement text differs from the version the gold rules were written for (textSha256); run npm run cases:restore');
     if (text && fs.existsSync(text) && fs.readFileSync(text, 'utf8').length > 20000)
       result.problems.push('the agreement text is longer than 20,000 characters, the most the app accepts in one message; shorten it to the relevant sections');
     report.push({ id: folder, ...result });
@@ -83,29 +87,48 @@ function loadCases(dir = CASES) {
   return { cases, report, rates };
 }
 
-// Word 5-gram overlap between two agreement texts (1 = the same text).
-function similarity(a, b) {
-  const grams = text => {
-    const words = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/);
-    const set = new Set();
-    for (let i = 0; i + 5 <= words.length; i++) set.add(words.slice(i, i + 5).join(' '));
-    return set;
-  };
-  const x = grams(a), y = grams(b);
-  if (!x.size || !y.size) return 0;
-  let shared = 0;
-  for (const g of x) if (y.has(g)) shared++;
-  return shared / (x.size + y.size - shared);
+// The word 5-grams of an agreement text.
+function shingles(text) {
+  const words = text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/);
+  const set = new Set();
+  for (let i = 0; i + 5 <= words.length; i++) set.add(words.slice(i, i + 5).join(' '));
+  return set;
 }
 
-function crossSplitDuplicates(cases, threshold = 0.6) {
-  const dev = cases.filter(c => c.split === 'development' && c.hasText), fin = cases.filter(c => c.split === 'final' && c.hasText);
-  const texts = new Map([...dev, ...fin].map(c => [c.id, fs.readFileSync(c.textFile, 'utf8')]));
+// Shared word 5-grams, as a share of both texts together (jaccard) and of the shorter text
+// (containment). Two signings of one template have different project descriptions, so their
+// jaccard stays low while most of the shorter text is still shared.
+function overlap(a, b) {
+  const x = shingles(a), y = shingles(b);
+  if (!x.size || !y.size) return { jaccard: 0, containment: 0 };
+  let shared = 0;
+  for (const g of x) if (y.has(g)) shared++;
+  return { jaccard: shared / (x.size + y.size - shared), containment: shared / Math.min(x.size, y.size) };
+}
+const similarity = (a, b) => overlap(a, b).jaccard;
+
+// On the 25 real cases of 2026-11-30, signings of one template share 0.49–0.98 of the shorter
+// text and unrelated contracts less than 0.1; 0.3 sits between them.
+const TEMPLATE_CONTAINMENT = 0.3;
+const sameTemplate = (a, b) => { const o = overlap(a, b); return o.jaccard >= 0.6 || o.containment >= TEMPLATE_CONTAINMENT; };
+
+// The SEC filer (CIK) of an EDGAR document: one company's agreements share wording and a seller.
+function filer(url) {
+  const match = /\/edgar\/data\/(\d+)\//.exec(url ?? '');
+  return match ? `cik:${Number(match[1])}` : null;
+}
+
+function crossSplitDuplicates(cases) {
+  const dev = cases.filter(c => c.split === 'development'), fin = cases.filter(c => c.split === 'final');
+  const texts = new Map(cases.filter(c => c.hasText).map(c => [c.id, fs.readFileSync(c.textFile, 'utf8')]));
   const rules = c => JSON.stringify(c.gold.milestones.map(m => [m.title.toLowerCase(), m.amount, c.currency]));
   const found = [];
   for (const a of dev) for (const b of fin) {
-    const score = similarity(texts.get(a.id), texts.get(b.id));
-    if (score >= threshold || rules(a) === rules(b)) found.push({ development: a.id, final: b.id, textOverlap: Number(score.toFixed(2)), sameRules: rules(a) === rules(b) });
+    const o = texts.has(a.id) && texts.has(b.id) ? overlap(texts.get(a.id), texts.get(b.id)) : null;
+    const template = Boolean(o && (o.jaccard >= 0.6 || o.containment >= TEMPLATE_CONTAINMENT));
+    const sameFiler = Boolean(filer(a.origin?.url) && filer(a.origin?.url) === filer(b.origin?.url));
+    if (template || sameFiler || rules(a) === rules(b)) found.push({ development: a.id, final: b.id,
+      textOverlap: o ? Number(o.containment.toFixed(2)) : null, sameFiler, sameRules: rules(a) === rules(b) });
   }
   return found;
 }
@@ -167,5 +190,5 @@ function freezePrompts() {
   return record;
 }
 
-module.exports = { ROOT, CASES, loadCases, checkPrompts, freezePrompts, checkCase, similarity, crossSplitDuplicates, toWei, caseSpec, freezeHashes,
+module.exports = { ROOT, CASES, loadCases, checkPrompts, freezePrompts, checkCase, similarity, overlap, sameTemplate, filer, crossSplitDuplicates, toWei, caseSpec, freezeHashes,
   checkFrozen, readRates, sha256 };

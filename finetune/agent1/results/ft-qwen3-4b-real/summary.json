@@ -1,0 +1,25 @@
+{
+ "label": "ft-qwen3-4b-real",
+ "model": "agent1-qwen3-4b-real (Qwen3-4B-Instruct-2507 + LoRA)",
+ "baseUrl": "test and everyday: local MLX 4-bit on Apple silicon; final: vLLM bf16 on a Modal L40S",
+ "finishedAt": "2026-12-01T17:45:50.976Z",
+ "test": {
+  "total": 30,
+  "correct": 28,
+  "firstMessage": 24,
+  "errors": 0
+ },
+ "everyday": {
+  "total": 14,
+  "correct": 10,
+  "firstMessage": 10,
+  "errors": 0
+ },
+ "final": {
+  "total": 6,
+  "correct": 5,
+  "firstMessage": 4,
+  "askedForStatedAmounts": 1,
+  "errors": 0
+ }
+}

@@ -8,12 +8,16 @@
 // using the rate the draft recorded, so a moving ETH price does not change the score. The same
 // cases can later score a locally served Agent 1 model (AGENT1_BASE_URL) against the hosted one.
 const { readFileSync, writeFileSync, mkdirSync } = require('node:fs');
-const { join } = require('node:path');
+const { join, dirname } = require('node:path');
 
 const root = join(__dirname, '..');
 const api = (process.env.LOCAL_API_URL || `http://127.0.0.1:${process.env.LOCAL_API_PORT || 3001}`) + '/api';
-const cases = JSON.parse(readFileSync(join(root, 'agent1/cases/everyday.json'), 'utf8'));
-const only = process.argv.slice(2);
+// --cases <file> scores another set in the same format (finetune/agent1/requests/*.json);
+// --out <file> writes the details there. Other arguments pick case ids.
+const args = process.argv.slice(2), option = name => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
+const casesFile = option('--cases'), outFile = option('--out');
+const cases = JSON.parse(readFileSync(casesFile ?? join(root, 'agent1/cases/everyday.json'), 'utf8'));
+const only = args;
 
 async function call(path, body) {
   const response = await fetch(api + path, body === undefined ? {} : {
@@ -52,6 +56,10 @@ function score(test, draft, turns) {
   for (const word of test.expect.notEnforced ?? [])
     if (!(draft.settledTerms ?? []).some(term => term.toLowerCase().includes(word.toLowerCase())))
       problems.push(`"${word}" not listed as not enforced`);
+  if ('reviewPeriodDays' in test.expect) {
+    const seconds = result?.draftSpec.reviewPeriodSeconds ?? null, expected = test.expect.reviewPeriodDays;
+    if (seconds !== (expected ? expected * 86400 : null)) problems.push(`review period ${seconds === null ? 'none' : `${seconds / 86400} days`}, expected ${expected ?? 'none'}`);
+  }
   if (test.expect.maxTurns && turns > test.expect.maxTurns) problems.push(`${turns} turns, expected at most ${test.expect.maxTurns}`);
   return problems;
 }
@@ -68,7 +76,7 @@ async function run(test) {
   const problems = score(test, draft, turns);
   // Leave nothing behind in the user's project list.
   await call(`/drafts/${draft.id}/discard`, {}).catch(() => {});
-  return { id: test.id, turns, passed: problems.length === 0, problems,
+  return { id: test.id, first: test.messages[0], turns, passed: problems.length === 0, problems,
     question: draft.turns?.at(-1)?.question?.question ?? null };
 }
 
@@ -79,16 +87,17 @@ async function run(test) {
   const results = [];
   for (const test of selected) {
     try { results.push(await run(test)); }
-    catch (error) { results.push({ id: test.id, turns: 0, passed: false, problems: [error.message] }); }
+    catch (error) { results.push({ id: test.id, first: test.messages[0], turns: 0, passed: false, problems: [error.message], error: true }); }
     const last = results.at(-1);
     console.log(`${last.passed ? 'PASS' : 'FAIL'}  ${last.id.padEnd(22)} ${last.turns} turn(s)  ${last.problems.join('; ')}`);
   }
   const passed = results.filter(r => r.passed);
   const firstTurn = passed.filter(r => r.turns === 1).length;
   console.log(`\n${passed.length}/${results.length} reached a correct agreement; ${firstTurn} in the first message.`);
-  mkdirSync(join(root, 'data/private'), { recursive: true });
-  const file = join(root, 'data/private', `agent1-eval-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
-  writeFileSync(file, JSON.stringify({ api, results }, null, 2));
+  const file = outFile ?? join(root, 'data/private', `agent1-eval-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, JSON.stringify({ api, cases: casesFile ?? 'agent1/cases/everyday.json',
+    summary: { total: results.length, passed: passed.length, firstMessage: firstTurn, errors: results.filter(r => r.error).length }, results }, null, 2));
   console.log(`Details: ${file}`);
   process.exitCode = passed.length === results.length ? 0 : 1;
 })().catch(error => { console.error(error.message); process.exitCode = 1; });

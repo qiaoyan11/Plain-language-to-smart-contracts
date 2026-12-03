@@ -4,7 +4,8 @@ Everything the proposal and the CA emails ask us to measure, and the command for
 
 1. **Cases.** Write the agreements in `data/cases` (format: `data/cases/README.md`), check them
    with `npm run cases:check`, and freeze the final split with
-   `npm run cases:freeze -- --version eval-v1`.
+   `npm run cases:freeze -- --version eval-v1`. Real contracts with automatic gold rules come from
+   CUAD and SEC EDGAR: `npm run cases:cuad` and `npm run cases:edgar` (see `data/cases/README.md`).
 2. **Final scoring tests.** Write them in `scoring/suite` (format: `scoring/README.md`) and check
    them with `npm run scoring:check`.
 3. **A/B/C experiment.** `npm run experiment -- run --name final-v1 --split final` runs every

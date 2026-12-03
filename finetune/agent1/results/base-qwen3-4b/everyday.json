@@ -1,0 +1,149 @@
+{
+  "api": "http://127.0.0.1:3104/api",
+  "cases": "agent1/cases/everyday.json",
+  "summary": {
+    "total": 14,
+    "passed": 7,
+    "firstMessage": 7,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "logo-usd",
+      "first": "I need a logo for my coffee shop. Found a designer on Instagram, she charges $500. I'll pay when I'm happy with the final files.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "site-half-rest",
+      "first": "Hiring a freelancer to redo my restaurant website. $2,400 total — half upfront, rest when it's live.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification",
+        "milestone 1 is 2400.00, expected 1200",
+        "milestone 2 has no amount"
+      ],
+      "question": "How much is paid for milestone 2 (“Website live and approved”)? Give an amount in USD, or a share of the total such as \"half\"."
+    },
+    {
+      "id": "zh-kitchen",
+      "first": "我家厨房要翻新，师傅报价3万8，开工先付一万，水电做完付一万五，完工验收后付剩下的。",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification",
+        "milestone 1 has no amount",
+        "milestone 2 has no amount",
+        "milestone 3 has no amount"
+      ],
+      "question": "How much is paid for milestone 1 (“Work starts”)? Give an amount in CNY, or a share of the total such as \"half\"."
+    },
+    {
+      "id": "zh-tutor",
+      "first": "给孩子请了个数学家教，一共20节课，每节300块，上完10节付一半，全部上完付另一半。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "wedding-gbp",
+      "first": "Wedding photographer, £1,800. £500 deposit to book the date, the rest after we get the edited photos. If she cancels we get the deposit back.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "mvp-eur-equal",
+      "first": "We're paying a dev team €9,000 for an MVP in 3 equal payments: designs, beta, launch.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "vague-translate",
+      "first": "I want to pay someone to translate my book",
+      "turns": 2,
+      "passed": false,
+      "problems": [
+        "status needsClarification"
+      ],
+      "question": "Which deliverables should be accepted, in payment order?"
+    },
+    {
+      "id": "sublet-deposit",
+      "first": "My friend is subletting my room for December, $1,200 rent, plus a $600 security deposit I'll return if nothing's damaged.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification",
+        "no USD rate recorded",
+        "0 milestones, expected 1",
+        "milestone 1 has no amount"
+      ],
+      "question": "What is the total price, and in which currency? For example \"$1,200\" or \"8,000 元\"."
+    },
+    {
+      "id": "video-jpy",
+      "first": "Video editing for my channel, ¥80,000 JPY total, pay after delivery",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification",
+        "milestone 1 has no amount"
+      ],
+      "question": "How much is paid for milestone 1 (“Work completed”)? Give an amount in JPY, or a share of the total such as \"half\"."
+    },
+    {
+      "id": "eth-native",
+      "first": "Pay my web designer 1.5 ETH: 0.5 when the mockups are approved and 1 ETH when the site launches.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification",
+        "milestone 1 has no amount"
+      ],
+      "question": "What total amount in ETH have both parties agreed?"
+    },
+    {
+      "id": "zh-brand-equal",
+      "first": "找设计师做一套品牌VI，总价2万，分两次平均付：初稿确认付一次，终稿交付付一次。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "zh-renovation-percent",
+      "first": "装修合同总价12万，开工付30%，中期验收付40%，完工验收付剩下的。",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": null
+    },
+    {
+      "id": "copy-revisions",
+      "first": "Hiring a copywriter for my website, $900, she'll keep revising until I'm happy, I pay when it's done.",
+      "turns": 1,
+      "passed": false,
+      "problems": [
+        "status needsClarification",
+        "milestone 1 has no amount"
+      ],
+      "question": "How much is paid for milestone 1 (“Final approved copy”)? Give an amount in USD, or a share of the total such as \"half\"."
+    },
+    {
+      "id": "weekly-hourly",
+      "first": "Pay my assistant $25 an hour every week for as long as she works for me.",
+      "turns": 1,
+      "passed": true,
+      "problems": [],
+      "question": "What is the total price, and in which currency? For example \"$1,200\" or \"8,000 元\"."
+    }
+  ]
+}

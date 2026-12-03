@@ -52,26 +52,33 @@ function compare(c, draft) {
     milestoneCount: ms.length === gold.milestones.length,
     amounts: amounts.every(Boolean) && ms.length === gold.milestones.length,
     total: spec.totalAmountWei ? close(inCurrency(spec.totalAmountWei, c, draft), total) : false,
-    reviewPeriod: (spec.reviewPeriodSeconds ?? null) === (gold.reviewPeriodDays ? Math.round(gold.reviewPeriodDays * 86400) : null),
-    changeRequestLimit: !gold.reviewPeriodDays || (spec.changeRequestLimit ?? 0) === (gold.changeRequestLimit ?? 0),
+    // Not scored where the contract's review period cannot be written in calendar days (gold.reviewPeriodNote).
+    reviewPeriod: gold.reviewPeriodScored === false ? null
+      : (spec.reviewPeriodSeconds ?? null) === (gold.reviewPeriodDays ? Math.round(gold.reviewPeriodDays * 86400) : null),
+    changeRequestLimit: gold.reviewPeriodScored === false ? null
+      : !gold.reviewPeriodDays || (spec.changeRequestLimit ?? 0) === (gold.changeRequestLimit ?? 0),
     unsupportedFlagged: gold.unsupportedTerms.length ? flagged.length > 0 : null,
   };
   const correct = Object.values(fields).every(v => v !== false);
-  return { fields, correct, amountsSeen: ms.map(m => inCurrency(m.amountWei, c, draft)), flagged };
+  // A milestone may still lack its amount while Agent 1 asks for it.
+  return { fields, correct, amountsSeen: ms.map(m => m.amountWei ? inCurrency(m.amountWei, c, draft) : null), flagged };
 }
 
 async function converse(c) {
   let draft = await call('/drafts', {}), turns = 0, message = fs.readFileSync(c.textFile, 'utf8');
   const questions = [];
+  let firstTurnCorrect = false;
   while (turns < MAX_TURNS) {
     draft = await call(`/drafts/${draft.id}/messages`, { message, expectedRevision: draft.revision, requestKey: key(`case-${c.id}-${turns}`) });
     turns++;
+    // Every amount of a case is written in its text, so the best reading needs no question at all.
+    if (turns === 1) firstTurnCorrect = compare(c, draft).correct;
     const result = draft.result;
     if (!result || result.status !== 'needsClarification' && !(result.unsupportedTerms ?? []).length) break;
     questions.push(...(result.questions ?? []).map(q => q.field));
     message = answerFor(c, result);
   }
-  return { draft, turns, questions };
+  return { draft, turns, questions, firstTurnCorrect };
 }
 
 async function endToEnd(draft) {
@@ -107,7 +114,11 @@ function summarize(name, config, rows) {
     `- Rules fully correct: ${pct(ok.length ? ok.filter(r => r.correct).length / ok.length : null)} of ${ok.length} run(s) (adapted ${pct(ok.filter(r => r.origin === 'adapted').length ? ok.filter(r => r.origin === 'adapted' && r.correct).length / ok.filter(r => r.origin === 'adapted').length : null)}, real ${pct(ok.filter(r => r.origin === 'real').length ? ok.filter(r => r.origin === 'real' && r.correct).length / ok.filter(r => r.origin === 'real').length : null)})`,
     ...fieldNames.map(f => `- ${f}: ${pct(rate(f))}`),
     `- Question turns per run: ${(ok.reduce((s, r) => s + r.turns, 0) / (ok.length || 1)).toFixed(2)}`,
-    ...(rows.length > ok.length ? [`- Errors (left out above): ${rows.length - ok.length}`] : [])];
+    `- Correct from the first message, without a question: ${pct(ok.length ? ok.filter(r => r.firstTurnCorrect).length / ok.length : null)}`,
+    `- Runs that asked for a total or installment the agreement states: ${pct(ok.length ? ok.filter(r => r.amountQuestions > 0).length / ok.length : null)}`
+      + ` (${ok.reduce((s, r) => s + (r.amountQuestions ?? 0), 0)} such question(s))`,
+    ...(rows.length > ok.length ? [`- Errors (left out above): ${rows.length - ok.length}`,
+      `- Rules fully correct, an error counted as wrong: ${pct(rows.filter(r => r.correct).length / rows.length)} of ${rows.length} run(s)`] : [])];
   const e2e = ok.filter(r => r.e2e);
   if (e2e.length) {
     const where = r => !r.correct ? 'reading the agreement' : r.e2e.contractStatus !== 'validated' ? 'writing the contract'
@@ -144,8 +155,10 @@ async function main(argv) {
     if (done.has(k)) continue;
     let row = { key: k, caseId: c.id, split: c.split, origin: c.origin.kind, run: n };
     try {
-      const { draft, turns, questions } = await converse(c);
-      row = { ...row, turns, questions, status: draft.result?.status ?? null, ...compare(c, draft) };
+      const { draft, turns, questions, firstTurnCorrect } = await converse(c);
+      // A question about the total or an installment asks for a figure the agreement already gives.
+      const amountQuestions = questions.filter(f => /^(totalAmountWei|milestones)/.test(f)).length;
+      row = { ...row, turns, questions, amountQuestions, firstTurnCorrect, status: draft.result?.status ?? null, ...compare(c, draft) };
       if (config.endToEnd && row.fields.ready) row.e2e = await endToEnd(draft);
       else await call(`/drafts/${draft.id}/discard`, {}).catch(() => {});
     } catch (error) { row.error = error.message; }

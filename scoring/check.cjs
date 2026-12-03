@@ -6,6 +6,9 @@ const path = require('node:path');
 const { parseEther } = require('ethers');
 const { score, available, suiteVersion } = require('./harness.cjs');
 const { compile } = require('../scripts/compile.cjs');
+const { loadCases, caseSpec, readRates } = require('../scripts/lib/cases.cjs');
+const SUITE_DIR = process.env.ACCORD_SCORING_DIR ? path.resolve(process.env.ACCORD_SCORING_DIR) : path.join(__dirname, 'suite');
+const WALLETS = ['0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266', '0x70997970C51812dc3A010C7d01b50e0d17dc79C8'];
 
 const ROOT = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(ROOT, 'contracts', name), 'utf8');
@@ -28,8 +31,12 @@ const V2_MUTANTS = {
   'provider-approves': ['function acceptMilestone(uint256 id) external override onlyClient {', 'function acceptMilestone(uint256 id) external override {'],
 };
 
-function build(files, main, replace = null) {
+function build(files, main, replace = null, constants = null) {
   const sources = Object.fromEntries(files.map(name => [name, { content: read(name) }]));
+  // The v2 reference writes its review period and change limit as constants: set them per agreement.
+  if (constants) sources[main] = { content: sources[main].content
+    .replace('reviewPeriod = 10 days;', `reviewPeriod = ${constants.reviewPeriodSeconds};`)
+    .replace('changeRequestLimit = 0;', `changeRequestLimit = ${constants.changeRequestLimit ?? 0};`) };
   if (replace) {
     const text = sources[main].content;
     if (!text.includes(replace[0])) throw new Error(`Mutation target not found in ${main}: ${replace[0].slice(0, 60)}`);
@@ -61,6 +68,25 @@ async function main() {
       const result = await score({ artifact: build(files, main, replace), spec });
       const caught = result.results.filter(r => !r.passed).map(r => r.id);
       console.log(`  ${caught.length ? 'caught ' : 'MISSED '} ${name.padEnd(22)} ${caught.slice(0, 4).join(', ')}${caught.length > 4 ? ', …' : ''}`);
+    }
+  }
+  // Each agreement's own tests (npm run scoring:generate), on a reference contract with its rules.
+  const own = fs.existsSync(path.join(SUITE_DIR, 'cases')) ? fs.readdirSync(path.join(SUITE_DIR, 'cases')).filter(f => f.endsWith('.cjs')) : [];
+  if (own.length) {
+    const { cases } = loadCases(), rates = readRates();
+    console.log(`\nAgreements: ${own.length} file(s) in suite/cases`);
+    for (const file of own) {
+      const c = cases.find(x => x.id === file.replace(/\.cjs$/, ''));
+      if (!c) { failed = true; console.log(`  FAIL ${file}: no valid case with this id in data/cases`); continue; }
+      const spec = caseSpec(c, rates, { projectId: 'scoring-check', clientWallet: WALLETS[0], developerWallet: WALLETS[1] });
+      const v2 = Boolean(spec.reviewPeriodSeconds);
+      const artifact = v2 ? build(['IMilestoneEscrow.sol', 'IMilestoneReviewEscrow.sol', 'MilestoneReviewEscrow.sol'], 'MilestoneReviewEscrow.sol', null, spec)
+        : build(['IMilestoneEscrow.sol', 'MilestoneEscrow.sol'], 'MilestoneEscrow.sol');
+      const result = await score({ artifact, spec, caseData: c });
+      const bad = result.results.filter(r => !r.passed);
+      if (bad.length) failed = true;
+      console.log(`  ${bad.length ? 'FAIL' : 'ok  '} ${c.id} (${c.split}, ${v2 ? 'v2' : 'v1'}): ${result.passed}/${result.total} passed`
+        + bad.map(r => `\n       - ${r.id}: ${r.message}`).join(''));
     }
   }
   console.log('\nEvery test should pass on the references; a MISSED line is a mistake no test catches yet.');

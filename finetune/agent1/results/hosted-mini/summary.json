@@ -1,0 +1,27 @@
+{
+ "label": "hosted-mini",
+ "model": "gpt-5.4-mini",
+ "baseUrl": "https://api.openai.com/v1",
+ "finishedAt": "2026-12-01T17:50:36.031Z",
+ "minutes": 2.47,
+ "test": {
+  "total": 30,
+  "correct": 25,
+  "firstMessage": 21,
+  "errors": 0
+ },
+ "everyday": {
+  "total": 14,
+  "correct": 14,
+  "firstMessage": 13,
+  "errors": 0
+ },
+ "final": {
+  "total": 6,
+  "correct": 4,
+  "firstMessage": 3,
+  "askedForStatedAmounts": 2,
+  "errors": 0
+ },
+ "note": "Final contracts Enumeral and Luvulis rerun after the eval-cases fix for a milestone without an amount (they had crashed scoring on the first turn)."
+}

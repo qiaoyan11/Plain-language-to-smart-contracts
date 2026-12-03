@@ -9,15 +9,18 @@ const active = new Set();
 const LIMIT = 1024 * 1024;
 
 function defaultTimeout(request) {
-  if (request.operation === 'clarify' && process.env.AGENT1_MODE === 'live') return 60000;
+  // One model call per turn (AGENT1_TIMEOUT_SECONDS, 45 s by default) plus one quick resend and the program around it.
+  if (request.operation === 'clarify' && process.env.AGENT1_MODE === 'live')
+    return Math.max(60000, 2 * 1000 * (Number(process.env.AGENT1_TIMEOUT_SECONDS) || 45) + 15000);
   if (process.env.AGENT2_MODE !== 'live') return 10000;
   const config = request.payload?.runConfig;
   if (request.operation !== 'generate' || config?.validationMode !== 'development') return 210000;
   const repairs = Number.isInteger(config.maxRepairs) ? Math.min(5, Math.max(0, config.maxRepairs)) : 0;
-  // Each attempt is one model call (at most 300 s, plus quick resends when the provider turns a
-  // request away) and one validation, about 10 s; recorded runs took under 90 s in all. Seven
-  // minutes per attempt keeps a stuck worker from holding the page for an hour.
-  return 60000 + 420000 * (1 + repairs);
+  // Each attempt is one model call (at most AGENT2_TIMEOUT_SECONDS, 300 s by default, plus quick
+  // resends when the provider turns a request away) and one validation, about 10 s; recorded runs
+  // took under 90 s in all. Seven minutes per attempt keeps a stuck worker from holding the page for an hour.
+  const attempt = Math.max(420000, 1000 * (Number(process.env.AGENT2_TIMEOUT_SECONDS) || 300) + 120000);
+  return 60000 + attempt * (1 + repairs);
 }
 
 const PROGRESS_PREFIX = 'ACCORD_PROGRESS ';

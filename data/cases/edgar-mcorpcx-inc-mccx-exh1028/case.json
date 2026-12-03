@@ -1,0 +1,57 @@
+{
+  "id": "edgar-mcorpcx-inc-mccx-exh1028",
+  "split": "development",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "McorpCX, Inc.  (MCCX) exh1028",
+    "url": "https://www.sec.gov/Archives/edgar/data/1535079/000100201415000501/exh1028.htm",
+    "filed": "2015-11-13"
+  },
+  "agreement": "private:edgar-mcorpcx-inc-mccx-exh1028.txt",
+  "textSha256": "e26eb3dba7460d3f74f4fd030c7c24a00976375284ae416c3a1ddce092b3d175",
+  "currency": "USD",
+  "gold": {
+    "name": "NEA's MBC Brand Strategy and Positioning Project (McorpCX)",
+    "milestones": [
+      {
+        "title": "Execution of the SOW",
+        "amount": "85000"
+      },
+      {
+        "title": "Completion of Milestones 1 and 2 (Kick-Off/Immersion and Internal Qualitative Insights)",
+        "amount": "31000"
+      },
+      {
+        "title": "Completion of Milestone 3 (External Quantitative Insights)",
+        "amount": "14000"
+      },
+      {
+        "title": "Completion of Milestones 4 and 5 (Brand Strategy Definition and Validation)",
+        "amount": "25000"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "reviewPeriodScored": false,
+    "reviewPeriodNote": "Deliverables are deemed accepted after the acceptance period in the statement of work, which does not give one.",
+    "unsupportedTerms": [
+      "out-of-pocket expense reimbursement up to 10% of budget",
+      "50% deposit for large pre-approved expenses",
+      "survey sample and incentive costs borne by client",
+      "termination under the master agreement"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Four payments: USD 85,000 for Execution of the SOW; USD 31,000 for Completion of Milestones 1 and 2 (Kick-Off/Immersion and Internal Qualitative Insights); USD 14,000 for Completion of Milestone 3 (External Quantitative Insights); USD 25,000 for Completion of Milestones 4 and 5 (Brand Strategy Definition and Validation).",
+    "totalAmountWei": "The total is USD 155,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

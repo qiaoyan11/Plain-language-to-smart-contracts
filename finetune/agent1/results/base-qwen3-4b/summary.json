@@ -1,0 +1,25 @@
+{
+ "label": "base-qwen3-4b",
+ "model": "Qwen3-4B-Instruct-2507 (no fine-tuning)",
+ "baseUrl": "test and everyday: local MLX 4-bit (mlx-community) on Apple silicon; final: vLLM bf16 on a Modal L40S",
+ "finishedAt": "2026-12-01T18:02:14.877Z",
+ "test": {
+  "total": 30,
+  "correct": 24,
+  "firstMessage": 22,
+  "errors": 0
+ },
+ "everyday": {
+  "total": 14,
+  "correct": 7,
+  "firstMessage": 7,
+  "errors": 0
+ },
+ "final": {
+  "total": 6,
+  "correct": 2,
+  "firstMessage": 1,
+  "askedForStatedAmounts": 4,
+  "errors": 0
+ }
+}

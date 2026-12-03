@@ -1,0 +1,22 @@
+{
+ "train": {
+  "requests": 250,
+  "requestsCorrect": 235,
+  "realContracts": 16,
+  "realContractsCorrect": 14,
+  "examples": 275,
+  "callsLeftOut": 24,
+  "teacher": [
+   "gpt-6.1-sol"
+  ]
+ },
+ "valid": {
+  "requests": 20,
+  "requestsCorrect": 18,
+  "examples": 21,
+  "callsLeftOut": 2,
+  "teacher": [
+   "gpt-6.1-sol"
+  ]
+ }
+}

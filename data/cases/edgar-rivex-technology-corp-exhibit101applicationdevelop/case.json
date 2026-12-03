@@ -1,0 +1,46 @@
+{
+  "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+  "split": "development",
+  "origin": {
+    "kind": "real",
+    "source": "sec-edgar",
+    "document": "RIVEX TECHNOLOGY CORP. exhibit101applicationdevelop",
+    "url": "https://www.sec.gov/Archives/edgar/data/1702541/000170254117000003/exhibit101applicationdevelop.htm",
+    "filed": "2017-07-19"
+  },
+  "agreement": "private:edgar-rivex-technology-corp-exhibit101applicationdevelop.txt",
+  "textSha256": "2ffb68344953136a57a9354dddd1a93a556cfefd78ac56c8aa120a58bbdc5f5c",
+  "currency": "USD",
+  "gold": {
+    "name": "Megapolis Nightlife iPhone and Android App Development",
+    "milestones": [
+      {
+        "title": "Retainer at start of mobile application development",
+        "amount": "8000"
+      },
+      {
+        "title": "Completion of development and testing of the mobile application",
+        "amount": "10000"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "payment for services rendered on termination",
+      "prevailing party attorneys' fees and costs",
+      "termination for delays past the delivery date"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "Two payments: USD 8,000 for Retainer at start of mobile application development; USD 10,000 for Completion of development and testing of the mobile application.",
+    "totalAmountWei": "The total is USD 18,000.",
+    "reviewPeriodSeconds": "There is no review period.",
+    "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [
+    "claude-opus-5-5 (independent reading; both agreed and every amount was checked against the text)",
+    "gpt-6.1-sol (independent reading; both agreed and every amount was checked against the text)"
+  ],
+  "goldMethod": "two-model agreement"
+}

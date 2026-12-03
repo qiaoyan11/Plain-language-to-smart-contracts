@@ -1,0 +1,15 @@
+{
+  "note": "Decisions made after a person read the original documents (independent review, 2026-11-30). npm run cases:cuad -- write and npm run cases:edgar -- write apply them.",
+  "excluded": {
+    "edgar-tripborn-inc-ex10-1-2": "A transfer of software and a license with a single payment clause that never says when it is paid; one person signs for both parties. Not a staged service agreement.",
+    "edgar-treasure-global-inc-tgl-ea030701401ex10-1": "A supplement: the first installment was already paid in shares, and the company may pay the others in cash or shares when each stage starts. Escrowing the whole amount for delivery contradicts it."
+  },
+  "reviewPeriodNotScored": {
+    "cuad-conformisinc-20191101-10-q-ex-10-6-11861402-ex-10": "Deliverables are deemed accepted after an acceptance period, but the period is redacted ([**]) in the public filing.",
+    "edgar-enumeral-biomedical-holdings-inc-s100280-ex10-32": "The contract deems delivery accepted after 30 days, but that clause is among those cut when the upload is shortened to 19,000 characters, so Agent 1 never sees it.",
+    "edgar-luvulis-corp-ex10-3": "Three business days; the contract interface counts calendar days.",
+    "edgar-mcorpcx-inc-mccx-exh1028": "Deliverables are deemed accepted after the acceptance period in the statement of work, which does not give one.",
+    "edgar-touchpoint-metrics-inc-mccx-exh10-1": "Deliverables are deemed accepted after the acceptance period in the statement of work, which does not give one.",
+    "edgar-unity-forge-inc-unit-ex102": "Ten business days; the contract interface counts calendar days."
+  }
+}
