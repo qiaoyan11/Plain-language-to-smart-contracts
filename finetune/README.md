@@ -42,6 +42,7 @@ obeys these rules.
 | Base model with the code fence removed (section 5.3, step 5) | Complete in the cloud run. See section 6.2. |
 | Cloud run of the full procedure (section 5.9) | Complete. See section 6.2. |
 | Published adapter | https://huggingface.co/nickzhu52/agent2-escrow-qwen2.5-coder-7b-lora (from the cloud run) |
+| Merged model for the Mac demo (`docs/LOCAL_MODELS.md`) | Uploaded to the private repository `Agentic-AI-Group-8/accord-agent2` (from the cloud run) |
 | Hosted reference models (section 5.6) | Not started |
 | Evaluation on the team agreements in `data/cases` (section 5.8) | Development split: complete, 1 run. See section 6.4. Final split: not started. The final split is not frozen. |
 
@@ -198,6 +199,11 @@ To do section 5.8 in the cloud:
    the same command for `base-7b-dev`.
 3. For the final split, add `--split final --runs 3 --tag final` to the
    command of step 1. The names are then `ft-7b-final` and `base-7b-final`.
+
+To upload the merged model for the Mac demo (`docs/LOCAL_MODELS.md`, step 1),
+run `modal run --detach finetune/modal_publish.py::merged --repo ORG/NAME`.
+The token in the Modal secret must have write access to that organization.
+The repository is private.
 
 ## 6. Results
 
