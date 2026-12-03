@@ -1,0 +1,1042 @@
+{
+ "label": "ft-7b",
+ "model": "coder-ft",
+ "maxRepairs": 3,
+ "summary": {
+  "all": {
+   "specifications": 30,
+   "sourceReturned": 1.0,
+   "firstAttemptValidated": 0.8333,
+   "firstAttempt_compilation": 0.8333,
+   "firstAttempt_staticAnalysis": 0.8333,
+   "firstAttempt_clauseTests": 0.8333,
+   "finalValidated": 0.8333,
+   "slitherFindingsFirst": 65,
+   "slitherFindingsFinal": 65,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.5,
+   "meanSeconds": 122.9
+  },
+  "v1": {
+   "specifications": 15,
+   "sourceReturned": 1.0,
+   "firstAttemptValidated": 1.0,
+   "firstAttempt_compilation": 1.0,
+   "firstAttempt_staticAnalysis": 1.0,
+   "firstAttempt_clauseTests": 1.0,
+   "finalValidated": 1.0,
+   "slitherFindingsFirst": 15,
+   "slitherFindingsFinal": 15,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.0,
+   "meanSeconds": 55.7
+  },
+  "v2": {
+   "specifications": 15,
+   "sourceReturned": 1.0,
+   "firstAttemptValidated": 0.6667,
+   "firstAttempt_compilation": 0.6667,
+   "firstAttempt_staticAnalysis": 0.6667,
+   "firstAttempt_clauseTests": 0.6667,
+   "finalValidated": 0.6667,
+   "slitherFindingsFirst": 50,
+   "slitherFindingsFinal": 50,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 2.0,
+   "meanSeconds": 190.0
+  }
+ },
+ "results": [
+  {
+   "specId": "ft-test-v1-001",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 876,
+    "output_tokens": 918,
+    "total_tokens": 1794
+   },
+   "seconds": 57.6
+  },
+  {
+   "specId": "ft-test-v1-002",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 948,
+    "output_tokens": 920,
+    "total_tokens": 1868
+   },
+   "seconds": 56.0
+  },
+  {
+   "specId": "ft-test-v1-003",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1017,
+    "output_tokens": 912,
+    "total_tokens": 1929
+   },
+   "seconds": 55.9
+  },
+  {
+   "specId": "ft-test-v1-004",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 965,
+    "output_tokens": 920,
+    "total_tokens": 1885
+   },
+   "seconds": 55.5
+  },
+  {
+   "specId": "ft-test-v1-005",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 912,
+    "total_tokens": 1833
+   },
+   "seconds": 54.8
+  },
+  {
+   "specId": "ft-test-v1-006",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 979,
+    "output_tokens": 912,
+    "total_tokens": 1891
+   },
+   "seconds": 55.0
+  },
+  {
+   "specId": "ft-test-v1-007",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 978,
+    "output_tokens": 905,
+    "total_tokens": 1883
+   },
+   "seconds": 54.9
+  },
+  {
+   "specId": "ft-test-v1-008",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 953,
+    "output_tokens": 920,
+    "total_tokens": 1873
+   },
+   "seconds": 56.0
+  },
+  {
+   "specId": "ft-test-v1-009",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 915,
+    "output_tokens": 912,
+    "total_tokens": 1827
+   },
+   "seconds": 55.5
+  },
+  {
+   "specId": "ft-test-v1-010",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 886,
+    "output_tokens": 910,
+    "total_tokens": 1796
+   },
+   "seconds": 55.1
+  },
+  {
+   "specId": "ft-test-v1-011",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1014,
+    "output_tokens": 912,
+    "total_tokens": 1926
+   },
+   "seconds": 55.5
+  },
+  {
+   "specId": "ft-test-v1-012",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 946,
+    "output_tokens": 920,
+    "total_tokens": 1866
+   },
+   "seconds": 55.9
+  },
+  {
+   "specId": "ft-test-v1-013",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1041,
+    "output_tokens": 920,
+    "total_tokens": 1961
+   },
+   "seconds": 56.2
+  },
+  {
+   "specId": "ft-test-v1-014",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 950,
+    "output_tokens": 920,
+    "total_tokens": 1870
+   },
+   "seconds": 55.9
+  },
+  {
+   "specId": "ft-test-v1-015",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 1,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 963,
+    "output_tokens": 920,
+    "total_tokens": 1883
+   },
+   "seconds": 56.0
+  },
+  {
+   "specId": "ft-test-v2-001",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 1707,
+    "total_tokens": 3398
+   },
+   "seconds": 102.3
+  },
+  {
+   "specId": "ft-test-v2-002",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 12028,
+    "output_tokens": 6752,
+    "total_tokens": 18780
+   },
+   "seconds": 365.2
+  },
+  {
+   "specId": "ft-test-v2-003",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1728,
+    "output_tokens": 1702,
+    "total_tokens": 3430
+   },
+   "seconds": 101.9
+  },
+  {
+   "specId": "ft-test-v2-004",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1771,
+    "output_tokens": 1728,
+    "total_tokens": 3499
+   },
+   "seconds": 103.1
+  },
+  {
+   "specId": "ft-test-v2-005",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 12414,
+    "output_tokens": 6888,
+    "total_tokens": 19302
+   },
+   "seconds": 371.1
+  },
+  {
+   "specId": "ft-test-v2-006",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 1731,
+    "total_tokens": 3344
+   },
+   "seconds": 102.3
+  },
+  {
+   "specId": "ft-test-v2-007",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1728,
+    "output_tokens": 1709,
+    "total_tokens": 3437
+   },
+   "seconds": 101.7
+  },
+  {
+   "specId": "ft-test-v2-008",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1690,
+    "output_tokens": 1726,
+    "total_tokens": 3416
+   },
+   "seconds": 102.9
+  },
+  {
+   "specId": "ft-test-v2-009",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 12332,
+    "output_tokens": 6832,
+    "total_tokens": 19164
+   },
+   "seconds": 368.4
+  },
+  {
+   "specId": "ft-test-v2-010",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 12176,
+    "output_tokens": 6592,
+    "total_tokens": 18768
+   },
+   "seconds": 356.1
+  },
+  {
+   "specId": "ft-test-v2-011",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 1700,
+    "total_tokens": 3391
+   },
+   "seconds": 101.7
+  },
+  {
+   "specId": "ft-test-v2-012",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1720,
+    "output_tokens": 1709,
+    "total_tokens": 3429
+   },
+   "seconds": 102.1
+  },
+  {
+   "specId": "ft-test-v2-013",
+   "status": "failed",
+   "stopReason": "repair_budget_exhausted",
+   "modelErrors": [],
+   "modelCalls": 4,
+   "attempts": [
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    },
+    {
+     "status": "failed",
+     "checks": {
+      "compilation": "failed",
+      "staticAnalysis": "skipped",
+      "clauseTests": "skipped"
+     },
+     "slitherFindings": 0,
+     "slitherBlocking": 0,
+     "failureCodes": [
+      "compilation:SOLC_9582"
+     ]
+    }
+   ],
+   "usage": {
+    "input_tokens": 12129,
+    "output_tokens": 6748,
+    "total_tokens": 18877
+   },
+   "seconds": 363.6
+  },
+  {
+   "specId": "ft-test-v2-014",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1614,
+    "output_tokens": 1730,
+    "total_tokens": 3344
+   },
+   "seconds": 103.0
+  },
+  {
+   "specId": "ft-test-v2-015",
+   "status": "validated",
+   "stopReason": "passed",
+   "modelErrors": [],
+   "modelCalls": 1,
+   "attempts": [
+    {
+     "status": "validated",
+     "checks": {
+      "compilation": "passed",
+      "staticAnalysis": "passed",
+      "clauseTests": "passed"
+     },
+     "slitherFindings": 5,
+     "slitherBlocking": 0,
+     "failureCodes": []
+    }
+   ],
+   "usage": {
+    "input_tokens": 1695,
+    "output_tokens": 1758,
+    "total_tokens": 3453
+   },
+   "seconds": 104.7
+  }
+ ]
+}
