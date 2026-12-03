@@ -83,6 +83,13 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-03 · Xiangyi Zhu · Agent 2 合并模型已上传到团队 HuggingFace 组织
+
+- 做了什么：在云端把适配器合并进基座模型，上传到私有仓库 `Agentic-AI-Group-8/accord-agent2`，供 Mac 本地演示用。
+- 怎么用：`.env` 里设 `AGENT2_HF_REPO=Agentic-AI-Group-8/accord-agent2`，然后 `npm run models:get`（见 `docs/LOCAL_MODELS.md`）。
+- 新增：`finetune/modal_publish.py` 的 `merged` 步骤。
+- 需要老板决定：无。
+
 ### 2026-12-03 · Xiangyi Zhu · Agent 2 微调：在开发集 16 份真实合同上试跑
 
 - 做了什么：用团队的 A/B/C 实验（`docs/EVALUATION.md`）在云端跑了微调模型和基座模型，开发集 16 份真实合同，每份每种设置 1 次，各 48 次。
