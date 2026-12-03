@@ -1,0 +1,53 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "ff491f95-73e3-4656-a535-4c326883b50d",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "e59fcace-d63a-480a-b4f2-f8439e200393",
+      "specVersion": 1,
+      "name": "Guest Experience Insights – Touchpoint Metrics for lululemon",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "30933333333333333333"
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Qualitative (Online Community) Research Report",
+          "amountWei": "15466666666666666666"
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Quantitative Research Analysis and Report",
+          "amountWei": "15466666666666666666"
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Findings and Recommendations for Current State Improvement",
+          "amountWei": "15466666666666666666"
+        }
+      ],
+      "totalAmountWei": "77333333333333333331",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "e59fcace-d63a-480a-b4f2-f8439e200393",
+      "specVersion": 1,
+      "confirmationId": "034cd76f-d7c4-4ffa-9623-7c0beea3b326",
+      "confirmedAt": "2026-12-03T05:14:12.731Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "C",
+      "model": "coder-ft"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "1b620c11-4ad0-497e-9243-3b9b0ef6b216",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "2ca880d8-1e94-4e4f-9a0f-4ebd379c5427",
+      "specVersion": 1,
+      "name": "NEA's MBC Brand Strategy and Positioning Project (McorpCX)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "28333333333333333333"
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestones 1 and 2 (Kick-Off/Immersion and Internal Qualitative Insights)",
+          "amountWei": "10333333333333333333"
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 3 (External Quantitative Insights)",
+          "amountWei": "4666666666666666666"
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestones 4 and 5 (Brand Strategy Definition and Validation)",
+          "amountWei": "8333333333333333333"
+        }
+      ],
+      "totalAmountWei": "51666666666666666665",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "2ca880d8-1e94-4e4f-9a0f-4ebd379c5427",
+      "specVersion": 1,
+      "confirmationId": "7f6d43fa-5414-469d-aac4-8559c6dfe803",
+      "confirmedAt": "2026-12-03T05:59:33.671Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "B",
+      "model": "coder-base"
+    }
+  }
+}

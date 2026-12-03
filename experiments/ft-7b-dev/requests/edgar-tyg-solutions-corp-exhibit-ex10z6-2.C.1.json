@@ -1,0 +1,43 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "2c5c811d-17db-4d84-bbb9-0e7769b677f6",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "88fad350-7b7d-462c-ab78-c273db906d1b",
+      "specVersion": 1,
+      "name": "JS Studios three smartphone apps development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "1666666666666666666"
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "3333333333333333333"
+        }
+      ],
+      "totalAmountWei": "4999999999999999999",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "88fad350-7b7d-462c-ab78-c273db906d1b",
+      "specVersion": 1,
+      "confirmationId": "11e8b952-27ff-4de6-ad86-4710f5c71f6c",
+      "confirmedAt": "2026-12-03T05:43:50.930Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "C",
+      "model": "coder-ft"
+    }
+  }
+}

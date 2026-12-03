@@ -1,0 +1,58 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "013947ec-575f-4941-abe5-39d9dcf93e65",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "688ef02d-fadd-4a91-a5a3-0097f2384845",
+      "specVersion": 1,
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "18600000000000000000"
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "18600000000000000000"
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "18600000000000000000"
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "18600000000000000000"
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "18600000000000000000"
+        }
+      ],
+      "totalAmountWei": "93000000000000000000",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "688ef02d-fadd-4a91-a5a3-0097f2384845",
+      "specVersion": 1,
+      "confirmationId": "e1a8e466-ff08-48e2-a7ab-36b2a29eea95",
+      "confirmedAt": "2026-12-03T05:56:11.388Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "C",
+      "model": "coder-base"
+    }
+  }
+}

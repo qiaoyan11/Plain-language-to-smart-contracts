@@ -1,0 +1,60 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "142b3c76-45c3-4f0f-b9e1-d4c149f58e8d",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "b39d8f66-d54c-493a-a724-0faf06358993",
+      "specVersion": 1,
+      "name": "McorpCX CX Design and Improvement for JMMB",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "12000000000000000000"
+        },
+        {
+          "id": 2,
+          "title": "Acceptance of Milestone 2 deliverables (Phase 1: Immersion and Persona Finalization)",
+          "amountWei": "4500000000000000000"
+        },
+        {
+          "id": 3,
+          "title": "Acceptance of Milestone 3 deliverables (Phase 2: Current State Journey Maps)",
+          "amountWei": "4500000000000000000"
+        },
+        {
+          "id": 4,
+          "title": "Acceptance of Milestone 4 deliverables (Phase 3: Ideal State Journey Maps)",
+          "amountWei": "4500000000000000000"
+        },
+        {
+          "id": 5,
+          "title": "Acceptance of Milestone 5 deliverables (Phase 4: Service Blueprints and Recommendations)",
+          "amountWei": "4500000000000000000"
+        }
+      ],
+      "totalAmountWei": "30000000000000000000",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null,
+      "reviewPeriodSeconds": 864000,
+      "changeRequestLimit": 0
+    },
+    "confirmation": {
+      "projectId": "b39d8f66-d54c-493a-a724-0faf06358993",
+      "specVersion": 1,
+      "confirmationId": "7430eecb-1969-43ed-8f0d-d5208131f52f",
+      "confirmedAt": "2026-12-03T05:57:27.684Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "B",
+      "model": "coder-base"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "0fce3b25-eef6-45c5-907c-cf2883ea91a1",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "eecb211c-ac92-4409-998d-434fe64eb9d1",
+      "specVersion": 1,
+      "name": "NuVision Brand Strategy and Platform Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "24606666666666666666"
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Brand Assessment and Analysis",
+          "amountWei": "12303333333333333333"
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Strategy Development",
+          "amountWei": "12303333333333333333"
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Brand Articulation",
+          "amountWei": "12303333333333333333"
+        }
+      ],
+      "totalAmountWei": "61516666666666666665",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "eecb211c-ac92-4409-998d-434fe64eb9d1",
+      "specVersion": 1,
+      "confirmationId": "322b4150-fbbf-4ecd-b5a5-9b15ed128591",
+      "confirmedAt": "2026-12-03T05:19:46.457Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 0,
+      "feedbackSetting": "A",
+      "model": "coder-ft"
+    }
+  }
+}

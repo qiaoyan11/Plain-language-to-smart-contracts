@@ -1,0 +1,43 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "cef90983-be6b-467b-8792-e9a27a02b17e",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "f9c52a2c-0643-49ad-afe5-633a05ad0460",
+      "specVersion": 1,
+      "name": "TYG Solutions – 5 iPhone/Android apps and games for Gabriel Gold LTD",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps and games",
+          "amountWei": "26261666666666666666"
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "3738333333333333333"
+        }
+      ],
+      "totalAmountWei": "29999999999999999999",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "f9c52a2c-0643-49ad-afe5-633a05ad0460",
+      "specVersion": 1,
+      "confirmationId": "173b99c5-49e5-438c-9d41-83928d2d8801",
+      "confirmedAt": "2026-12-03T06:16:47.454Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "C",
+      "model": "coder-base"
+    }
+  }
+}

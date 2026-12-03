@@ -83,6 +83,15 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-03 · Xiangyi Zhu · Agent 2 微调：在开发集 16 份真实合同上试跑
+
+- 做了什么：用团队的 A/B/C 实验（`docs/EVALUATION.md`）在云端跑了微调模型和基座模型，开发集 16 份真实合同，每份每种设置 1 次，各 48 次。
+- 结果：微调模型 48/48 通过全部最终评分测试，全部第一稿通过，没用到修复；基座模型 0/48，原因仍是回复不是 JSON 格式。
+- 要注意：16 份里 14 份是 v1（不带验收期），v2 只有 2 份；只跑了 1 轮；输入是标准规则，不经过 Agent 1。所以这只是试跑，不是最终数字。
+- 新增：`finetune/modal_run.py` 的 `team_experiment` 步骤；结果在 `experiments/ft-7b-dev/` 和 `experiments/base-7b-dev/`；说明见 `finetune/README.md` 第 6.4 节。
+- 下一步：等最终集（6 份）冻结后，用同一命令加 `--split final --runs 3` 跑正式结果。
+- 需要老板决定：最终集什么时候冻结。
+
 ### 2026-12-02 · Xiangyi Zhu · Agent 2 微调：云端完整重跑，模型上传 HuggingFace
 
 - 分支 `feature/agent2-finetune`。基座 Qwen2.5-Coder-7B，QLoRA，109 条训练样例（老师模型写合约，验证器通过才收录），30 条测试规格不进训练。

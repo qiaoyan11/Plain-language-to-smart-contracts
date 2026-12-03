@@ -1,0 +1,38 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "34192531-f079-4528-8cc7-0230970b3046",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "0e14258e-a1f5-4220-bb8f-c9331ba853d0",
+      "specVersion": 1,
+      "name": "Kaya Fest Presenting Partner Sponsorship",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the sponsorship agreement",
+          "amountWei": "83333333333333333333"
+        }
+      ],
+      "totalAmountWei": "83333333333333333333",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "0e14258e-a1f5-4220-bb8f-c9331ba853d0",
+      "specVersion": 1,
+      "confirmationId": "f7176887-9ec5-4b5f-8afb-03f875ac6c1a",
+      "confirmedAt": "2026-12-03T05:54:32.349Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "C",
+      "model": "coder-base"
+    }
+  }
+}

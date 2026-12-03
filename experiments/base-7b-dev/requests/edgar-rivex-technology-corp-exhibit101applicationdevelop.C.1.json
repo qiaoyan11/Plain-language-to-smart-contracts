@@ -1,0 +1,43 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "18c43fdb-b24e-407a-b7de-123028f9373f",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "3fdef23c-26e5-4da6-bdd4-cf64818e6962",
+      "specVersion": 1,
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "2666666666666666666"
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "3333333333333333333"
+        }
+      ],
+      "totalAmountWei": "5999999999999999999",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "3fdef23c-26e5-4da6-bdd4-cf64818e6962",
+      "specVersion": 1,
+      "confirmationId": "2cbef9ae-58db-4235-886e-0f48fd55e6f8",
+      "confirmedAt": "2026-12-03T06:01:44.486Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "C",
+      "model": "coder-base"
+    }
+  }
+}

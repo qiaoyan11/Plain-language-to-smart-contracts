@@ -1,0 +1,43 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "39ca27fc-cc1c-46b6-88e0-4bcf54680370",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "4ae8f196-6474-4f3f-8a29-8e5f35f2d715",
+      "specVersion": 1,
+      "name": "Koso Technologies mobile ordering app development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Prior consulting services (no event stated; treated as due at signing)",
+          "amountWei": "1666666666666666666"
+        },
+        {
+          "id": 2,
+          "title": "Completion of the mobile ordering app",
+          "amountWei": "833333333333333333"
+        }
+      ],
+      "totalAmountWei": "2499999999999999999",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "4ae8f196-6474-4f3f-8a29-8e5f35f2d715",
+      "specVersion": 1,
+      "confirmationId": "adae9fff-6cae-4bf0-a74d-f310d62ac742",
+      "confirmedAt": "2026-12-03T05:25:15.163Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "B",
+      "model": "coder-ft"
+    }
+  }
+}
