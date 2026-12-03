@@ -1,0 +1,43 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "62ac3896-db0d-40a4-aaa2-db3b309e1730",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "0f95a0b6-8ba8-48a1-9394-fb09840ff86e",
+      "specVersion": 1,
+      "name": "JS Studios Photo Viewer App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "3333333333333333333"
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "1666666666666666666"
+        }
+      ],
+      "totalAmountWei": "4999999999999999999",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "0f95a0b6-8ba8-48a1-9394-fb09840ff86e",
+      "specVersion": 1,
+      "confirmationId": "85015160-2a49-4b80-aac7-1efda6f321d3",
+      "confirmedAt": "2026-12-03T06:12:20.354Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 0,
+      "feedbackSetting": "A",
+      "model": "coder-base"
+    }
+  }
+}

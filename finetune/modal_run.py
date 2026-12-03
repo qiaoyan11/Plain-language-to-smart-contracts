@@ -7,6 +7,7 @@ Usage (from the repository root, with the Modal client logged in):
   modal run --detach finetune/modal_run.py::base_evals        # base model, with and without the fence
   modal run --detach finetune/modal_run.py::train_and_eval    # train, then evaluate the adapter
   modal volume get agent2-finetune eval finetune/results/modal
+  modal run --detach finetune/modal_run.py::team_experiment   # team agreements, development split
   modal run finetune/modal_publish.py --repo USER/NAME        # upload the adapter; see that file
 """
 import os
@@ -60,9 +61,8 @@ def link_results():
         (target / 'eval').symlink_to('/vol/eval')
 
 
-def evaluate(label, name, *serve_args):
-    """Serve one model on loopback, run the held-out evaluation against it, stop the server."""
-    link_results()
+def with_server(name, serve_args, command):
+    """Serve one model on loopback, run one command against it, stop the server."""
     server = subprocess.Popen([sys.executable, '-m', 'finetune.serve', '--base', BASE, '--name', name,
                                '--port', str(PORT), *serve_args], cwd='/repo')
     try:
@@ -77,12 +77,30 @@ def evaluate(label, name, *serve_args):
                 if time.monotonic() > deadline:
                     raise RuntimeError('model server did not start in 40 minutes') from None
                 time.sleep(5)
-        run(sys.executable, '-m', 'finetune.evaluate', '--label', label, '--max-repairs', '3',
-            env={'AGENT2_BASE_URL': f'http://127.0.0.1:{PORT}/v1', 'AGENT2_MODEL': name})
+        run(*command, env={'AGENT2_BASE_URL': f'http://127.0.0.1:{PORT}/v1', 'AGENT2_MODEL': name,
+                           'AGENT2_TIMEOUT_SECONDS': '900'})
     finally:
         server.terminate()
         server.wait(timeout=60)
         volume.commit()
+
+
+def evaluate(label, name, *serve_args):
+    """The held-out evaluation of section 5.3 or 5.5 for one served model."""
+    link_results()
+    with_server(name, serve_args, [sys.executable, '-m', 'finetune.evaluate', '--label', label, '--max-repairs', '3'])
+
+
+def experiment(name, label, served, split, runs, serve_args):
+    """The team A/B/C experiment (docs/EVALUATION.md) for one served model; results stay on the volume."""
+    Path('/vol/experiments', name).mkdir(parents=True, exist_ok=True)
+    link = Path('/repo/experiments', name)
+    if not link.exists():
+        link.symlink_to(f'/vol/experiments/{name}')
+    with_server(served, serve_args, ['npm', 'run', 'experiment', '--', 'run', '--name', name, '--split', split,
+                                     '--runs', str(runs), '--jobs', '1', '--model-label', label])
+    run('npm', 'run', 'experiment', '--', 'report', '--name', name)
+    volume.commit()
 
 
 @app.function(timeout=30 * 60)
@@ -140,3 +158,10 @@ def sample_replies(count: int = 3):
         print(f'--- {spec["projectId"]}: {len(text)} characters, {verdict}')
         print('START', repr(text[:300]))
         print('END', repr(text[-200:]), flush=True)
+
+
+@app.function(gpu=GPU, timeout=10 * HOURS, volumes={'/vol': volume})
+def team_experiment(split: str = 'development', runs: int = 1, tag: str = 'dev'):
+    """Section 5.8: the fine-tuned model, then the base model, on the team agreements."""
+    experiment(f'ft-7b-{tag}', 'qwen2.5-coder-7b-ft', 'coder-ft', split, runs, ['--adapter', ADAPTER])
+    experiment(f'base-7b-{tag}', 'qwen2.5-coder-7b-base', 'coder-base', split, runs, [])

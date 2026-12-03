@@ -1,0 +1,48 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "3c367d96-fdf9-478e-849a-fc2199c7a565",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "ed320d42-60a2-4d48-84c1-4b9a13bf883d",
+      "specVersion": 1,
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "833333333333333333"
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "1166666666666666666"
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "1333333333333333333"
+        }
+      ],
+      "totalAmountWei": "3333333333333333332",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "ed320d42-60a2-4d48-84c1-4b9a13bf883d",
+      "specVersion": 1,
+      "confirmationId": "9e683ab5-2bcb-4c8b-9b89-73f2879c8aee",
+      "confirmedAt": "2026-12-03T06:03:53.123Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 0,
+      "feedbackSetting": "A",
+      "model": "coder-base"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "88f54713-3b51-42c5-9431-ddca0ece975e",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "e8dfba56-9c0f-4dc5-abf5-2ba48da09233",
+      "specVersion": 1,
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "333333333333333333"
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "333333333333333333"
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "1666666666666666666"
+        }
+      ],
+      "totalAmountWei": "2333333333333333332",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "e8dfba56-9c0f-4dc5-abf5-2ba48da09233",
+      "specVersion": 1,
+      "confirmationId": "e84afc0e-a699-47fe-a2d1-60cc731a5509",
+      "confirmedAt": "2026-12-03T05:04:17.230Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "B",
+      "model": "coder-ft"
+    }
+  }
+}

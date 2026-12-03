@@ -1,0 +1,50 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "2a444663-7035-4ecf-b7d9-209a3140bd62",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "f2a8c164-603e-4c95-8e6e-7984d00909a0",
+      "specVersion": 1,
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "amountWei": "3333333333333333333"
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "amountWei": "4666666666666666666"
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "amountWei": "2000000000000000000"
+        }
+      ],
+      "totalAmountWei": "9999999999999999999",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null,
+      "reviewPeriodSeconds": 864000,
+      "changeRequestLimit": 0
+    },
+    "confirmation": {
+      "projectId": "f2a8c164-603e-4c95-8e6e-7984d00909a0",
+      "specVersion": 1,
+      "confirmationId": "6213249a-79fa-4e36-846e-72e8523ef179",
+      "confirmedAt": "2026-12-03T06:19:48.674Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "B",
+      "model": "coder-base"
+    }
+  }
+}

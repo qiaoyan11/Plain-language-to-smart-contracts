@@ -1,0 +1,48 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "3eb79efd-9cdb-48f3-b544-bc39a5ef3d1b",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "2f617fcb-4ba7-4be8-b3f8-1d387a439645",
+      "specVersion": 1,
+      "name": "Quadrant Homes Customer Experience Design (Touchpoint Mapping)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "SOW effective date (signing)",
+          "amountWei": "11777666666666666666"
+        },
+        {
+          "id": 2,
+          "title": "Completion of Phase 2 (Insights)",
+          "amountWei": "11777666666666666666"
+        },
+        {
+          "id": 3,
+          "title": "Delivery of final report and all deliverables",
+          "amountWei": "11778000000000000000"
+        }
+      ],
+      "totalAmountWei": "35333333333333333332",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "2f617fcb-4ba7-4be8-b3f8-1d387a439645",
+      "specVersion": 1,
+      "confirmationId": "df5efdd3-c8d9-4eeb-baf3-99a483743e65",
+      "confirmedAt": "2026-12-03T06:07:27.337Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 0,
+      "feedbackSetting": "A",
+      "model": "coder-base"
+    }
+  }
+}

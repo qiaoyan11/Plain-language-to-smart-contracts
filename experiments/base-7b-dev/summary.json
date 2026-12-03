@@ -1,0 +1,264 @@
+{
+  "name": "base-7b-dev",
+  "config": {
+    "name": "base-7b-dev",
+    "split": "development",
+    "settings": [
+      "A",
+      "B",
+      "C"
+    ],
+    "runs": 1,
+    "maxRepairs": 3,
+    "model": "coder-base",
+    "modelLabel": "qwen2.5-coder-7b-base",
+    "servedLocally": true,
+    "promptsFrozen": {
+      "frozenAt": "2026-11-29T00:49:49.308Z",
+      "intact": true
+    },
+    "frozen": null,
+    "cases": [
+      {
+        "id": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353",
+        "origin": "real",
+        "hash": "sha256:60a7330df699bfd280be2dbea91375ff21e9934bc8333319c7b894d7ef9b471a"
+      },
+      {
+        "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+        "origin": "real",
+        "hash": "sha256:6f7d0d65bbdb6bcc89ecc2235fdd8494713cef6863bd3b5b15a35d7767c28872"
+      },
+      {
+        "id": "edgar-mcorpcx-inc-mccx-exh10-30",
+        "origin": "real",
+        "hash": "sha256:e6695994cf8db994e75ff67a41bd77e195f608f9a0d7961c9df7d473388ff5d2"
+      },
+      {
+        "id": "edgar-mcorpcx-inc-mccx-exh1028",
+        "origin": "real",
+        "hash": "sha256:61d10ddb6afe84f68bfdda35ea4d93f94dac29e6fd6ae779192b17280783cfbc"
+      },
+      {
+        "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+        "origin": "real",
+        "hash": "sha256:f6302535d6f18abcaddeace21dc71696d8c34abcdc331455a4a9991e818dfd47"
+      },
+      {
+        "id": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+        "origin": "real",
+        "hash": "sha256:26ab59795edfbd4da559014d906020a371e57e151e8e0c4a5d290e3b71b5d808"
+      },
+      {
+        "id": "edgar-stream-flow-media-inc-ex106",
+        "origin": "real",
+        "hash": "sha256:7369f55e0098f168399b53095d25d914e5ebe5a1055b30804684acd90cf3818d"
+      },
+      {
+        "id": "edgar-touchpoint-metrics-inc-mccx-exh10-1",
+        "origin": "real",
+        "hash": "sha256:c8c3e43bb5ce016e6de36dc0d3c01b85120390cc3015ffb13cf79be7bc7e2f82"
+      },
+      {
+        "id": "edgar-touchpoint-metrics-inc-mccx-exh10-29",
+        "origin": "real",
+        "hash": "sha256:8cb15a900df6eaa125a11f8995045306a60660b90829a50d7bc538dfbc779797"
+      },
+      {
+        "id": "edgar-touchpoint-metrics-inc-mccx-exh10-3",
+        "origin": "real",
+        "hash": "sha256:7bb39ec8e57a84d44f5e026c4063a7a6a48578ccfe6deccbac27c4561a782c71"
+      },
+      {
+        "id": "edgar-tyg-solutions-corp-exhibit-ex10z1-2",
+        "origin": "real",
+        "hash": "sha256:325e6a2b7c916f68e7f658234b55404ba8c99ca919bce398aab52333a39c8d17"
+      },
+      {
+        "id": "edgar-tyg-solutions-corp-exhibit-ex10z3",
+        "origin": "real",
+        "hash": "sha256:5bfb0b15be8c3f0d12c14e5c28d1d994572852829dd397ca0eb3c3ea45f3a975"
+      },
+      {
+        "id": "edgar-tyg-solutions-corp-exhibit-ex10z4",
+        "origin": "real",
+        "hash": "sha256:b5ee67d4b457880f1d9b39934089d66d287d08caa311f9f1f384656f1e01a291"
+      },
+      {
+        "id": "edgar-tyg-solutions-corp-exhibit-ex10z5",
+        "origin": "real",
+        "hash": "sha256:ef2e3902772b3cd655ce6d2350047ee121dc7e6f023d750811097a507e92d4b1"
+      },
+      {
+        "id": "edgar-tyg-solutions-corp-exhibit-ex10z6-2",
+        "origin": "real",
+        "hash": "sha256:9ed1a2a5644d7ec2fea0dbe2f78a4e9852fb5253d5e67533673d194144e3054e"
+      },
+      {
+        "id": "edgar-unity-forge-inc-unit-ex102",
+        "origin": "real",
+        "hash": "sha256:080abaf3cab00f7266fd61c60af320d3b74f8f5461959f520a9bdbffa128bcbc"
+      }
+    ],
+    "scoringSuite": "score-14cb0de96b3e",
+    "createdAt": "2026-12-03T05:53:22.383Z",
+    "gitCommit": null
+  },
+  "generatedAt": "2026-12-03T06:21:27.521Z",
+  "resultLines": 48,
+  "promptVersions": [
+    "milestone-v1-single-generation-4",
+    "review-v2-single-generation-1"
+  ],
+  "settings": {
+    "A": {
+      "runs": 16,
+      "toolErrors": 0,
+      "compileRate": 0,
+      "deployRate": 0,
+      "devClausePassRate": 0,
+      "scorePassRate": 0,
+      "scorePassRateAdapted": null,
+      "scorePassRateReal": 0,
+      "allScoringTestsPassed": 0,
+      "runsWithCriticalFailures": 16,
+      "criticalTestFailures": 0,
+      "slitherBlockingFirst": null,
+      "slitherBlockingFinal": null,
+      "repairs": 0,
+      "inputTokens": 1105.75,
+      "outputTokens": 871.0625,
+      "costPerRun": null,
+      "costTotal": 0,
+      "secondsPerRun": 34.5146875,
+      "agreements": {
+        "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353": 0,
+        "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e": 0,
+        "edgar-mcorpcx-inc-mccx-exh10-30": 0,
+        "edgar-mcorpcx-inc-mccx-exh1028": 0,
+        "edgar-rivex-technology-corp-exhibit101applicationdevelop": 0,
+        "edgar-spelzon-corp-spelzonagreementforgamedesig": 0,
+        "edgar-stream-flow-media-inc-ex106": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-1": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-29": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-3": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z1-2": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z3": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z4": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z5": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z6-2": 0,
+        "edgar-unity-forge-inc-unit-ex102": 0
+      }
+    },
+    "B": {
+      "runs": 16,
+      "toolErrors": 0,
+      "compileRate": 0,
+      "deployRate": 0,
+      "devClausePassRate": 0,
+      "scorePassRate": 0,
+      "scorePassRateAdapted": null,
+      "scorePassRateReal": 0,
+      "allScoringTestsPassed": 0,
+      "runsWithCriticalFailures": 16,
+      "criticalTestFailures": 0,
+      "slitherBlockingFirst": null,
+      "slitherBlockingFinal": null,
+      "repairs": 0,
+      "inputTokens": 1106,
+      "outputTokens": 837.875,
+      "costPerRun": null,
+      "costTotal": 0,
+      "secondsPerRun": 33.1851875,
+      "agreements": {
+        "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353": 0,
+        "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e": 0,
+        "edgar-mcorpcx-inc-mccx-exh10-30": 0,
+        "edgar-mcorpcx-inc-mccx-exh1028": 0,
+        "edgar-rivex-technology-corp-exhibit101applicationdevelop": 0,
+        "edgar-spelzon-corp-spelzonagreementforgamedesig": 0,
+        "edgar-stream-flow-media-inc-ex106": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-1": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-29": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-3": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z1-2": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z3": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z4": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z5": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z6-2": 0,
+        "edgar-unity-forge-inc-unit-ex102": 0
+      }
+    },
+    "C": {
+      "runs": 16,
+      "toolErrors": 0,
+      "compileRate": 0,
+      "deployRate": 0,
+      "devClausePassRate": 0,
+      "scorePassRate": 0,
+      "scorePassRateAdapted": null,
+      "scorePassRateReal": 0,
+      "allScoringTestsPassed": 0,
+      "runsWithCriticalFailures": 16,
+      "criticalTestFailures": 0,
+      "slitherBlockingFirst": null,
+      "slitherBlockingFinal": null,
+      "repairs": 0,
+      "inputTokens": 1105.875,
+      "outputTokens": 850.375,
+      "costPerRun": null,
+      "costTotal": 0,
+      "secondsPerRun": 33.7525625,
+      "agreements": {
+        "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353": 0,
+        "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e": 0,
+        "edgar-mcorpcx-inc-mccx-exh10-30": 0,
+        "edgar-mcorpcx-inc-mccx-exh1028": 0,
+        "edgar-rivex-technology-corp-exhibit101applicationdevelop": 0,
+        "edgar-spelzon-corp-spelzonagreementforgamedesig": 0,
+        "edgar-stream-flow-media-inc-ex106": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-1": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-29": 0,
+        "edgar-touchpoint-metrics-inc-mccx-exh10-3": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z1-2": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z3": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z4": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z5": 0,
+        "edgar-tyg-solutions-corp-exhibit-ex10z6-2": 0,
+        "edgar-unity-forge-inc-unit-ex102": 0
+      }
+    }
+  },
+  "comparisons": {
+    "B vs A": {
+      "metric": "final scoring pass rate",
+      "n": 16,
+      "meanDiff": 0,
+      "low": 0,
+      "high": 0,
+      "wins": 0,
+      "ties": 16,
+      "losses": 0
+    },
+    "C vs B": {
+      "metric": "final scoring pass rate",
+      "n": 16,
+      "meanDiff": 0,
+      "low": 0,
+      "high": 0,
+      "wins": 0,
+      "ties": 16,
+      "losses": 0
+    },
+    "C vs A": {
+      "metric": "final scoring pass rate",
+      "n": 16,
+      "meanDiff": 0,
+      "low": 0,
+      "high": 0,
+      "wins": 0,
+      "ties": 16,
+      "losses": 0
+    }
+  }
+}

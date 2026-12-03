@@ -29,7 +29,7 @@ obeys these rules.
   keeps the base model unchanged.
 - **Adapter**: the file set that LoRA training writes.
 
-## 3. Status (2026-12-02)
+## 3. Status (2026-12-03)
 
 | Item | Status |
 | --- | --- |
@@ -43,7 +43,7 @@ obeys these rules.
 | Cloud run of the full procedure (section 5.9) | Complete. See section 6.2. |
 | Published adapter | https://huggingface.co/nickzhu52/agent2-escrow-qwen2.5-coder-7b-lora (from the cloud run) |
 | Hosted reference models (section 5.6) | Not started |
-| Evaluation on the team agreements in `data/cases` (section 5.8) | Not started. The cases are not written. |
+| Evaluation on the team agreements in `data/cases` (section 5.8) | Development split: complete, 1 run. See section 6.4. Final split: not started. The final split is not frozen. |
 
 ## 4. Data
 
@@ -146,14 +146,18 @@ commit `checkpoints/`.
 ### 5.8 Evaluate on the team agreements
 
 `docs/EVALUATION.md` gives the team experiment. It uses the agreements in
-`data/cases` and the final scoring tests. Do this step when the cases are
-frozen.
+`data/cases` and the final scoring tests. The agreements have two splits:
+development and final. Use the development split for a trial. Use the final
+split for the report, and only when the team has frozen it.
 
 1. Start the server with the adapter (section 5.5, step 1).
 2. Set `AGENT2_BASE_URL` and `AGENT2_MODEL=coder-ft`.
 3. Run `npm run experiment -- run --name ft-7b-final --split final --model-label qwen2.5-coder-7b-ft`.
 4. Run `npm run experiment -- report --name ft-7b-final`.
 5. Do steps 1 to 4 for the base model with a different name and label.
+
+For a trial, use `--split development` and a different name (for example
+`ft-7b-dev`). The results go to `experiments/<name>/`. Commit that folder.
 
 ### 5.9 Run the procedure in the cloud (Modal)
 
@@ -182,6 +186,18 @@ Steps, from the repository root:
 The image does not contain `.env`, keys, `data/private` or Git data.
 `modal run finetune/modal_run.py::sample_replies` prints raw replies of the
 base model for the failure analysis.
+
+To do section 5.8 in the cloud:
+
+1. Run `modal run --detach finetune/modal_run.py::team_experiment`. This runs
+   the fine-tuned model and then the base model on the development split, one
+   run for each agreement and setting. The names are `ft-7b-dev` and
+   `base-7b-dev`.
+2. When the run stops, run
+   `modal volume get agent2-finetune experiments/ft-7b-dev/ experiments/` and
+   the same command for `base-7b-dev`.
+3. For the final split, add `--split final --runs 3 --tag final` to the
+   command of step 1. The names are then `ft-7b-final` and `base-7b-final`.
 
 ## 6. Results
 
@@ -272,6 +288,47 @@ Failure analysis:
   contracts come from one teacher model. None of the data is from a real
   agreement or from public Solidity code.
 
+### 6.4 Team agreements, development split (2026-12-03, Modal, L40S)
+
+This is the team experiment of section 5.8 with the adapter of section 6.2.
+The split has 16 real agreements: 2 from CUAD and 14 from SEC EDGAR. 14
+agreements are v1 and 2 are v2. Each agreement has one run for each setting
+(A, B, C), thus 48 runs for each model. The experiment starts from the gold
+rules of each agreement. It does not use the agreement text or Agent 1. The
+result files are in `experiments/ft-7b-dev/` and `experiments/base-7b-dev/`.
+
+| Measure | Base model | Fine-tuned model |
+| --- | --- | --- |
+| Runs that pass all final scoring tests | 0 of 48 | 48 of 48 |
+| Runs that compile | 0 of 48 | 48 of 48 |
+| Runs that deploy on the local chain | 0 of 48 | 48 of 48 |
+| Runs with a critical payment error | 48 | 0 |
+| Blocking Slither findings, first and last attempt | no source | 0 and 0 |
+| Repair rounds for each run | 0 | 0 |
+| Mean time for each run | 34 s | 91 s |
+
+Analysis:
+
+- **Fine-tuned model.** Each first attempt passed the validator and all final
+  scoring tests (8, 9 or 14 tests for each run). No run used a repair. Thus
+  settings A, B and C give the same result, and this experiment does not show
+  the effect of the repair feedback.
+- **Base model.** Each run stopped with a model error: the reply was not in
+  the JSON format (the same fault as in sections 6.1 and 6.2). No source went
+  to the compiler. The summary counts each of these runs as a critical
+  payment error.
+- **Compared with the synthetic test set.** The fine-tuned model failed 5 of
+  15 synthetic v2 specifications (section 6.2) and passed the 2 real v2
+  agreements (6 runs). Six runs are too few to compare the two rates.
+
+Limits of this result:
+
+- It is the development split, with one run for each agreement and setting.
+  It is not the final result.
+- 14 of the 16 agreements are v1. Section 7 gives the limit of a v1 result.
+- The input is the gold rules. The result is for Agent 2 only, not for the
+  full flow from the agreement text.
+
 ## 7. Limits
 
 - The parties and the amounts of a v1 contract are constructor arguments. A
@@ -286,5 +343,5 @@ Failure analysis:
   can copy the faults of the teacher that the validator does not find.
 - The test set is small (30 specifications). Run each configuration more than
   one time if the results are near each other.
-- The team test set from real agreements is not complete. When it is complete,
-  run the fine-tuned model on it too.
+- The result on real agreements (section 6.4) is for the development split
+  only. When the team has frozen the final split, run the two models on it.

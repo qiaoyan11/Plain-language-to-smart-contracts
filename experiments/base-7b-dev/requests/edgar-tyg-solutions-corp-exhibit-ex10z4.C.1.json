@@ -1,0 +1,43 @@
+{
+  "interfaceVersion": 1,
+  "requestId": "2fac28e6-8df1-4c49-97ea-2a5bafc0f377",
+  "operation": "generate",
+  "payload": {
+    "spec": {
+      "schemaVersion": 1,
+      "projectId": "dbdc238c-63cc-483d-af63-6561a942701b",
+      "specVersion": 1,
+      "name": "TYG Solutions - Five iPhone and Android Apps for Mobile NC",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps",
+          "amountWei": "8000000000000000000"
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "5333333333333333333"
+        }
+      ],
+      "totalAmountWei": "13333333333333333333",
+      "approvalRole": "client",
+      "refundPolicy": "none",
+      "deadline": null
+    },
+    "confirmation": {
+      "projectId": "dbdc238c-63cc-483d-af63-6561a942701b",
+      "specVersion": 1,
+      "confirmationId": "714ecf1d-82fd-477e-bf79-901075ceb452",
+      "confirmedAt": "2026-12-03T06:15:08.089Z"
+    },
+    "runConfig": {
+      "validationMode": "development",
+      "maxRepairs": 3,
+      "feedbackSetting": "C",
+      "model": "coder-base"
+    }
+  }
+}
