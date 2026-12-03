@@ -29,7 +29,7 @@ obeys these rules.
   keeps the base model unchanged.
 - **Adapter**: the file set that LoRA training writes.
 
-## 3. Status (2026-11-30)
+## 3. Status (2026-12-02)
 
 | Item | Status |
 | --- | --- |
@@ -39,7 +39,9 @@ obeys these rules.
 | Offline tests (`tests/finetune_test.py`, 8 tests) | Pass |
 | Training (`train.py`) | Complete. One run on an RTX 5080 (16 GB), 3 epochs, approximately 19 minutes. |
 | Evaluation of the base model and the fine-tuned model | Complete on the 30 synthetic test specifications. See section 6. |
-| Base model with the code fence removed (section 5.3, step 5) | Not started |
+| Base model with the code fence removed (section 5.3, step 5) | Complete in the cloud run. See section 6.2. |
+| Cloud run of the full procedure (section 5.9) | Complete. See section 6.2. |
+| Published adapter | https://huggingface.co/nickzhu52/agent2-escrow-qwen2.5-coder-7b-lora (from the cloud run) |
 | Hosted reference models (section 5.6) | Not started |
 | Evaluation on the team agreements in `data/cases` (section 5.8) | Not started. The cases are not written. |
 
@@ -153,7 +155,37 @@ frozen.
 4. Run `npm run experiment -- report --name ft-7b-final`.
 5. Do steps 1 to 4 for the base model with a different name and label.
 
-## 6. Results (2026-11-28, RTX 5080)
+### 5.9 Run the procedure in the cloud (Modal)
+
+Use this procedure when no local NVIDIA GPU is available. Modal
+(https://modal.com) rents a GPU for each run. `modal_run.py` runs the commands
+of sections 5.3 to 5.5 there.
+
+Prerequisites:
+
+- A Modal account with a payment method, and the Modal client logged in.
+- For step 5 only: a Modal secret with the name `huggingface` that contains
+  `HF_TOKEN` (a Hugging Face token with write access).
+
+Steps, from the repository root:
+
+1. Run `modal run finetune/modal_run.py::check`. The offline tests must pass.
+2. Run `modal run --detach finetune/modal_run.py::base_evals`.
+3. Run `modal run --detach finetune/modal_run.py::train_and_eval`. Steps 2 and 3
+   can run at the same time.
+4. When the two runs stop, run
+   `modal volume get agent2-finetune eval/ finetune/results/modal/`.
+5. To publish the adapter, run
+   `modal run finetune/modal_publish.py --repo USER/NAME`. `MODEL_CARD.md`
+   becomes the README of the model repository.
+
+The image does not contain `.env`, keys, `data/private` or Git data.
+`modal run finetune/modal_run.py::sample_replies` prints raw replies of the
+base model for the failure analysis.
+
+## 6. Results
+
+### 6.1 Local run (2026-11-28, RTX 5080)
 
 Base model: `Qwen/Qwen2.5-Coder-7B-Instruct`, 4-bit. Test set: 30 synthetic
 specifications (15 v1, 15 v2). Maximum 3 repairs. One run for each model.
@@ -191,7 +223,45 @@ Failure analysis:
   report. The training data has only 30 repair examples, and each repair answer
   is the final correct source, not a small change to the failed source.
 
-Examination of the training data (2026-11-30):
+### 6.2 Cloud run (2026-12-02, Modal, L40S)
+
+This run did the full procedure again with the same data and settings. It made
+a new adapter. The published adapter is from this run. The result files are in
+`finetune/results/modal/`.
+
+| Measure | Base model | Base model, code fence removed | Fine-tuned model |
+| --- | --- | --- | --- |
+| Reply accepted by the parser | 0 of 30 | 2 of 30 | 30 of 30 |
+| First attempt compiles | 0 of 30 | 0 of 30 | 25 of 30 |
+| Validated on the first attempt | 0 of 30 | 0 of 30 | 25 of 30 (v1 15 of 15, v2 10 of 15) |
+| Validated after repair | 0 of 30 | 0 of 30 | 25 of 30 |
+| Blocking Slither findings, first and last attempt | no source | 0 and 0 | 0 and 0 |
+| Mean model calls | 1.0 | 1.13 | 1.5 |
+| Mean time for each specification | 26 s | 30 s | 123 s |
+
+Training: validation loss 0.0440, 0.0392, 0.0367. Approximately 10 minutes.
+Peak GPU memory 10.1 GB.
+
+Failure analysis:
+
+- **Two training runs, two results.** The local run gave 26 of 30 and the cloud
+  run gave 25 of 30. The validation loss is the same to three decimal places.
+  The difference of one specification is in the range of run-to-run change.
+  Specifications `v2-005`, `v2-009`, `v2-010` and `v2-013` failed in the two
+  runs. `v2-002` failed in the cloud run only.
+- **Fine-tuned model.** All 5 failures are v2 specifications, and all 5 have
+  the compiler error `SOLC_9582` (a member that does not exist). In the local
+  run, 3 of the 4 failures were clause test failures. The repairs changed
+  nothing in the two runs.
+- **Base model with the code fence removed.** 28 of 30 replies were still not
+  JSON. In a sample of three raw replies, one was Solidity without JSON and
+  one was JSON with quotation marks that were not escaped. The 2 replies that
+  the parser accepted did not compile. Thus the format fault of the base model
+  is more than the code fence. A server with guided decoding can remove the
+  format fault; that result is not measured.
+
+### 6.3 Examination of the training data (2026-11-30)
+
 
 - No test specification, wallet address or milestone amount list is in the
   training specifications.

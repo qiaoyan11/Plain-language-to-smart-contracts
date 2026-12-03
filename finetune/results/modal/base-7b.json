@@ -1,0 +1,537 @@
+{
+ "label": "base-7b",
+ "model": "coder-base",
+ "maxRepairs": 3,
+ "summary": {
+  "all": {
+   "specifications": 30,
+   "sourceReturned": 0.0,
+   "firstAttemptValidated": 0.0,
+   "firstAttempt_compilation": 0.0,
+   "firstAttempt_staticAnalysis": 0.0,
+   "firstAttempt_clauseTests": 0.0,
+   "finalValidated": 0.0,
+   "slitherFindingsFirst": 0,
+   "slitherFindingsFinal": 0,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.0,
+   "meanSeconds": 26.4
+  },
+  "v1": {
+   "specifications": 15,
+   "sourceReturned": 0.0,
+   "firstAttemptValidated": 0.0,
+   "firstAttempt_compilation": 0.0,
+   "firstAttempt_staticAnalysis": 0.0,
+   "firstAttempt_clauseTests": 0.0,
+   "finalValidated": 0.0,
+   "slitherFindingsFirst": 0,
+   "slitherFindingsFinal": 0,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.0,
+   "meanSeconds": 20.5
+  },
+  "v2": {
+   "specifications": 15,
+   "sourceReturned": 0.0,
+   "firstAttemptValidated": 0.0,
+   "firstAttempt_compilation": 0.0,
+   "firstAttempt_staticAnalysis": 0.0,
+   "firstAttempt_clauseTests": 0.0,
+   "finalValidated": 0.0,
+   "slitherFindingsFirst": 0,
+   "slitherFindingsFinal": 0,
+   "slitherBlockingFirst": 0,
+   "slitherBlockingFinal": 0,
+   "toolErrors": 0,
+   "meanModelCalls": 1.0,
+   "meanSeconds": 32.2
+  }
+ },
+ "results": [
+  {
+   "specId": "ft-test-v1-001",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 876,
+    "output_tokens": 756,
+    "total_tokens": 1632
+   },
+   "seconds": 21.3
+  },
+  {
+   "specId": "ft-test-v1-002",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 948,
+    "output_tokens": 838,
+    "total_tokens": 1786
+   },
+   "seconds": 21.5
+  },
+  {
+   "specId": "ft-test-v1-003",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1017,
+    "output_tokens": 825,
+    "total_tokens": 1842
+   },
+   "seconds": 21.1
+  },
+  {
+   "specId": "ft-test-v1-004",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 965,
+    "output_tokens": 642,
+    "total_tokens": 1607
+   },
+   "seconds": 16.6
+  },
+  {
+   "specId": "ft-test-v1-005",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 825,
+    "total_tokens": 1746
+   },
+   "seconds": 21.3
+  },
+  {
+   "specId": "ft-test-v1-006",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 979,
+    "output_tokens": 831,
+    "total_tokens": 1810
+   },
+   "seconds": 21.3
+  },
+  {
+   "specId": "ft-test-v1-007",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 978,
+    "output_tokens": 740,
+    "total_tokens": 1718
+   },
+   "seconds": 19.0
+  },
+  {
+   "specId": "ft-test-v1-008",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 953,
+    "output_tokens": 806,
+    "total_tokens": 1759
+   },
+   "seconds": 20.8
+  },
+  {
+   "specId": "ft-test-v1-009",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 915,
+    "output_tokens": 834,
+    "total_tokens": 1749
+   },
+   "seconds": 21.3
+  },
+  {
+   "specId": "ft-test-v1-010",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 886,
+    "output_tokens": 861,
+    "total_tokens": 1747
+   },
+   "seconds": 22.0
+  },
+  {
+   "specId": "ft-test-v1-011",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1014,
+    "output_tokens": 860,
+    "total_tokens": 1874
+   },
+   "seconds": 22.1
+  },
+  {
+   "specId": "ft-test-v1-012",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 946,
+    "output_tokens": 863,
+    "total_tokens": 1809
+   },
+   "seconds": 22.2
+  },
+  {
+   "specId": "ft-test-v1-013",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1041,
+    "output_tokens": 741,
+    "total_tokens": 1782
+   },
+   "seconds": 19.0
+  },
+  {
+   "specId": "ft-test-v1-014",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 950,
+    "output_tokens": 827,
+    "total_tokens": 1777
+   },
+   "seconds": 21.1
+  },
+  {
+   "specId": "ft-test-v1-015",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 963,
+    "output_tokens": 666,
+    "total_tokens": 1629
+   },
+   "seconds": 17.0
+  },
+  {
+   "specId": "ft-test-v2-001",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 1341,
+    "total_tokens": 3032
+   },
+   "seconds": 34.0
+  },
+  {
+   "specId": "ft-test-v2-002",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1618,
+    "output_tokens": 1109,
+    "total_tokens": 2727
+   },
+   "seconds": 28.2
+  },
+  {
+   "specId": "ft-test-v2-003",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1728,
+    "output_tokens": 1487,
+    "total_tokens": 3215
+   },
+   "seconds": 37.8
+  },
+  {
+   "specId": "ft-test-v2-004",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1771,
+    "output_tokens": 1430,
+    "total_tokens": 3201
+   },
+   "seconds": 36.4
+  },
+  {
+   "specId": "ft-test-v2-005",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1689,
+    "output_tokens": 1294,
+    "total_tokens": 2983
+   },
+   "seconds": 33.1
+  },
+  {
+   "specId": "ft-test-v2-006",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1613,
+    "output_tokens": 1097,
+    "total_tokens": 2710
+   },
+   "seconds": 28.1
+  },
+  {
+   "specId": "ft-test-v2-007",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1728,
+    "output_tokens": 1475,
+    "total_tokens": 3203
+   },
+   "seconds": 37.5
+  },
+  {
+   "specId": "ft-test-v2-008",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1690,
+    "output_tokens": 1195,
+    "total_tokens": 2885
+   },
+   "seconds": 30.3
+  },
+  {
+   "specId": "ft-test-v2-009",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1679,
+    "output_tokens": 1249,
+    "total_tokens": 2928
+   },
+   "seconds": 31.7
+  },
+  {
+   "specId": "ft-test-v2-010",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1685,
+    "output_tokens": 1290,
+    "total_tokens": 2975
+   },
+   "seconds": 33.0
+  },
+  {
+   "specId": "ft-test-v2-011",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 1354,
+    "total_tokens": 3045
+   },
+   "seconds": 34.4
+  },
+  {
+   "specId": "ft-test-v2-012",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1720,
+    "output_tokens": 1293,
+    "total_tokens": 3013
+   },
+   "seconds": 32.9
+  },
+  {
+   "specId": "ft-test-v2-013",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1644,
+    "output_tokens": 1103,
+    "total_tokens": 2747
+   },
+   "seconds": 28.2
+  },
+  {
+   "specId": "ft-test-v2-014",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1614,
+    "output_tokens": 1089,
+    "total_tokens": 2703
+   },
+   "seconds": 27.7
+  },
+  {
+   "specId": "ft-test-v2-015",
+   "status": "failed",
+   "stopReason": "model_error",
+   "modelErrors": [
+    "MODEL_FORMAT: output is not JSON."
+   ],
+   "modelCalls": 1,
+   "attempts": [],
+   "usage": {
+    "input_tokens": 1695,
+    "output_tokens": 1176,
+    "total_tokens": 2871
+   },
+   "seconds": 29.8
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "args": {
+  "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "out": "/vol/checkpoints/agent2-7b",
+  "epochs": 3,
+  "lr": 0.0001,
+  "rank": 16,
+  "accumulate": 4,
+  "max_tokens": 8192,
+  "no_4bit": false,
+  "seed": 4011
+ },
+ "log": [
+  {
+   "epoch": 1,
+   "trainLoss": 0.0716,
+   "validLoss": 0.044,
+   "seconds": 186,
+   "peakGpuGB": 10.03
+  },
+  {
+   "epoch": 2,
+   "trainLoss": 0.0314,
+   "validLoss": 0.0392,
+   "seconds": 187,
+   "peakGpuGB": 10.03
+  },
+  {
+   "epoch": 3,
+   "trainLoss": 0.0262,
+   "validLoss": 0.0367,
+   "seconds": 187,
+   "peakGpuGB": 10.05
+  }
+ ],
+ "bestValidLoss": 0.0367
+}

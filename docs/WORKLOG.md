@@ -83,6 +83,15 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-02 · Xiangyi Zhu · Agent 2 微调：云端完整重跑，模型上传 HuggingFace
+
+- 分支 `feature/agent2-finetune`。基座 Qwen2.5-Coder-7B，QLoRA，109 条训练样例（老师模型写合约，验证器通过才收录），30 条测试规格不进训练。
+- 本地 RTX 5080（11-28）：微调后 26/30 通过验证，基座 0/30。云端 Modal L40S（12-02）同样数据重训重测：微调后 25/30（v1 15/15，v2 10/15），基座 0/30。
+- 基座去掉代码围栏再测仍是 0/30：28 条回复不是合法 JSON（直接输出 Solidity，或引号没转义）。
+- 失败都在 v2，修复 3 次每次同一个错误，修复环节对这个模型没用。
+- 模型公开在 https://huggingface.co/nickzhu52/agent2-escrow-qwen2.5-coder-7b-lora （云端那一版）；步骤、结果和失败分析见 [finetune/README.md](../finetune/README.md)。
+- 局限：训练和测试数据全是合成的。下一步用真实合同派生的规格补训练数据，并在 `data/cases` 冻结后跑团队实验。
+
 ### 2026-11-28 · Jiahao Zhang · 按上线标准整理，准备线上部署
 
 - 评估见 [LAUNCH_READINESS.md](LAUNCH_READINESS.md)：主流程可以上线给受邀的人用；必须补的五项已补（访问控制、按密钥分隔数据、每日调用上限、对外访问、容器重启卡锁）。
