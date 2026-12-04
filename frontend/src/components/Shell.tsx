@@ -43,7 +43,7 @@ export function Shell({
 }) {
   return (
     <div className="min-h-screen">
-      <header className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-7">
+      <header className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-4 px-6 py-7">
         <Link
           to="/"
           className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight"
@@ -63,7 +63,7 @@ export function Shell({
           </Link>
         </nav>
       </header>
-      <main className="mx-auto max-w-3xl px-6 pb-20">
+      <main className="mx-auto max-w-4xl px-6 pb-20">
         <div className="mb-8">
           {progress ? (
             <FlowSteps current={progress} complete={complete} />
@@ -73,7 +73,7 @@ export function Shell({
         </div>
         {children}
       </main>
-      <footer className="mx-auto max-w-3xl space-y-2 border-t border-border px-6 py-5 text-xs leading-relaxed text-muted-foreground">
+      <footer className="mx-auto max-w-4xl space-y-2 border-t border-border px-6 py-5 text-xs leading-relaxed text-muted-foreground">
         <p>
           Accord runs on a test network: amounts are test ETH and no real money moves. Contracts are
           written by AI and checked automatically; they have not had a professional security audit.
@@ -96,14 +96,17 @@ export function Row({
 }) {
   return (
     <div
-      className={`flex flex-col gap-2 border-b border-border py-4 ${stacked ? "" : "sm:flex-row sm:justify-between"}`}
+      className={`flex flex-col gap-2 border-b border-border py-4 ${stacked ? "" : "sm:flex-row sm:justify-between sm:gap-4"}`}
     >
-      <span className="shrink-0 text-sm text-muted-foreground">{label}</span>
+      {/* A long label wraps instead of pushing the value out of the card. */}
+      <span className={`min-w-0 text-sm text-muted-foreground ${stacked ? "" : "sm:flex-1"}`}>
+        {label}
+      </span>
       <span
         className={
           mono
-            ? `min-w-0 break-all text-sm font-mono ${stacked ? "" : "sm:max-w-[70%]"}`
-            : "break-words text-sm font-medium"
+            ? `min-w-0 break-all text-sm font-mono ${stacked ? "" : "sm:max-w-[60%] sm:shrink-0 sm:text-right"}`
+            : `min-w-0 break-words text-sm font-medium ${stacked ? "" : "sm:max-w-[55%] sm:text-right"}`
         }
       >
         {value}
