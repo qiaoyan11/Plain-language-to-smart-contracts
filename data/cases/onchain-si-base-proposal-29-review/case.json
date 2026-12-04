@@ -1,0 +1,46 @@
+{
+ "id": "onchain-si-base-proposal-29-review",
+ "split": "final",
+ "origin": {
+  "kind": "adapted",
+  "source": "smart-invoice-base",
+  "chain": "base",
+  "address": "0x4A9D054dd5936d78Bc72c9B666FBD5030051A3cb",
+  "url": "https://app.smartinvoice.xyz/invoice/base/0x4A9D054dd5936d78Bc72c9B666FBD5030051A3cb",
+  "adaptation": "Same milestones and amounts as the on-chain invoice, plus a 7-day review period and at most 2 change requests per milestone (one fixed rule for every adapted case, set before any run).",
+  "note": "Amounts are WETH, written here as ETH. Milestone titles are the titles shown for the invoice."
+ },
+ "agreement": "private:onchain-si-base-proposal-29-review.txt",
+ "currency": "ETH",
+ "gold": {
+  "name": "Proposal #29",
+  "milestones": [
+   {
+    "title": "Updates and Notifications for Milestones",
+    "amount": "3"
+   },
+   {
+    "title": "Onboard & Support H1",
+    "amount": "0.5"
+   },
+   {
+    "title": "Onboard & Support H2",
+    "amount": "0.5"
+   }
+  ],
+  "reviewPeriodDays": 7,
+  "changeRequestLimit": 2,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2026-03-03)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "3 payments in order: 3 ETH for Updates and Notifications for Milestones; 0.5 ETH for Onboard & Support H1; 0.5 ETH for Onboard & Support H2.",
+  "reviewPeriodSeconds": "After each delivery I have 7 days to approve it or ask for changes; with no answer the provider can claim the payment. At most 2 change requests per milestone.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name and milestone titles from the invoice page; review terms added by the adaptation rule"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "onchain-si-base-proposal-59-review",
+ "split": "final",
+ "origin": {
+  "kind": "adapted",
+  "source": "smart-invoice-base",
+  "chain": "base",
+  "address": "0x9B433E1c4A64CD888967c668a0d8e61560C607E3",
+  "url": "https://app.smartinvoice.xyz/invoice/base/0x9B433E1c4A64CD888967c668a0d8e61560C607E3",
+  "adaptation": "Same milestones and amounts as the on-chain invoice, plus a 7-day review period and at most 2 change requests per milestone (one fixed rule for every adapted case, set before any run).",
+  "note": "Amounts are WETH, written here as ETH. Milestone titles are the titles shown for the invoice. The first title says March 2023 on the invoice while the other months are in 2026; it is kept as written."
+ },
+ "agreement": "private:onchain-si-base-proposal-59-review.txt",
+ "currency": "ETH",
+ "gold": {
+  "name": "Proposal #59",
+  "milestones": [
+   {
+    "title": "Month 1 - March 2023",
+    "amount": "4.78"
+   },
+   {
+    "title": "Month 2 - April 2026",
+    "amount": "4.495"
+   },
+   {
+    "title": "Month 3 - May 2026",
+    "amount": "4.495"
+   },
+   {
+    "title": "Month 4 - June 2026",
+    "amount": "3.03"
+   }
+  ],
+  "reviewPeriodDays": 7,
+  "changeRequestLimit": 2,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2026-08-30)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "4 payments in order: 4.78 ETH for Month 1 - March 2023; 4.495 ETH for Month 2 - April 2026; 4.495 ETH for Month 3 - May 2026; 3.03 ETH for Month 4 - June 2026.",
+  "reviewPeriodSeconds": "After each delivery I have 7 days to approve it or ask for changes; with no answer the provider can claim the payment. At most 2 change requests per milestone.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name and milestone titles from the invoice page; review terms added by the adaptation rule"
+}

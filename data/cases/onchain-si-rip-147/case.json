@@ -1,0 +1,45 @@
+{
+ "id": "onchain-si-rip-147",
+ "split": "final",
+ "origin": {
+  "kind": "real",
+  "source": "smart-invoice-gnosis",
+  "chain": "gnosis",
+  "address": "0xDF45B728d6c3443132f2Ce9431994dCDed150C18",
+  "url": "https://app.smartinvoice.xyz/invoice/gnosis/0xDF45B728d6c3443132f2Ce9431994dCDed150C18",
+  "note": "Amounts are WETH, written here as ETH. Milestone titles are the generic titles shown for the invoice."
+ },
+ "agreement": "private:onchain-si-rip-147.txt",
+ "currency": "ETH",
+ "gold": {
+  "name": "RaidGuild RIP 147",
+  "milestones": [
+   {
+    "title": "Milestone 1",
+    "amount": "1"
+   },
+   {
+    "title": "Milestone 2",
+    "amount": "1"
+   },
+   {
+    "title": "Milestone 3",
+    "amount": "0.75"
+   }
+  ],
+  "reviewPeriodDays": null,
+  "changeRequestLimit": null,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2023-12-14)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "3 payments in order: 1 ETH for Milestone 1; 1 ETH for Milestone 2; 0.75 ETH for Milestone 3.",
+  "reviewPeriodSeconds": "There is no review period.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name from the invoice page"
+}

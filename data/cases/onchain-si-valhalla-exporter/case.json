@@ -1,0 +1,45 @@
+{
+ "id": "onchain-si-valhalla-exporter",
+ "split": "final",
+ "origin": {
+  "kind": "real",
+  "source": "smart-invoice-gnosis",
+  "chain": "gnosis",
+  "address": "0x6DFD1aB7A5C638C1489646e6702BA1c757eA4edf",
+  "url": "https://app.smartinvoice.xyz/invoice/gnosis/0x6DFD1aB7A5C638C1489646e6702BA1c757eA4edf",
+  "note": "Amounts are WXDAI, a stablecoin pegged 1:1 to the US dollar, written here as USD. Milestone titles are the generic titles shown for the invoice."
+ },
+ "agreement": "private:onchain-si-valhalla-exporter.txt",
+ "currency": "USD",
+ "gold": {
+  "name": "Add Valhalla Exporter to DungeonMaster Bot",
+  "milestones": [
+   {
+    "title": "Milestone 1",
+    "amount": "1000"
+   },
+   {
+    "title": "Milestone 2",
+    "amount": "1000"
+   },
+   {
+    "title": "Milestone 3",
+    "amount": "1000"
+   }
+  ],
+  "reviewPeriodDays": null,
+  "changeRequestLimit": null,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2025-04-18)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "3 payments in order: $1,000 for Milestone 1; $1,000 for Milestone 2; $1,000 for Milestone 3.",
+  "reviewPeriodSeconds": "There is no review period.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name from the invoice page"
+}
