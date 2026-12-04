@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { GenerationRun } from "@/api/types";
 import { progressText } from "@/lib/generationProgress";
 import { failureHelp } from "@/lib/generationFailure";
@@ -7,7 +7,16 @@ const labels = {
   staticAnalysis: "Static analysis",
   clauseTests: "Payment-rule tests",
 };
-/** "Started 2 minutes ago. " while a run is in progress; the page polls, so this stays current. */
+/** Re-render every 15 s while a run is in progress: a poll that returns the same run does not. */
+function useTick(active: boolean) {
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    const id = setInterval(() => setTick((n) => n + 1), 15000);
+    return () => clearInterval(id);
+  }, [active]);
+}
+/** "Started 2 minutes ago. " while a run is in progress; useTick keeps it current. */
 function elapsed(createdAt: string) {
   const seconds = Math.max(0, Math.round((Date.now() - new Date(createdAt).getTime()) / 1000));
   if (!Number.isFinite(seconds)) return "";
@@ -51,6 +60,7 @@ export function GenerationResultView({
   run: GenerationRun;
   currentVersion: number;
 }) {
+  useTick(run.status === "running");
   const obsolete = run.status === "obsolete" || run.specVersion !== currentVersion;
   const result = run.result,
     report = result?.validationReport;
