@@ -11,6 +11,13 @@ const live = process.argv.includes('--live')
   ? { AGENT1_MODE: 'live', AGENT2_MODE: 'live', AGENT3_MODE: 'live' } : {};
 // `npm run demo:sepolia`: the same app on Sepolia, the public test network (docs/SEPOLIA.md).
 const network = process.argv.includes('--sepolia') ? { ACCORD_CHAIN: 'sepolia' } : {};
+// Model servers named in .env (for example the fine-tuned models on Modal, docs/LOCAL_MODELS.md):
+// the backend reads AGENT2_MODEL from its own environment, so .env values are passed on to it.
+// A value already set in the shell wins.
+const { readEnvFile } = require('../backend/sepolia.cjs');
+const envFile = readEnvFile(join(root, '.env'));
+const models = Object.fromEntries(Object.entries(envFile)
+  .filter(([key, value]) => /^AGENT[123]_(BASE_URL|MODEL|API_KEY|TIMEOUT_SECONDS)$/.test(key) && value && !process.env[key]));
 
 function nodeVersion(executable) {
   const result = spawnSync(executable, ['-p', 'process.versions.node'], { encoding: 'utf8' });
@@ -66,10 +73,14 @@ if (!frontendNode) {
   process.exitCode = 1;
 } else {
   if (Object.keys(live).length) console.log('Agents 1–3 use the live model (model calls may cost money).');
+  for (const n of [1, 2, 3]) {
+    const url = process.env[`AGENT${n}_BASE_URL`] || models[`AGENT${n}_BASE_URL`];
+    if (url && Object.keys(live).length) console.log(`Agent ${n} uses ${process.env[`AGENT${n}_MODEL`] || models[`AGENT${n}_MODEL`]} at ${new URL(url).host}.`);
+  }
   if (network.ACCORD_CHAIN) console.log('Contracts go to Sepolia with the two test wallets in .env (npm run sepolia -- status).');
   console.log(`Open http://127.0.0.1:${webPort}/`);
   start({ name: 'local API', node: process.execPath, args: ['backend/server.cjs'], cwd: root,
-    env: { LOCAL_API_PORT: apiPort, ...live, ...network } });
+    env: { LOCAL_API_PORT: apiPort, ...models, ...live, ...network } });
   start({ name: 'web interface', node: frontendNode,
     args: ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', webPort, '--strictPort'],
     cwd: join(root, 'frontend'), env: { LOCAL_API_TARGET: `http://127.0.0.1:${apiPort}` } });

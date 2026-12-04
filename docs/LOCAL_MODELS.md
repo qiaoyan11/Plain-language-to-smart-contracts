@@ -37,6 +37,12 @@ with MLX; Agent 3 keeps the hosted model.
    then the app. A model that is missing keeps the hosted model. Agent 1 waits up to 5 minutes and
    Agent 2 up to 15 minutes for a reply (`AGENT1_TIMEOUT_SECONDS`, `AGENT2_TIMEOUT_SECONDS`).
 
+## The app on this computer, models on Modal (nothing to download)
+
+Deploy the models on Modal (next section), then put the same four variables per agent in `.env`
+(`AGENTn_BASE_URL`, `AGENTn_MODEL`, `AGENTn_API_KEY`, `AGENTn_TIMEOUT_SECONDS`) and run
+`npm run demo:live`. It passes those values to the backend and prints which model each agent uses.
+
 ## The hosted app (Railway) on the fine-tuned models
 
 Railway has no GPU, so the two models are served on Modal (`finetune/modal_deploy.py`: deploy,

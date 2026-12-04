@@ -10,8 +10,9 @@ Once, by the owner of the Modal account:
 Deploy (prints two URLs and keeps running after the terminal closes):
     AGENT1_REPO=Agentic-AI-Group-8/<agent1 bf16 repo> AGENT2_REPO=Agentic-AI-Group-8/<agent2 repo> \\
         modal deploy finetune/modal_deploy.py
-In Railway, set for each agent: AGENTn_BASE_URL=<URL>/v1, AGENTn_MODEL=accord-agent1 or
-accord-agent2, AGENTn_API_KEY=$KEY, AGENT1_TIMEOUT_SECONDS=300, AGENT2_TIMEOUT_SECONDS=600.
+In Railway, and in .env for the app on your own computer (npm run demo:live), set for each agent:
+AGENTn_BASE_URL=<URL>/v1, AGENTn_MODEL=accord-agent1 or accord-agent2, AGENTn_API_KEY=$KEY,
+AGENT1_TIMEOUT_SECONDS=300, AGENT2_TIMEOUT_SECONDS=600.
 Stop everything after grading (no further cost):
     modal app stop accord-models && modal volume delete accord-models
 and remove the AGENTn_* variables from Railway, so the app returns to the hosted models.
