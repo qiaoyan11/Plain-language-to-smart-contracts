@@ -24,16 +24,20 @@ function elapsed(createdAt: string) {
   const minutes = Math.floor(seconds / 60);
   return `Started ${minutes} minute${minutes === 1 ? "" : "s"} ago. `;
 }
-/** "24/24" from the clause-test report, when the validator states it. */
+/** "36/36" from the clause-test report: every suite it states, such as clause-v2 and review-v1, added up. */
 function clauseSummary(
   report: NonNullable<NonNullable<GenerationRun["result"]>["validationReport"]>,
 ) {
   const clauses = report.checks.find((check) => check.name === "clauseTests");
+  let passed = 0,
+    total = 0;
   for (const finding of clauses?.findings ?? []) {
-    const match = /(\d+)\/(\d+)/.exec(finding.message);
-    if (match) return `${match[1]}/${match[2]}`;
+    for (const match of finding.message.matchAll(/(\d+)\/(\d+)/g)) {
+      passed += Number(match[1]);
+      total += Number(match[2]);
+    }
   }
-  return null;
+  return total ? `${passed}/${total}` : null;
 }
 /** Passed checks stay one click away; failures stay open so the reason is visible. */
 function Technical({

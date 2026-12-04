@@ -95,6 +95,14 @@ class RulesTest(unittest.TestCase):
             p['message'] = message
             self.assertEqual(self.run_rules('acceptMilestone', p)['status'], 'readyForConfirmation')
 
+    def test_a_query_on_a_review_contract_shows_the_review_and_change_requests(self):
+        p = state(True)
+        p['snapshot']['review'] = {'periodSeconds': 7 * 86400, 'chainTime': 1_000_000, 'changeRequestLimit': 2}
+        p['snapshot']['milestones'][0].update(deliveredAt=999_000, changeRequests=1)
+        summary = self.run_rules('query', p)['summary']
+        self.assertIn('delivered, in review until', summary)
+        self.assertIn('1 of 2 change requests used', summary)
+
     def test_a_deposit_is_always_the_whole_amount(self):
         self.assertIn('whole amount in one deposit', self.run_rules('deposit', state())['summary'])
 

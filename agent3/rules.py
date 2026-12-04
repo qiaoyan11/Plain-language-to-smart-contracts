@@ -211,7 +211,7 @@ def decide(parsed, payload):
     funded = snap['funded']
     if kind == 'query':
         items = '; '.join(_t(lang, 'query_item', id=m['id'], title=m['title'], eth=format_eth(m['amountWei']),
-                             state=_t(lang, 'paid' if m['paid'] else 'unpaid')) for m in milestones)
+                             state=_milestone_state(m, snap.get('review'), lang)) for m in milestones)
         summary = _t(lang, 'query', balance=format_eth(snap['escrowBalanceWei']),
                      funded=_t(lang, 'yes' if funded else 'no'), items=items,
                      next=_t(lang, 'query_next') if any(not m['paid'] for m in milestones) else '')
@@ -264,6 +264,20 @@ def decide(parsed, payload):
     summary = _t(lang, 'accept', id=mid, title=target['title'], eth=format_eth(target['amountWei']),
                  wallet=wallet[:6] + '…' + wallet[-4:], more=more)
     return _ready(payload, 'acceptMilestone', mid, summary)
+
+
+def _milestone_state(m, review, lang):
+    """"paid" or "unpaid"; with a review period, also the review and the change requests used."""
+    state = _t(lang, 'paid' if m['paid'] else 'unpaid')
+    if not review or m['paid']:
+        return state
+    if m.get('deliveredAt'):
+        ends = m['deliveredAt'] + review['periodSeconds']
+        state += (f', delivered, in review until {_when(ends)}' if review['chainTime'] < ends
+                  else ', delivered, review ended (the provider can claim it)')
+    if review.get('changeRequestLimit'):
+        state += f", {m.get('changeRequests', 0)} of {review['changeRequestLimit']} change requests used"
+    return state
 
 
 def _when(seconds):
