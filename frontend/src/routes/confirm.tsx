@@ -5,6 +5,7 @@ import { Shell } from "@/components/Shell";
 import { DraftSummary, DraftSource, draftReady } from "@/components/DraftSummary";
 import { PaymentRules, ScopeAcknowledgement } from "@/components/AgreementNotes";
 import { ReviewPeriodOption } from "@/components/ReviewPeriodOption";
+import { WalletStep } from "@/components/WalletStep";
 import { singleRate } from "@/lib/money";
 import { markAutoDeploy } from "@/lib/autoDeploy";
 import { useActiveDraft } from "@/hooks/use-active-draft";
@@ -21,6 +22,7 @@ export function ConfirmPage() {
   const { id, query, session } = useActiveDraft();
   const [busy, setBusy] = useState(false);
   const [ackRevision, setAckRevision] = useState<number | null>(null);
+  const [walletsOk, setWalletsOk] = useState(false);
   const [error, setError] = useState("");
   const active = useRef(false);
   const ready = draftReady(session) && !query.isFetching && !query.isError;
@@ -30,6 +32,7 @@ export function ConfirmPage() {
       !session ||
       !ready ||
       ackRevision !== session.revision ||
+      !walletsOk ||
       session.confirmedProjectId
     )
       return;
@@ -92,6 +95,14 @@ export function ConfirmPage() {
                   }}
                 />
               )}
+              {ready && session.result?.draftSpec?.clientWallet && session.result.draftSpec.developerWallet && (
+                <WalletStep
+                  client={session.result.draftSpec.clientWallet}
+                  provider={session.result.draftSpec.developerWallet}
+                  disabled={busy}
+                  onReady={setWalletsOk}
+                />
+              )}
               <ScopeAcknowledgement
                 notEnforced={Boolean(session.settledTerms?.length)}
                 review={Boolean(ready && session.result?.draftSpec?.reviewPeriodSeconds)}
@@ -100,7 +111,7 @@ export function ConfirmPage() {
               />
               <Button
                 className="mt-5"
-                disabled={busy || !ready || ackRevision !== session.revision}
+                disabled={busy || !ready || !walletsOk || ackRevision !== session.revision}
                 onClick={() => void confirm()}
               >
                 {busy ? "Confirming…" : "Confirm agreement"}

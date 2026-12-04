@@ -94,6 +94,12 @@ function type(text: string) {
     target: { value: text },
   });
 }
+// The review page asks for both wallets; Tab in an empty field fills the suggested test wallet.
+function fillWallets() {
+  for (const label of [/Client wallet/, /Provider wallet/])
+    fireEvent.keyDown(screen.getByLabelText(label), { key: "Tab" });
+}
+
 async function openReady() {
   api.setActiveDraftId(ready.id);
   vi.mocked(api.getDraft).mockResolvedValue(ready);
@@ -456,6 +462,7 @@ describe("explicit agreement confirmation", () => {
     const button = screen.getByRole("button", { name: "Confirm agreement" });
     expect(button).toBeDisabled();
     expect(api.confirmDraft).not.toHaveBeenCalled();
+    fillWallets();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(button);
     fireEvent.click(button);
@@ -470,6 +477,7 @@ describe("explicit agreement confirmation", () => {
   it("starts generating the contract as soon as the agreement is confirmed", async () => {
     await openReady();
     await screen.findByText("Payment summary");
+    fillWallets();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "Confirm agreement" }));
     await waitFor(() =>
@@ -484,6 +492,7 @@ describe("explicit agreement confirmation", () => {
     });
     await openReady();
     await screen.findByText("Payment summary");
+    fillWallets();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "Confirm agreement" }));
     await waitFor(() => expect(navigate).toHaveBeenCalled());
@@ -493,6 +502,7 @@ describe("explicit agreement confirmation", () => {
     vi.mocked(api.startGeneration).mockRejectedValue(new Error("busy"));
     await openReady();
     await screen.findByText("Payment summary");
+    fillWallets();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "Confirm agreement" }));
     await waitFor(() =>
@@ -504,6 +514,7 @@ describe("explicit agreement confirmation", () => {
     await screen.findByText("Payment summary");
     vi.mocked(api.confirmDraft).mockRejectedValue(new Error("Connection lost"));
     vi.mocked(api.getDraft).mockResolvedValue({ ...ready, confirmedProjectId: project.id });
+    fillWallets();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "Confirm agreement" }));
     await waitFor(() =>
@@ -563,6 +574,7 @@ describe("explicit agreement confirmation", () => {
     await screen.findByText("Payment summary");
     vi.mocked(api.confirmDraft).mockRejectedValueOnce(new Error("Agreement changed"));
     vi.mocked(api.getDraft).mockResolvedValue({ ...ready, revision: 2 });
+    fillWallets();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "Confirm agreement" }));
     await screen.findByRole("alert");
