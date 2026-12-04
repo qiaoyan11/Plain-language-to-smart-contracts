@@ -39,8 +39,10 @@ def start_vllm(name):
         snapshot_download(repo, local_dir=path)
         volume.commit()
     # --enforce-eager skips CUDA graph capture: a faster cold start for a few requests an hour.
+    # 32,768 tokens (both models' native length) leaves room for a 20,000-character contract plus a few
+    # turns of conversation (Agent 1) or a repair prompt with the previous source (Agent 2); both fit an L4.
     subprocess.Popen(['vllm', 'serve', path, '--served-model-name', name, '--host', '0.0.0.0', '--port', '8000',
-                      '--max-model-len', '16384', '--enforce-eager', '--api-key', os.environ['API_KEY']])
+                      '--max-model-len', '32768', '--enforce-eager', '--api-key', os.environ['API_KEY']])
 
 
 def options(agent):
