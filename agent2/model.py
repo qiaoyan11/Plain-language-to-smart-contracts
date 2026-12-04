@@ -61,6 +61,9 @@ def model_allowed(model):
 # tokens in one call, so 8192 cut realistic agreements off before any source was returned; a v2
 # review-period contract then used 14.9k reasoning tokens and was cut off at 16384.
 MAX_OUTPUT_TOKENS = 32768
+# A model server of our own (vLLM on Modal, mlx_lm) has no reasoning tokens, and refuses a request
+# whose prompt plus reply limit exceeds its context length (16384 on Modal): a contract is 1-3k tokens.
+LOCAL_MAX_OUTPUT_TOKENS = 8192
 # Statuses that mean the request was not served; seconds to wait before each new request.
 RETRY_STATUS = {429, 500, 502, 503, 504}
 RETRY_DELAYS = (2, 6)
@@ -90,7 +93,8 @@ def call_model(system, user, model):
     if server:
         url = server['endpoint'] + '/chat/completions'
         key = server['key']
-        body = chat_request(model, system, user, 'solidity_source', OUTPUT_SCHEMA, MAX_OUTPUT_TOKENS)
+        limit = int(os.getenv('AGENT2_MAX_TOKENS') or LOCAL_MAX_OUTPUT_TOKENS)
+        body = chat_request(model, system, user, 'solidity_source', OUTPUT_SCHEMA, limit)
     else:
         url = 'https://api.openai.com/v1/responses'
         key = os.getenv('OPENAI_API_KEY', '').strip()
@@ -115,6 +119,11 @@ def call_model(system, user, model):
                         if response.status_code != 200:
                             delay = (retry_delay(response, default_delay)
                                      if response.status_code in RETRY_STATUS and default_delay is not None else None)
+                            if delay is None and server:
+                                # Our own model server: its reason (for example a length limit) says what to fix.
+                                reason = ' '.join(response.read()[:300].decode('utf-8', 'replace').split())
+                                raise ModelError(f'MODEL_HTTP_{response.status_code}: the model server at '
+                                                 f'{server["host"]} refused the request: {reason}')
                             if delay is None:
                                 raise ModelError(f'MODEL_HTTP_{response.status_code}: check API credentials, quota, '
                                                  f'and model access ({requests} request{"s" if requests > 1 else ""}).')
@@ -145,7 +154,8 @@ def call_model(system, user, model):
                 'requestedModel': model, 'returnedModel': data.get('model'),
                 'responseId': data.get('id'), 'usage': data.get('usage'),
                 'elapsedSeconds': round(time.monotonic() - start, 3),
-                'reasoningEffort': None if server else 'medium', 'maxOutputTokens': MAX_OUTPUT_TOKENS, 'apiCalls': requests}
+                'reasoningEffort': None if server else 'medium', 'maxOutputTokens': body.get('max_tokens', MAX_OUTPUT_TOKENS),
+                'apiCalls': requests}
     try:
         source = read_output(data)
     except ModelError as error:

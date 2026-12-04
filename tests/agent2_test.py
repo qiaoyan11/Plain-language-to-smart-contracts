@@ -372,6 +372,21 @@ class LocalModelServerTests(unittest.TestCase):
         self.assertEqual(result['metadata']['provider'], 'openai-compatible:127.0.0.1')
         self.assertEqual(result['metadata']['returnedModel'], 'escrow-coder-ft')
 
+    def test_local_request_fits_a_16k_context_and_a_refusal_names_the_servers_reason(self):
+        seen = []
+        def handler(request):
+            seen.append(json.loads(request.content))
+            return httpx.Response(200, json=self.completion(json.dumps({'source': GOOD_SOURCE})))
+        result = self.call(handler)
+        # vLLM refuses prompt + max_tokens beyond its context length (16384 on Modal) with HTTP 400.
+        self.assertEqual(seen[0]['max_tokens'], 8192)
+        self.assertEqual(result['metadata']['maxOutputTokens'], 8192)
+        refusal = {'object': 'error', 'message': "This model's maximum context length is 16384 tokens."}
+        with self.assertRaises(ModelError) as caught:
+            self.call(lambda request: httpx.Response(400, json=refusal))
+        self.assertIn('MODEL_HTTP_400: the model server at 127.0.0.1 refused the request', str(caught.exception))
+        self.assertIn('maximum context length is 16384', str(caught.exception))
+
     def test_hosted_request_leaves_room_for_reasoning_and_a_multi_milestone_contract(self):
         seen = []
         def handler(request):
