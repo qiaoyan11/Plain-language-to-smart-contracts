@@ -23,6 +23,7 @@ export function ConfirmPage() {
   const [busy, setBusy] = useState(false);
   const [ackRevision, setAckRevision] = useState<number | null>(null);
   const [walletsOk, setWalletsOk] = useState(false);
+  const [walletsMissing, setWalletsMissing] = useState(false);
   const [error, setError] = useState("");
   const active = useRef(false);
   const ready = draftReady(session) && !query.isFetching && !query.isError;
@@ -95,14 +96,17 @@ export function ConfirmPage() {
                   }}
                 />
               )}
-              {ready && session.result?.draftSpec?.clientWallet && session.result.draftSpec.developerWallet && (
-                <WalletStep
-                  client={session.result.draftSpec.clientWallet}
-                  provider={session.result.draftSpec.developerWallet}
-                  disabled={busy}
-                  onReady={setWalletsOk}
-                />
-              )}
+              {ready &&
+                session.result?.draftSpec?.clientWallet &&
+                session.result.draftSpec.developerWallet && (
+                  <WalletStep
+                    client={session.result.draftSpec.clientWallet}
+                    provider={session.result.draftSpec.developerWallet}
+                    disabled={busy}
+                    showMissing={walletsMissing}
+                    onReady={setWalletsOk}
+                  />
+                )}
               <ScopeAcknowledgement
                 notEnforced={Boolean(session.settledTerms?.length)}
                 review={Boolean(ready && session.result?.draftSpec?.reviewPeriodSeconds)}
@@ -111,8 +115,18 @@ export function ConfirmPage() {
               />
               <Button
                 className="mt-5"
-                disabled={busy || !ready || !walletsOk || ackRevision !== session.revision}
-                onClick={() => void confirm()}
+                disabled={busy || !ready || ackRevision !== session.revision}
+                onClick={() => {
+                  // A missing wallet is shown on the fields, not by a silently disabled button.
+                  if (!walletsOk) {
+                    setWalletsMissing(true);
+                    document
+                      .getElementById("wallets-heading")
+                      ?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+                    return;
+                  }
+                  void confirm();
+                }}
               >
                 {busy ? "Confirming…" : "Confirm agreement"}
               </Button>

@@ -13,7 +13,7 @@ describe("wallet step before confirming", () => {
     const client = screen.getByLabelText(/Client wallet/) as HTMLInputElement;
     const provider = screen.getByLabelText(/Provider wallet/) as HTMLInputElement;
     expect(client.value).toBe("");
-    expect(client.placeholder).toBe(CLIENT);
+    expect(client.placeholder).toBe(`e.g. ${CLIENT}`);
     expect(onReady).toHaveBeenLastCalledWith(false);
     fireEvent.keyDown(client, { key: "Tab" });
     expect(client.value).toBe(CLIENT);
@@ -36,5 +36,21 @@ describe("wallet step before confirming", () => {
     expect(screen.queryByText(/can only sign/)).toBeNull();
     fireEvent.keyDown(screen.getByLabelText(/Provider wallet/), { key: "Tab" });
     expect(onReady).toHaveBeenLastCalledWith(true);
+  });
+  it("marks empty fields red with a prompt after a confirm attempt, and puts the cursor in the first", () => {
+    const onReady = vi.fn();
+    const { rerender } = render(
+      <WalletStep client={CLIENT} provider={PROVIDER} onReady={onReady} />,
+    );
+    expect(screen.queryByText(/Enter the client wallet address/)).toBeNull();
+    rerender(<WalletStep client={CLIENT} provider={PROVIDER} showMissing onReady={onReady} />);
+    const client = screen.getByLabelText(/Client wallet/);
+    expect(client).toHaveAttribute("aria-invalid", "true");
+    expect(client).toHaveFocus();
+    expect(screen.getByText(/Enter the client wallet address\. Press Tab/)).toBeVisible();
+    expect(screen.getByText(/Enter the provider wallet address/)).toBeVisible();
+    fireEvent.keyDown(client, { key: "Tab" });
+    expect(screen.queryByText(/Enter the client wallet address/)).toBeNull();
+    expect(screen.getByLabelText(/Client wallet/)).toHaveAttribute("aria-invalid", "false");
   });
 });

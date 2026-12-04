@@ -474,6 +474,18 @@ describe("explicit agreement confirmation", () => {
       expect(navigate).toHaveBeenCalledWith({ to: "/projects/$id", params: { id: project.id } }),
     );
   });
+  it("asks for the wallets on the fields when confirm is pressed without them", async () => {
+    await openReady();
+    await screen.findByText("Payment summary");
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm agreement" }));
+    expect(await screen.findByText(/Enter the client wallet address/)).toBeVisible();
+    expect(screen.getByLabelText(/Client wallet/)).toHaveAttribute("aria-invalid", "true");
+    expect(api.confirmDraft).not.toHaveBeenCalled();
+    fillWallets();
+    fireEvent.click(screen.getByRole("button", { name: "Confirm agreement" }));
+    await waitFor(() => expect(api.confirmDraft).toHaveBeenCalledTimes(1));
+  });
   it("starts generating the contract as soon as the agreement is confirmed", async () => {
     await openReady();
     await screen.findByText("Payment summary");
