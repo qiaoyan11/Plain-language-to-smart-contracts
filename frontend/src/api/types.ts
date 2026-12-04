@@ -226,6 +226,8 @@ export interface GenerateInput {
 
 export interface GenerateResult {
   status: "generated" | "validated" | "failed" | "toolError";
+  /** Why a toolError run stopped: the model server's or a check tool's own reason. */
+  failure?: { code: string; message: string } | null;
   sourceBundle: SourceBundle | null;
   validationReport: ValidationReport | null;
   attempts: Array<{

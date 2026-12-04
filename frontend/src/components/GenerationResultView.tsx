@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { GenerationRun } from "@/api/types";
 import { progressText } from "@/lib/generationProgress";
+import { failureHelp } from "@/lib/generationFailure";
 const labels = {
   compilation: "Compilation",
   staticAnalysis: "Static analysis",
@@ -76,7 +77,7 @@ export function GenerationResultView({
           : noContract
             ? "The AI model did not return a contract"
             : result?.status === "toolError"
-              ? "A tool could not finish"
+              ? "Contract generation stopped"
               : "Contract checks did not pass";
   return (
     <section aria-live="polite" className="mt-8 border-t border-border pt-7">
@@ -99,6 +100,21 @@ export function GenerationResultView({
         </p>
       )}
       {run.error && <p className="mt-3 text-sm text-destructive">{run.error.message}</p>}
+      {!obsolete && run.status === "completed" && result?.status === "toolError" && (
+        <>
+          <p role="alert" className="mt-3 text-sm leading-relaxed">
+            {failureHelp(result.failure?.code)}
+          </p>
+          {result.failure && (
+            <details className="mt-3">
+              <summary>Technical details</summary>
+              <p className="mt-2 whitespace-pre-wrap break-words text-xs text-muted-foreground">
+                {result.failure.message}
+              </p>
+            </details>
+          )}
+        </>
+      )}
       {noContract && (
         <p className="mt-3 text-sm leading-relaxed">
           The model's reply ended before it contained a complete contract, so no checks ran and

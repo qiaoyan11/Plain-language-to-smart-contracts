@@ -85,6 +85,52 @@ def retry_delay(response, default):
     return min(max(after, 0), MAX_RETRY_AFTER)
 
 
+def context_length(client, server, headers):
+    """The context length a vLLM server reports for its model (GET /models), or None when it does not say."""
+    try:
+        # A short wait: a server that does not answer this (or is still starting) gets the default limit.
+        response = client.get(server['endpoint'] + '/models', headers=headers, timeout=httpx.Timeout(15, connect=5))
+        if response.status_code == 200:
+            for item in response.json().get('data') or []:
+                if item.get('id') == server['model'] and isinstance(item.get('max_model_len'), int):
+                    return item['max_model_len']
+    except (httpx.HTTPError, ValueError, AttributeError):
+        pass
+    return None
+
+
+def reply_limit(client, server, headers, system, user):
+    """Reply tokens to ask our own server for: AGENT2_MAX_TOKENS or 8,192, and never more than the room the
+    server's context leaves after the prompt (vLLM refuses prompt + max_tokens beyond it with HTTP 400)."""
+    limit = int(os.getenv('AGENT2_MAX_TOKENS') or LOCAL_MAX_OUTPUT_TOKENS)
+    window = context_length(client, server, headers)
+    if window:
+        prompt = (len(system) + len(user)) // 3 + 64  # about 4 characters a token; a third is on the safe side
+        limit = min(limit, window - prompt)
+        if limit < 1024:
+            raise ModelError(f'MODEL_CONFIG: the model server\'s context ({window} tokens) leaves no room for a '
+                             f'contract after a prompt of about {prompt} tokens; serve the model with a longer context.')
+    return limit
+
+
+def follow_pending(client, url, location, headers, deadline):
+    """Modal answers 303 when a reply takes longer than 150 seconds (a model starting after a pause); its
+    Location waits for the same call's result. Only the same host is followed, until the deadline."""
+    base = httpx.URL(url)
+    while True:
+        target = base.join(location or '')
+        if not location or target.host != base.host:
+            raise ModelError('MODEL_HTTP_303: the model server redirected the request elsewhere.')
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ModelError('MODEL_STARTING: the model server was still starting when the wait ran out; '
+                             'try again in a minute.')
+        response = client.get(target, headers=headers, timeout=httpx.Timeout(remaining, connect=15))
+        if response.status_code != 303:
+            return response
+        location, base = response.headers.get('location'), target
+
+
 def call_model(system, user, model):
     server = local_server()
     if not model_allowed(model):
@@ -93,8 +139,7 @@ def call_model(system, user, model):
     if server:
         url = server['endpoint'] + '/chat/completions'
         key = server['key']
-        limit = int(os.getenv('AGENT2_MAX_TOKENS') or LOCAL_MAX_OUTPUT_TOKENS)
-        body = chat_request(model, system, user, 'solidity_source', OUTPUT_SCHEMA, limit)
+        body = chat_request(model, system, user, 'solidity_source', OUTPUT_SCHEMA, LOCAL_MAX_OUTPUT_TOKENS)
     else:
         url = 'https://api.openai.com/v1/responses'
         key = os.getenv('OPENAI_API_KEY', '').strip()
@@ -112,10 +157,15 @@ def call_model(system, user, model):
         wait = float(os.getenv('AGENT2_TIMEOUT_SECONDS') or 300)
         with httpx.Client(timeout=httpx.Timeout(wait, connect=15), follow_redirects=False,
                           trust_env=not (server and server['loopback'])) as client:
+            if server:
+                body['max_tokens'] = reply_limit(client, server, headers, system, user)
             for default_delay in (*RETRY_DELAYS, None):
                 requests += 1
                 try:
                     with client.stream('POST', url, headers=headers, json=body) as response:
+                        if response.status_code == 303 and server:
+                            response = follow_pending(client, url, response.headers.get('location'), headers,
+                                                      start + wait)
                         if response.status_code != 200:
                             delay = (retry_delay(response, default_delay)
                                      if response.status_code in RETRY_STATUS and default_delay is not None else None)

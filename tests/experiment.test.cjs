@@ -16,6 +16,8 @@ let server, calls = [];
 
 test.before(async () => {
   server = http.createServer((req, res) => {
+    // Agent 2 first asks an OpenAI-compatible server for its models (and context length).
+    if (req.method === 'GET') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end('{"data":[]}'); }
     let body = '';
     req.on('data', chunk => { body += chunk; });
     req.on('end', () => {

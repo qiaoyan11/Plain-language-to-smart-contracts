@@ -10,7 +10,7 @@
     "demo:live": "node scripts/web-demo.cjs --live",
     "demo:sepolia": "node scripts/web-demo.cjs --live --sepolia",
     "backend": "node backend/server.cjs",
-    "test:api": "node --test tests/api.test.cjs tests/generation-api.test.cjs tests/operations-api.test.cjs tests/drafting-api.test.cjs tests/project-list-api.test.cjs tests/hosted.test.cjs tests/warm-models.test.cjs",
+    "test:api": "node --test tests/api.test.cjs tests/generation-api.test.cjs tests/operations-api.test.cjs tests/drafting-api.test.cjs tests/project-list-api.test.cjs tests/hosted.test.cjs tests/warm-models.test.cjs tests/assistant-failure.test.cjs",
     "serve": "node scripts/serve.cjs",
     "sepolia": "node scripts/sepolia.cjs",
     "test:sepolia": "node --test tests/sepolia.test.cjs tests/sepolia-server.test.cjs",

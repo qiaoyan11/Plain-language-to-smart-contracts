@@ -168,6 +168,23 @@ function conversationTurn(previous, result, revision, previousTurn, demoWallets 
   return { revision, reply: lines.join('\n'), question };
 }
 
+// What the person sees when Agent 1 could not answer: what happened in plain words, what to do, and
+// the model server's own reason when there is one. The draft itself never changes on a failure.
+function assistantFailure(error) {
+  const text = String(error?.message ?? error ?? '');
+  const detail = (/Agent 1 model[^\n]*/.exec(text)?.[0] ?? '').slice(0, 300);
+  const unchanged = 'Your previous draft is unchanged and cannot be confirmed until this message is resolved.';
+  let what;
+  if (/PYTHON_TIMEOUT|still starting|timed out|Timeout|HTTP 30[3-8]/i.test(text))
+    what = 'The AI model did not answer in time. After a pause it can take a minute or two to start. Wait a minute, then retry this message.';
+  else if (/HTTP (429|5\d\d)/.test(text))
+    what = 'The AI model service is busy or unavailable. Wait a minute, then retry this message.';
+  else if (/HTTP 4\d\d/.test(text))
+    what = 'The AI model refused the request, so retrying will not help. Whoever runs this app needs to check its model settings.';
+  else what = 'The agreement assistant could not finish. Retry this message.';
+  return `${what} ${unchanged}${detail ? ` Details: ${detail}` : ''}`;
+}
+
 // In the local demo only the built-in test accounts can sign, so a first-time user is never asked
 // for wallet addresses: empty wallet fields take those accounts.
 function applyDemoWallets(result, demoWallets) {
@@ -271,8 +288,8 @@ function createDrafting({ runner = runPython, enabled = process.env.AGENT1_MODE 
       s.updatedAt = new Date().toISOString();
       s.keys.set(body.requestKey, { message: body.message, revision: body.expectedRevision });
       s.pendingMessage = null;
-    } catch {
-      s.lastError = 'The agreement assistant could not finish. Your previous draft is unchanged and cannot be confirmed until this message is resolved. Retry this message.';
+    } catch (error) {
+      s.lastError = assistantFailure(error);
       fail(502, s.lastError);
     } finally { s.busy = false; onChange(); }
     return snapshot(s);
@@ -317,4 +334,4 @@ function createDrafting({ runner = runPython, enabled = process.env.AGENT1_MODE 
   }
   return { enabled, create, get, ownerOf, list, message, confirmationCandidate, markConfirmed, discard, exportState };
 }
-module.exports = { createDrafting };
+module.exports = { assistantFailure, createDrafting };

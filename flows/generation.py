@@ -1,5 +1,6 @@
 """Bounded generation/validation/repair graph. Only trusted tools issue reports."""
 import copy
+import re
 import hashlib
 import time
 from typing import TypedDict
@@ -227,7 +228,14 @@ def run_generation(request, *, model_call=call_model, compiler=compile_bundle, v
     with tracing_context(enabled=False):
         state = build_graph(model_call, compiler, validator, initial_bundle, on_record).invoke(
             {'request': copy.deepcopy(request)}, {'recursion_limit': 8 + 6 * MAX_REPAIRS})
-    response = envelope(request, state['result'])
+    result = state['result']
+    if result['status'] == 'toolError':
+        # Say why the run stopped, so the page can tell the person what happened and what to do.
+        reason = state['error'] or next((c['error'] for c in reversed(state['modelCalls']) if c['error']), None)
+        reason = str(reason or 'TOOL_ERROR: a step stopped before it finished.')
+        code = re.match(r'[A-Z][A-Z0-9_]*', reason)
+        result = {**result, 'failure': {'code': code.group(0)[:64] if code else 'TOOL_ERROR', 'message': reason[:600]}}
+    response = envelope(request, result)
     validate_response(request, response)
     calls = state['modelCalls']
     usage = {key: sum((c['metadata'].get('usage') or {}).get(key, 0) or 0 for c in calls)

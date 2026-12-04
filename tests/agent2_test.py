@@ -63,11 +63,18 @@ class Agent2Tests(unittest.TestCase):
         run=run_generation(self.request,model_call=unavailable)
         self.assertEqual(run['response']['result']['status'],'toolError')
         self.assertIsNone(run['compilation'])
+        # The page shows why the run stopped, from the response the backend keeps.
+        self.assertEqual(run['response']['result']['failure'],{'code':'MODEL_NETWORK','message':'MODEL_NETWORK'})
+        def refused(*args):raise ModelError('MODEL_HTTP_400: the model server at x refused the request: too long')
+        failure=run_generation(self.request,model_call=refused)['response']['result']['failure']
+        self.assertEqual(failure['code'],'MODEL_HTTP_400')
+        self.assertIn('too long',failure['message'])
 
     def test_compiler_tool_error_cannot_pass(self):
         run=run_generation(self.request,model_call=lambda *args:reply(GOOD_SOURCE),
                            compiler=lambda *args:{'status':'toolError','artifact':None})
         self.assertEqual(run['response']['result']['status'],'toolError')
+        self.assertTrue(run['response']['result']['failure']['message'])
 
     def test_prompt_contains_rules_and_interface_not_reference_implementation(self):
         system,user=build_messages(self.request['payload']['spec'])
@@ -351,8 +358,15 @@ class LocalModelServerTests(unittest.TestCase):
         return {'id': 'local-1', 'model': 'escrow-coder-ft', 'usage': {'prompt_tokens': 5},
                 'choices': [{'finish_reason': finish, 'message': {'role': 'assistant', 'content': content}}]}
 
-    def call(self, handler, model='escrow-coder-ft', env=None):
-        client = httpx.Client(transport=httpx.MockTransport(handler))
+    def call(self, handler, model='escrow-coder-ft', env=None, context=16384):
+        def route(request):
+            # Our own server is asked for its context length first (GET /models, as vLLM answers it).
+            if request.method == 'GET' and request.url.path.endswith('/models'):
+                if context is None:  # a server that never answers this question
+                    raise httpx.ReadTimeout('no answer', request=request)
+                return httpx.Response(200, json={'data': [{'id': 'escrow-coder-ft', 'max_model_len': context}]})
+            return handler(request)
+        client = httpx.Client(transport=httpx.MockTransport(route))
         with patch('agent2.model.load_dotenv'), patch.dict('os.environ', env or self.LOCAL, clear=True), \
                 patch('agent2.model.httpx.Client', return_value=client):
             return call_model('system', 'user', model)
@@ -386,6 +400,37 @@ class LocalModelServerTests(unittest.TestCase):
             self.call(lambda request: httpx.Response(400, json=refusal))
         self.assertIn('MODEL_HTTP_400: the model server at 127.0.0.1 refused the request', str(caught.exception))
         self.assertIn('maximum context length is 16384', str(caught.exception))
+
+    def test_the_reply_limit_fits_the_room_the_servers_context_leaves(self):
+        seen = []
+        def handler(request):
+            seen.append(json.loads(request.content))
+            return httpx.Response(200, json=self.completion(json.dumps({'source': GOOD_SOURCE})))
+        self.call(handler, context=6000)
+        self.assertLess(seen[0]['max_tokens'], 6000)
+        self.assertGreater(seen[0]['max_tokens'], 5000)
+        with self.assertRaises(ModelError) as caught:
+            self.call(handler, context=1000)
+        self.assertIn('MODEL_CONFIG', str(caught.exception))
+        # No answer about the context: the default limit, and the contract is still requested.
+        self.call(handler, context=None)
+        self.assertEqual(seen[-1]['max_tokens'], 8192)
+
+    def test_a_model_still_starting_is_waited_for_on_the_same_host(self):
+        seen = []
+        def handler(request):
+            seen.append((request.method, str(request.url)))
+            if request.method == 'POST':
+                return httpx.Response(303, headers={'location': '/v1/chat/completions?__modal_function_call_id=fc-1'})
+            return httpx.Response(200, json=self.completion(json.dumps({'source': GOOD_SOURCE})))
+        result = self.call(handler)
+        self.assertEqual(result['source'], GOOD_SOURCE)
+        self.assertEqual(seen[-1], ('GET', 'http://127.0.0.1:8000/v1/chat/completions?__modal_function_call_id=fc-1'))
+        def elsewhere(request):
+            return httpx.Response(303, headers={'location': 'https://example.com/steal'})
+        with self.assertRaises(ModelError) as caught:
+            self.call(elsewhere)
+        self.assertIn('redirected the request elsewhere', str(caught.exception))
 
     def test_hosted_request_leaves_room_for_reasoning_and_a_multi_milestone_contract(self):
         seen = []

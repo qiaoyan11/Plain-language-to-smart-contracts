@@ -48,8 +48,19 @@ def extract(instructions, payload):
                 time.sleep(2)
                 continue
             break
+        # Modal answers 303 when a reply takes longer than 150 seconds (a model starting after a pause):
+        # its Location waits for the same call's result. Only the same host, until the time limit.
+        deadline = time.monotonic() + timeout
+        while response.status_code == 303 and not hosted:
+            target = httpx.URL(endpoint + '/chat/completions').join(response.headers.get('location') or '')
+            if target.host != location.hostname or not response.headers.get('location'):
+                raise RuntimeError('Agent 1 model server redirected the request elsewhere.')
+            if time.monotonic() >= deadline:
+                raise RuntimeError('Agent 1 model server was still starting when the wait ran out; try again in a minute.')
+            response = client.get(target, headers=headers, timeout=max(1.0, deadline - time.monotonic()))
         if response.status_code != 200:
-            raise RuntimeError(f'Agent 1 model returned HTTP {response.status_code}')
+            reason = '' if hosted else ': ' + ' '.join(response.text[:300].split())
+            raise RuntimeError(f'Agent 1 model returned HTTP {response.status_code}{reason}')
         choice = response.json()['choices'][0]
     if choice['finish_reason'] != 'stop':
         raise ValueError('Model did not finish the extraction.')
