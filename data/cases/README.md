@@ -98,6 +98,24 @@ each text from CUAD or from the filing's URL, cuts it the same way, and saves it
 fingerprint matches, so everyone scores against exactly the text the gold rules were checked on. In the report, say that these gold rules come from two-model agreement
 with automatic checks, not from a person.
 
+## On-chain escrows (Smart Invoice)
+
+`node scripts/onchain-cases.cjs` builds 12 final cases from 6 milestone escrows on Gnosis Chain.
+The escrows were deployed with Smart Invoice, an open-source escrow protocol.
+
+- The script reads the payment amounts from each escrow contract (`getAmounts()`, `total()`). No model writes them.
+- The names and milestone titles come from the invoice details record on IPFS.
+- Each escrow gives two cases. The first case is the escrow as deployed (`origin.kind` is `real`).
+  The second case has the same payments plus one fixed rule: a 7-day review period and at most
+  2 change requests (`origin.kind` is `adapted`, the id ends in `-review`). Report the two groups apart.
+- The case text restates the payment terms. It is not the written agreement of the parties.
+- Our contract cannot do three terms of these escrows: the safety valve, arbitration, and payment
+  in an ERC-20 token. They are in `gold.unsupportedTerms`.
+- `node scripts/onchain-cases.cjs --check` reads the chain again and compares it with the files.
+
+A final case needs a reviewer who is not its author. Open `origin.url` of each case, compare the
+amounts, and then add your name to `reviewers`.
+
 ## Freezing
 
 When the final cases are ready: `npm run cases:check`, then

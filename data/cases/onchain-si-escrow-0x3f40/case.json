@@ -1,0 +1,51 @@
+{
+  "id": "onchain-si-escrow-0x3f40",
+  "split": "final",
+  "origin": {
+    "kind": "real",
+    "source": "smart-invoice-gnosis",
+    "document": "Smart Invoice escrow 0x3f40 (no project name recorded)",
+    "url": "https://gnosisscan.io/address/0x3f40a415e6E9b5F84F03095808882381c050E713",
+    "invoice": "https://app.smartinvoice.xyz/invoice/gnosis/0x3f40a415e6E9b5F84F03095808882381c050E713",
+    "detailsCid": "QmVHcaou35nPmgYbS2TdqGJsDEHgeBXfPh7AJYW4bGAffL"
+  },
+  "agreement": "private:onchain-si-escrow-0x3f40.txt",
+  "textSha256": "eb650a8665324896a340d53e2a4814a5bb10a4b6baaa20e66837571d49b8c758",
+  "currency": "USD",
+  "gold": {
+    "name": "Smart Invoice escrow 0x3f40 (no project name recorded)",
+    "milestones": [
+      {
+        "title": "Milestone 1",
+        "amount": "3125"
+      },
+      {
+        "title": "Milestone 2",
+        "amount": "3125"
+      },
+      {
+        "title": "Milestone 3",
+        "amount": "3125"
+      },
+      {
+        "title": "Milestone 4",
+        "amount": "3125"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "safety valve: after 2024-05-16 the client may withdraw the funds that remain in the escrow",
+      "either party may lock the funds, and a third-party arbitrator (0x153Fbf5da827903e030Dc317C4031755D74D508a) then decides the split",
+      "payment in the ERC-20 token WXDAI; the experiment pays test ETH at the fixed rate"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "4 payments, in order: USD 3125 for Milestone 1; USD 3125 for Milestone 2; USD 3125 for Milestone 3; USD 3125 for Milestone 4.",
+    "totalAmountWei": "The total is USD 12500.",
+    "unsupportedTerms": "Those terms stay outside the contract; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [],
+  "goldMethod": "read from the chain: getAmounts() and total() of the escrow contract; names and titles from the invoice details record on IPFS"
+}

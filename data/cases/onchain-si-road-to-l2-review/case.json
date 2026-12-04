@@ -1,0 +1,59 @@
+{
+  "id": "onchain-si-road-to-l2-review",
+  "split": "final",
+  "origin": {
+    "kind": "adapted",
+    "source": "smart-invoice-gnosis",
+    "document": "Road to L2: Phase 1 - Allowing Raids on Optimism Chain",
+    "url": "https://gnosisscan.io/address/0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+    "invoice": "https://app.smartinvoice.xyz/invoice/gnosis/0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+    "detailsCid": "Qme6dnRaKEtdcLjGFxKPP84nuxxjrseE19vDsa9KS5KCb1",
+    "adaptedFrom": "onchain-si-road-to-l2",
+    "adaptation": "the same payments, with a 7-day review period and at most 2 change requests added"
+  },
+  "agreement": "agreement.md",
+  "textSha256": "6f8dd036fb55a6aec95b8f25b3fd1bf3da53eea8c95c44b4daff84def2d714c9",
+  "currency": "USD",
+  "gold": {
+    "name": "Road to L2: Phase 1 - Allowing Raids on Optimism Chain",
+    "milestones": [
+      {
+        "title": "Milestone 1",
+        "amount": "400"
+      },
+      {
+        "title": "Milestone 2",
+        "amount": "500"
+      },
+      {
+        "title": "Milestone 3",
+        "amount": "500"
+      },
+      {
+        "title": "Milestone 4",
+        "amount": "500"
+      },
+      {
+        "title": "Milestone 5",
+        "amount": "500"
+      }
+    ],
+    "reviewPeriodDays": 7,
+    "changeRequestLimit": 2,
+    "unsupportedTerms": [
+      "safety valve: after 2024-08-12 the client may withdraw the funds that remain in the escrow",
+      "either party may lock the funds, and a third-party arbitrator (0xF02fd4286917270Cb94Fbc13A0f4e1Ed76f7E986) then decides the split",
+      "payment in the ERC-20 token WXDAI; the experiment pays test ETH at the fixed rate"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "5 payments, in order: USD 400 for Milestone 1; USD 500 for Milestone 2; USD 500 for Milestone 3; USD 500 for Milestone 4; USD 500 for Milestone 5.",
+    "totalAmountWei": "The total is USD 2400.",
+    "reviewPeriodSeconds": "7 days.",
+    "changeRequestLimit": "At most 2 change requests for each milestone.",
+    "unsupportedTerms": "Those terms stay outside the contract; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [],
+  "goldMethod": "read from the chain: getAmounts() and total() of the escrow contract; names and titles from the invoice details record on IPFS"
+}

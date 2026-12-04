@@ -1,0 +1,55 @@
+{
+  "id": "onchain-si-business-development-review",
+  "split": "final",
+  "origin": {
+    "kind": "adapted",
+    "source": "smart-invoice-gnosis",
+    "document": "Business Development Initiative: RG",
+    "url": "https://gnosisscan.io/address/0x55c2E22356A3fcc0a36891F736282b91DAFA55B4",
+    "invoice": "https://app.smartinvoice.xyz/invoice/gnosis/0x55c2E22356A3fcc0a36891F736282b91DAFA55B4",
+    "detailsCid": "QmYZk6WfFp3wnp4Uj57si1WLvzhLGqDkBYawAb7Rr3UnHK",
+    "adaptedFrom": "onchain-si-business-development",
+    "adaptation": "the same payments, with a 7-day review period and at most 2 change requests added"
+  },
+  "agreement": "agreement.md",
+  "textSha256": "c20da47dca18353795524c0b901c5e7d2b2ab0bc3d84f00b5ab7ca8f30c9ef86",
+  "currency": "USD",
+  "gold": {
+    "name": "Business Development Initiative: RG",
+    "milestones": [
+      {
+        "title": "Milestone 1",
+        "amount": "10000"
+      },
+      {
+        "title": "Milestone 2",
+        "amount": "10000"
+      },
+      {
+        "title": "Milestone 3",
+        "amount": "10000"
+      },
+      {
+        "title": "Milestone 4",
+        "amount": "3000"
+      }
+    ],
+    "reviewPeriodDays": 7,
+    "changeRequestLimit": 2,
+    "unsupportedTerms": [
+      "safety valve: after 2025-04-24 the client may withdraw the funds that remain in the escrow",
+      "either party may lock the funds, and a third-party arbitrator (0x153Fbf5da827903e030Dc317C4031755D74D508a) then decides the split",
+      "payment in the ERC-20 token WXDAI; the experiment pays test ETH at the fixed rate"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "4 payments, in order: USD 10000 for Milestone 1; USD 10000 for Milestone 2; USD 10000 for Milestone 3; USD 3000 for Milestone 4.",
+    "totalAmountWei": "The total is USD 33000.",
+    "reviewPeriodSeconds": "7 days.",
+    "changeRequestLimit": "At most 2 change requests for each milestone.",
+    "unsupportedTerms": "Those terms stay outside the contract; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [],
+  "goldMethod": "read from the chain: getAmounts() and total() of the escrow contract; names and titles from the invoice details record on IPFS"
+}

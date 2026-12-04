@@ -1,0 +1,51 @@
+{
+  "id": "onchain-si-nouns-builder-escrow",
+  "split": "final",
+  "origin": {
+    "kind": "real",
+    "source": "smart-invoice-gnosis",
+    "document": "NounsBuilder",
+    "url": "https://gnosisscan.io/address/0xD66bd9FFF4C678F53D455BbEa011f674932BC9dF",
+    "invoice": "https://app.smartinvoice.xyz/invoice/gnosis/0xD66bd9FFF4C678F53D455BbEa011f674932BC9dF",
+    "detailsCid": "QmTyp8SdvnFLzwiQQmDVTF76c9qfVs6W4RRUdSmoLcq7aZ"
+  },
+  "agreement": "private:onchain-si-nouns-builder-escrow.txt",
+  "textSha256": "3e718abc1582f5464fcd3cd107ec92357a2845cfb428345c3a6a7443cf63fa36",
+  "currency": "ETH",
+  "gold": {
+    "name": "NounsBuilder",
+    "milestones": [
+      {
+        "title": "Milestone 0: build of the feature set described in the proposal",
+        "amount": "7"
+      },
+      {
+        "title": "Milestone 1: documentation, milestone release integration with propdates.wtf, extended network support",
+        "amount": "2.5"
+      },
+      {
+        "title": "Milestone 2: one-year support contract",
+        "amount": "0.5"
+      },
+      {
+        "title": "Milestone 3: one-year support contract",
+        "amount": "0.5"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "safety valve: after 2026-01-01 the client may withdraw the funds that remain in the escrow",
+      "either party may lock the funds, and a third-party arbitrator (0x18542245cA523DFF96AF766047fE9423E0BED3C0) then decides the split",
+      "payment in the ERC-20 token WETH; the experiment pays test ETH at the fixed rate"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "4 payments, in order: ETH 7 for Milestone 0: build of the feature set described in the proposal; ETH 2.5 for Milestone 1: documentation, milestone release integration with propdates.wtf, extended network support; ETH 0.5 for Milestone 2: one-year support contract; ETH 0.5 for Milestone 3: one-year support contract.",
+    "totalAmountWei": "The total is ETH 10.5.",
+    "unsupportedTerms": "Those terms stay outside the contract; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [],
+  "goldMethod": "read from the chain: getAmounts() and total() of the escrow contract; names and titles from the invoice details record on IPFS"
+}

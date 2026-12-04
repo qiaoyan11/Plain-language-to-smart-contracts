@@ -1,0 +1,55 @@
+{
+  "id": "onchain-si-road-to-l2",
+  "split": "final",
+  "origin": {
+    "kind": "real",
+    "source": "smart-invoice-gnosis",
+    "document": "Road to L2: Phase 1 - Allowing Raids on Optimism Chain",
+    "url": "https://gnosisscan.io/address/0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+    "invoice": "https://app.smartinvoice.xyz/invoice/gnosis/0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+    "detailsCid": "Qme6dnRaKEtdcLjGFxKPP84nuxxjrseE19vDsa9KS5KCb1"
+  },
+  "agreement": "private:onchain-si-road-to-l2.txt",
+  "textSha256": "a0f6963045e4214e415f0d51182313ad5bd2bb724ba024d5e96d05b72d86d40c",
+  "currency": "USD",
+  "gold": {
+    "name": "Road to L2: Phase 1 - Allowing Raids on Optimism Chain",
+    "milestones": [
+      {
+        "title": "Milestone 1",
+        "amount": "400"
+      },
+      {
+        "title": "Milestone 2",
+        "amount": "500"
+      },
+      {
+        "title": "Milestone 3",
+        "amount": "500"
+      },
+      {
+        "title": "Milestone 4",
+        "amount": "500"
+      },
+      {
+        "title": "Milestone 5",
+        "amount": "500"
+      }
+    ],
+    "reviewPeriodDays": null,
+    "changeRequestLimit": null,
+    "unsupportedTerms": [
+      "safety valve: after 2024-08-12 the client may withdraw the funds that remain in the escrow",
+      "either party may lock the funds, and a third-party arbitrator (0xF02fd4286917270Cb94Fbc13A0f4e1Ed76f7E986) then decides the split",
+      "payment in the ERC-20 token WXDAI; the experiment pays test ETH at the fixed rate"
+    ]
+  },
+  "answers": {
+    "default": "Please use what the agreement says.",
+    "milestones": "5 payments, in order: USD 400 for Milestone 1; USD 500 for Milestone 2; USD 500 for Milestone 3; USD 500 for Milestone 4; USD 500 for Milestone 5.",
+    "totalAmountWei": "The total is USD 2400.",
+    "unsupportedTerms": "Those terms stay outside the contract; the contract only needs to hold the milestone payments."
+  },
+  "reviewers": [],
+  "goldMethod": "read from the chain: getAmounts() and total() of the escrow contract; names and titles from the invoice details record on IPFS"
+}

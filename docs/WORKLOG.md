@@ -83,6 +83,16 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-04 · Xiangyi Zhu · Agent 2 新考题：12 个链上托管合约案例（未签名、未冻结）
+
+- 按 Toby 的思路做更难的 Agent 2 考题：Gnosis 链上 6 份 Smart Invoice 托管合约（4–5 个里程碑），每份再做一个加 7 天验收期、最多 2 次修改的改编版，共 12 个 final 案例。
+- 新增 `scripts/onchain-cases.cjs`：金额直接读每份合约的 `getAmounts()` 和 `total()`，不经过模型；`--check` 可重新读链核对。6 份的金额与 Toby 文档里的一致。
+- 原版 `origin.kind` 是 `real`，改编版是 `adapted`，报告时分开。去掉的三项（到期取回余款、仲裁、ERC-20 代币）记在 `unsupportedTerms`。
+- 案例文字只是复述链上付款条款，不是双方的书面协议。第 4 份（NounsBuilder）链上一笔都还没放款。
+- 试跑（临时副本）：`scoring:generate` 生成 12 个评分文件，`scoring:check` 在参考合约上全部通过（原版 14–15 项，改编版 21–22 项）。
+- 还没做：`reviewers` 为空，所以 `cases:check` 对这 12 个报失败，实验暂时跑不了；没有冻结；没有跑任何模型。
+- 需要老板决定：谁来核对签名（作者以外的人）；final 集何时冻结；gpt-5.4-mini 那一组由谁的 key 跑。
+
 ### 2026-12-03 · Xiangyi Zhu · Agent 2 合并模型已上传到团队 HuggingFace 组织
 
 - 做了什么：在云端把适配器合并进基座模型，上传到私有仓库 `Agentic-AI-Group-8/accord-agent2`，供 Mac 本地演示用。
