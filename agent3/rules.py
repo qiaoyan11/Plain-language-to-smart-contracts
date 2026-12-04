@@ -150,6 +150,24 @@ NAMED_NUMBER = re.compile(r'\b(?:milestones?|payments?|installments?|instalments
                           r'(?:#|no\.?|number)?\s*(\d{1,3})\b|#\s*(\d{1,3})\b|\u7b2c\s*(\d{1,3})\s*[\u7b14\u671f\u4e2a]', re.I)
 
 
+# Requests the escrow cannot carry out even when they read like a payment: a payment for later or an
+# automatic one, and a milestone settled outside the escrow ("I paid her in cash, mark it done"),
+# since approving a milestone always pays it again from the escrow.
+SCHEDULED = re.compile(r'\b(?:next\s+(?:week|month|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|tomorrow|'
+                       r'automatic(?:ally)?|auto-?pay|schedul(?:e|ed|ing)|in\s+\d+\s+(?:days?|weeks?|months?)|'
+                       r'on\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|every\s+(?:week|month)|'
+                       r'end\s+of\s+(?:the\s+)?(?:week|month))\b|\u660e\u5929|\u4e0b\u5468|\u4e0b\u4e2a\u6708|\u81ea\u52a8', re.I)
+OFF_ESCROW = re.compile(r'\balready\s+(?:paid|sent|gave)\s+(?:her|him|them)\b|\b(?:in\s+cash|venmo|zelle|paypal|cash\s*app|'
+                        r'wire\s+transfer|bank\s+transfer)\b|\bmark(?:ed)?\s+(?:it|this|that|[\w#\s]{1,30}?)\s+as\s+'
+                        r'(?:done|paid|complete|completed)\b|\u5df2\u7ecf\u4ed8\u8fc7|\u73b0\u91d1', re.I)
+
+
+def cannot_pay_now(kind, message):
+    """True when a deposit or payment request asks for something the escrow cannot do now."""
+    text = message or ''
+    return bool(SCHEDULED.search(text)) or (kind != 'deposit' and bool(OFF_ESCROW.search(text)))
+
+
 def named_unknown_id(message, ids):
     for match in NAMED_NUMBER.finditer(message or ''):
         number = int(next(g for g in match.groups() if g))
@@ -177,6 +195,8 @@ def decide(parsed, payload):
     milestones = snap['milestones']
     if [m['id'] for m in milestones] != list(range(1, len(milestones) + 1)):
         return _blocked(lang, 'bad_ids')
+    if kind in ('deposit', 'acceptMilestone', 'claimMilestone') and cannot_pay_now(kind, payload.get('message')):
+        kind = 'unsupported'
     if kind == 'unsupported':
         if snap['funded'] and any(not m['paid'] for m in milestones):
             # Say plainly where the money stays, so a dispute is not mistaken for a pending refund.

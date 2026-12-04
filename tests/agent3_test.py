@@ -81,6 +81,20 @@ class RulesTest(unittest.TestCase):
         ids = [m['id'] for m in state()['snapshot']['milestones']]
         self.assertIn('start a new agreement', self.run_rules('unsupported', state(True, paid=ids))['summary'])
 
+    def test_a_payment_for_later_or_settled_outside_the_escrow_is_refused(self):
+        for message in ('can you pay the rest next week automatically?',
+                        'I already paid her the $10 in cash, so just mark the first one as done',
+                        'mark milestone 1 as paid'):
+            p = state(True)
+            p['message'] = message
+            result = self.run_rules('acceptMilestone', p)
+            self.assert_blocked(result)
+            self.assertIn('No transaction has been sent', result['summary'])
+        for message in ('approve the first sketch', 'Milestone 1 is already paid, now approve the second'):
+            p = state(True, paid=(1,))
+            p['message'] = message
+            self.assertEqual(self.run_rules('acceptMilestone', p)['status'], 'readyForConfirmation')
+
     def test_a_deposit_is_always_the_whole_amount(self):
         self.assertIn('whole amount in one deposit', self.run_rules('deposit', state())['summary'])
 
