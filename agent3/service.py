@@ -21,8 +21,8 @@ def plan_action(payload, call=None):
         parsed, _ = call(SYSTEM, build_user(message, payload['snapshot']))
     except ModelError as error:
         print(str(error), file=sys.stderr)
-        return validate('PlanResult', refusal('model_error', language))
+        return validate('PlanResult', refusal('model_error', language, error))
     except Exception as error:
         print(type(error).__name__, file=sys.stderr)
-        return validate('PlanResult', refusal('model_error', language))
+        return validate('PlanResult', refusal('model_error', language, f'INTERNAL: {type(error).__name__}'))
     return validate('PlanResult', decide(parsed, payload))

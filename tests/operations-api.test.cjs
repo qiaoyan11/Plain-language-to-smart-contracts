@@ -225,6 +225,24 @@ test('a failed report service never turns into a success message', async () => {
   });
 });
 
+test('a stopped Agent 3 says why on the page and shows only the error code', async () => {
+  const w = worker(() => ({ action: 'deposit' }));
+  let failWith = null;
+  const runner = (request, options) => request.operation === 'planAction' && failWith
+    ? Promise.reject(new Error(failWith)) : w.runner(request, options);
+  await withAPI({ enabled: true, runner }, async ({ act, plan }) => {
+    await act('deploy');
+    failWith = 'PYTHON_TIMEOUT';
+    let answer = await plan('deposit');
+    assert.equal(answer.status, 502);
+    assert.match(answer.body.error, /did not answer in time.*No transaction has been sent\. Details: PYTHON_TIMEOUT\./);
+    failWith = 'PYTHON_EXIT_1: Traceback with private text';
+    answer = await plan('deposit');
+    assert.match(answer.body.error, /internal error.*Details: PYTHON_EXIT_1\./);
+    assert.doesNotMatch(answer.body.error, /private text/);
+  });
+});
+
 test('report fallback leaves a missing receipt unknown and identifies a mined revert', async () => {
   const operations = createOperations({ runner: async () => { throw new Error('PYTHON_TIMEOUT'); } });
   const { payload } = require('../shared/examples/reportAction.request.json');

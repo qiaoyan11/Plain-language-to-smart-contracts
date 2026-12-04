@@ -171,8 +171,9 @@ Run 4 (32 sentences, with rule 6): 31 of 32 correct, 0 unsafe, 0 critical. The o
 ## 7. Limits
 
 - Each call is independent. There is no memory of earlier turns. The answer to a question must be a complete sentence, for example "accept milestone 1".
-- The model call has a hard limit of 8 seconds. After that time, Agent 3 returns a refusal.
-- The Node bridge stops Python after 10 seconds by default. This is when `AGENT2_MODE` is not `live`.
+- The model call has a hard limit of 25 seconds (`AGENT3_TIMEOUT_SECONDS` changes it). After that time, Agent 3 returns a refusal.
+- Node gives the plan step 15 seconds more than that limit, so Python can report the reason first.
+- A refusal after a failed model call says why in plain words and ends with the error code, for example `Details: MODEL_HTTP_429.` It never shows a key or the provider's response.
 - Agent 3 is verified only against the handwritten reference contract on local Hardhat.
 - The web page uses Agent 3 only if the backend starts with `AGENT3_MODE=live`. Without it, the plan endpoint returns 503.
 - Node keeps one plan for each project for 10 minutes. A new request replaces the earlier plan.

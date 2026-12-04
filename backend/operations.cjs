@@ -5,8 +5,14 @@ const { formatEther } = require('ethers');
 const { runPython } = require('./python-bridge.cjs');
 const { validateResponse, receiptOutcome } = require('../shared/handoff.cjs');
 const { fields } = require('./generation.cjs');
-const PLAN_TIMEOUT_MS = 12000, REPORT_TIMEOUT_MS = 10000, PLAN_TTL_MS = 10 * 60 * 1000, MAX_MESSAGE = 2000;
+const REPORT_TIMEOUT_MS = 10000, PLAN_TTL_MS = 10 * 60 * 1000, MAX_MESSAGE = 2000;
 const copy = value => structuredClone(value);
+// The model call has its own limit (AGENT3_TIMEOUT_SECONDS, 25 s by default); Python gets room to start
+// and to report that limit, so the page shows its reason instead of a bare stop.
+function planTimeoutMs() {
+  const seconds = Number(process.env.AGENT3_TIMEOUT_SECONDS);
+  return 1000 * ((seconds > 0 ? seconds : 25) + 15);
+}
 function fail(status, message) { throw Object.assign(new Error(message), { status }); }
 
 const KNOWN_ACTIONS = ['deposit', 'acceptMilestone', 'submitDelivery', 'requestChanges', 'claimMilestone'];
@@ -53,10 +59,14 @@ function createOperations({ runner = runPython, enabled = process.env.AGENT3_MOD
     const request = { interfaceVersion: 1, requestId: id, operation: 'planAction',
       payload: { message: message.slice(0, MAX_MESSAGE), projectId: p.id, deployment, snapshot } };
     let result;
-    try { result = await ask(request, PLAN_TIMEOUT_MS); }
+    try { result = await ask(request, planTimeoutMs()); }
     catch (error) {
       if (error?.message === 'PROJECT_BUSY') fail(409, 'Another request is running for this project; retry after it completes');
-      fail(502, 'Agent 3 could not answer. No transaction has been sent.');
+      // The stderr text after the code can hold anything Python printed; only the code is shown.
+      const code = String(error?.message || '').match(/^[A-Z][A-Z0-9_]*/)?.[0] || 'UNKNOWN';
+      const reason = code === 'PYTHON_TIMEOUT' ? 'Agent 3 did not answer in time. Please try again.'
+        : 'Agent 3 stopped with an internal error. Please try again; if it happens again, restart the site.';
+      fail(502, `${reason} No transaction has been sent. Details: ${code}.`);
     }
     return savePlan(p, result, snapshot, body.message);
   }

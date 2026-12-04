@@ -50,7 +50,7 @@ TEXT = {
                            'again when the provider delivers again. {done}',
         'claim': 'Claim milestone #{id} "{title}": its review ended without a response, so {eth} test ETH goes to the '
                  'provider wallet {wallet}.{more} {done}',
-        'model_error': 'The request could not be understood because of a service error. Please try again. {done}',
+        'model_error': 'The request could not be understood because {reason} {advice} {done} Details: {detail}.',
         'too_long': 'The message is too long. Please shorten it and try again. {done}',
         'bad_ids': 'The project data is not in the expected form, so the request cannot be handled. {done}',
     },
@@ -76,8 +76,41 @@ def _blocked(language, key, **kw):
     return {'status': 'blocked', 'question': None, 'intent': None, 'summary': _t(language, key, **kw)}
 
 
-def refusal(key, language):
-    return _blocked(language, key)
+# What a failed model call means for the person using the page, by the start of its error code.
+MODEL_ERROR_REASONS = [
+    ('MODEL_CONFIG', 'the language model is not set up on this server (for example, its API key is missing).',
+     'Ask the person running the site to check its settings.'),
+    ('MODEL_HTTP_401', 'the language model service did not accept the API key.',
+     'Ask the person running the site to check the key.'),
+    ('MODEL_HTTP_403', 'the language model service did not accept the API key.',
+     'Ask the person running the site to check the key.'),
+    ('MODEL_HTTP_429', 'the language model service is busy or the account has no quota left.',
+     'Please wait a minute and try again.'),
+    ('MODEL_HTTP_5', 'the language model service had a temporary problem.', 'Please try again.'),
+    ('MODEL_HTTP_', 'the language model service refused the request.', 'Please try again.'),
+    ('MODEL_NETWORK', 'the language model did not answer in time or could not be reached.', 'Please try again.'),
+    ('MODEL_FORMAT', 'the language model gave an answer that could not be read.', 'Please try again.'),
+    ('MODEL_INCOMPLETE', 'the language model gave an answer that could not be read.', 'Please try again.'),
+    ('MODEL_SIZE', 'the language model gave an answer that could not be read.', 'Please try again.'),
+    ('MODEL_REFUSAL', 'the language model declined to answer.', 'Please rephrase the request and try again.'),
+    ('INTERNAL', 'Agent 3 ran into an internal error.', 'Please try again; if it happens again, restart the site.'),
+]
+OTHER_MODEL_ERROR = ('of a service error.', 'Please try again.')
+
+
+def model_error_detail(error):
+    """Only the error code and its short reason: never a key, a header or a response body."""
+    text = ' '.join(str(error).split())[:160].rstrip('.') if error is not None else ''
+    return text or 'unknown error'
+
+
+def refusal(key, language, error=None):
+    if key != 'model_error':
+        return _blocked(language, key)
+    detail = model_error_detail(error)
+    reason, advice = next(((r, a) for code, r, a in MODEL_ERROR_REASONS if detail.startswith(code)),
+                          OTHER_MODEL_ERROR)
+    return _blocked(language, key, reason=reason, advice=advice, detail=detail)
 
 
 def clarify(language):

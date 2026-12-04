@@ -11,7 +11,8 @@ from shared.local_model import as_responses, chat_request, configured
 
 DEFAULT_MODEL = 'gpt-5.6-luna'
 ALLOWED_MODELS = {DEFAULT_MODEL}
-TOTAL_TIMEOUT_SECONDS = 8
+# A hosted reasoning model with a strict schema sometimes needs more than ten seconds.
+TOTAL_TIMEOUT_SECONDS = 25
 KINDS = ['query', 'deposit', 'acceptMilestone', 'submitDelivery', 'requestChanges', 'claimMilestone', 'unsupported', 'unclear']
 LANGUAGES = ['zh', 'en']
 OUTPUT_SCHEMA = {
@@ -64,8 +65,18 @@ def read_output(data):
     return {'kind': output['kind'], 'milestoneId': mid, 'language': 'en'}
 
 
+def total_timeout():
+    """AGENT3_TIMEOUT_SECONDS when it is a positive number, otherwise TOTAL_TIMEOUT_SECONDS."""
+    try:
+        value = float(os.getenv('AGENT3_TIMEOUT_SECONDS', ''))
+    except ValueError:
+        value = 0
+    return value if value > 0 else TOTAL_TIMEOUT_SECONDS
+
+
 def call_model(system, user, model=None):
     load_dotenv(ROOT / '.env', override=False, interpolate=False)
+    limit = total_timeout()
     try:
         server = configured('AGENT3')
     except ValueError as error:
@@ -89,7 +100,7 @@ def call_model(system, user, model=None):
 
     def fetch():
         try:
-            with httpx.Client(timeout=httpx.Timeout(8, connect=3), follow_redirects=False,
+            with httpx.Client(timeout=httpx.Timeout(limit, connect=5), follow_redirects=False,
                               trust_env=not (server and server['loopback'])) as client:
                 with client.stream('POST', url, headers=headers, json=body) as response:
                     if response.status_code != 200:
@@ -97,7 +108,7 @@ def call_model(system, user, model=None):
                     chunks = bytearray()
                     for chunk in response.iter_bytes():
                         chunks.extend(chunk)
-                        if time.monotonic() - start > TOTAL_TIMEOUT_SECONDS:
+                        if time.monotonic() - start > limit:
                             raise ModelError('MODEL_NETWORK: total deadline exceeded.')
                         if len(chunks) > 1024 * 1024:
                             raise ModelError('MODEL_SIZE: response exceeds 1 MiB.')
@@ -120,7 +131,7 @@ def call_model(system, user, model=None):
 
     thread = threading.Thread(target=worker, daemon=True)
     thread.start()
-    thread.join(TOTAL_TIMEOUT_SECONDS)
+    thread.join(limit)
     if thread.is_alive() or not outcome:
         raise ModelError('MODEL_NETWORK: deadline exceeded; no automatic retry.')
     ok, data = outcome[0]

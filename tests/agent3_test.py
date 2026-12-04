@@ -349,7 +349,8 @@ class ModelTest(unittest.TestCase):
         client = patch('agent3.model.httpx.Client').start()
         self.addCleanup(patch.stopall)
         client.return_value.__enter__.return_value.stream.return_value = Stream()
-        clock = itertools.chain([0], itertools.repeat(9))
+        from agent3.model import TOTAL_TIMEOUT_SECONDS
+        clock = itertools.chain([0], itertools.repeat(TOTAL_TIMEOUT_SECONDS + 1))
         with patch('agent3.model.load_dotenv'), patch.dict('os.environ', {'OPENAI_API_KEY': 'test'}), \
                 patch('agent3.model.time.monotonic', side_effect=lambda: next(clock)):
             os.environ.pop('AGENT3_MODEL', None)
@@ -483,6 +484,30 @@ class ServiceTest(unittest.TestCase):
         self.assertIsNone(result['intent'])
         self.assertIn('No transaction', result['summary'])
         self.assertEqual(self.stderr.getvalue().strip(), 'MODEL_NETWORK')
+        self.assertIn('did not answer in time', result['summary'])
+        self.assertTrue(result['summary'].endswith('Details: MODEL_NETWORK.'))
+
+    def test_model_error_says_why(self):
+        for error, words in [('MODEL_HTTP_401', 'did not accept the API key'),
+                             ('MODEL_HTTP_429', 'no quota left'),
+                             ('MODEL_HTTP_503', 'temporary problem'),
+                             ('MODEL_CONFIG: OPENAI_API_KEY is missing.', 'not set up on this server'),
+                             ('MODEL_FORMAT: output is not JSON.', 'could not be read')]:
+            result = service.plan_action(copy.deepcopy(PAYLOAD), fake(ModelError(error)))
+            self.assertIn(words, result['summary'])
+            self.assertIn('No transaction has been sent', result['summary'])
+            self.assertIn('Details: ' + error.rstrip('.'), result['summary'])
+        result = service.plan_action(copy.deepcopy(PAYLOAD), fake(KeyError('secret')))
+        self.assertIn('internal error', result['summary'])
+        self.assertNotIn('secret', result['summary'])
+
+    def test_timeout_can_be_set(self):
+        from agent3.model import total_timeout
+        with patch.dict('os.environ', {'AGENT3_TIMEOUT_SECONDS': '40'}):
+            self.assertEqual(total_timeout(), 40)
+        for bad in ('', 'x', '-1'):
+            with patch.dict('os.environ', {'AGENT3_TIMEOUT_SECONDS': bad}):
+                self.assertEqual(total_timeout(), 25)
 
     def test_model_error_for_unicode_input_is_english(self):
         payload = request_with(message='\u4ed8\u4e00\u4e0b')['payload']
