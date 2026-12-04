@@ -32,7 +32,7 @@ export function WalletStep({
   const complete = rows.every((r) => values[r.key] && !problem(values[r.key], r.expected));
   useEffect(() => onReady(complete), [complete, onReady]);
   return (
-    <section className="mt-6 space-y-4" aria-labelledby="wallets-heading">
+    <section className="my-6 space-y-4" aria-labelledby="wallets-heading">
       <h2 id="wallets-heading">Wallets</h2>
       <p className="text-sm text-muted-foreground">
         On the test network, two built-in test wallets sign for the client and the provider. Press
