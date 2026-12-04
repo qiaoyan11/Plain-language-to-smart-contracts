@@ -38,7 +38,7 @@ function readProgress(line) {
 }
 
 function runPython(request, { timeoutMs = defaultTimeout(request), maxBytes = LIMIT, isCurrent = () => true,
-  onProgress = null } = {}) {
+  onProgress = null, env = null } = {}) {
   const key = request.payload?.spec?.projectId ?? request.payload?.projectId ?? request.payload?.draftSpec?.projectId ?? request.requestId;
   if (active.has(key)) return Promise.reject(new Error('PROJECT_BUSY'));
   const input = JSON.stringify(request);
@@ -46,7 +46,9 @@ function runPython(request, { timeoutMs = defaultTimeout(request), maxBytes = LI
   active.add(key);
   return new Promise((resolve, reject) => {
     const child = spawn(process.env.PYTHON_BIN || (fs.existsSync(localPython) ? localPython : 'python3'),
-      ['-m', 'flows.worker'], { cwd: ROOT, shell: false, detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe'] });
+      ['-m', 'flows.worker'], { cwd: ROOT, shell: false, detached: process.platform !== 'win32', stdio: ['pipe', 'pipe', 'pipe'],
+        // Variables for this one request (an empty value hides one from the worker and its .env).
+        ...(env ? { env: { ...process.env, ...env } } : {}) });
     let stdout = '', stderr = '', size = 0, settled = false, stopping = false, closed = false, pending = '';
     let failure, cleanupDone = false;
     const timer = setTimeout(() => stop(new Error('PYTHON_TIMEOUT')), timeoutMs);

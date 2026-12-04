@@ -7,6 +7,17 @@ const { validateResponse } = require('../shared/handoff.cjs');
 // set both in the launch environment. Without them the pinned hosted model is used.
 const RUN_CONFIG = Object.freeze({ validationMode: 'development', maxRepairs: 3,
   feedbackSetting: 'C', model: process.env.AGENT2_MODEL || 'gpt-5.4-mini-2026-03-17' });
+const HOSTED_MODEL = 'gpt-5.4-mini-2026-03-17';
+// A contract with a review period goes to the hosted model when a local model is configured: the
+// fine-tuned Agent 2 passed 15 of 15 test contracts without a review period but 11 of 15 with one,
+// and in a live run every repair kept the same static-analysis failure. AGENT2_REVIEW_LOCAL=1 keeps
+// the local model for these too. The run records which model wrote the contract.
+function modelFor(spec, env = process.env) {
+  const local = Boolean((env.AGENT2_BASE_URL || '').trim());
+  if (local && spec.reviewPeriodSeconds && env.AGENT2_REVIEW_LOCAL !== '1')
+    return { runConfig: { ...RUN_CONFIG, model: HOSTED_MODEL }, env: { AGENT2_BASE_URL: '', AGENT2_MODEL: '' } };
+  return { runConfig: { ...RUN_CONFIG }, env: null };
+}
 const copy = value => structuredClone(value);
 function fail(status, message) { throw Object.assign(new Error(message), { status }); }
 function fields(body, names) {
@@ -120,9 +131,9 @@ function createGeneration({ runner = runPython, enabled = process.env.AGENT2_MOD
     const s = state(p); version(s, body.specVersion);
     if (!s.confirmation || s.confirmation.confirmationId !== body.confirmationId) fail(409, 'Confirm the current agreement before generating');
     if (active.has(p.id)) fail(409, 'A generation is still running for this project');
-    const id = randomUUID();
+    const id = randomUUID(), chosen = modelFor(s.spec);
     const request = { interfaceVersion: 1, requestId: id, operation: 'generate', payload: {
-      spec: copy(s.spec), confirmation: copy(s.confirmation), runConfig: { ...RUN_CONFIG } } };
+      spec: copy(s.spec), confirmation: copy(s.confirmation), runConfig: chosen.runConfig } };
     const run = { schemaVersion: 1, id, projectId: p.id, specVersion: s.spec.specVersion,
       confirmationId: s.confirmation.confirmationId, status: 'running', createdAt: new Date().toISOString(),
       finishedAt: null, result: null, error: null, generatedDeploymentEnabled: false };
@@ -137,7 +148,7 @@ function createGeneration({ runner = runPython, enabled = process.env.AGENT2_MOD
         const onProgress = progress => {
           if (run.status === 'running') run.progress = { ...progress, maxAttempts: RUN_CONFIG.maxRepairs + 1, at: new Date().toISOString() };
         };
-        const response = await runner(request, { isCurrent, onProgress });
+        const response = await runner(request, { isCurrent, onProgress, ...(chosen.env ? { env: chosen.env } : {}) });
         validateResponse(request, response);
         if (!isCurrent()) { run.status = 'obsolete'; return; }
         if (response.status !== 'ok' || response.result.status === 'generated') throw new Error('INVALID_GENERATION_RESPONSE');
@@ -162,4 +173,4 @@ function createGeneration({ runner = runPython, enabled = process.env.AGENT2_MOD
   }
   return { context, confirm, replaceTerms, getRun, start, deploymentCandidate, restore, exportState };
 }
-module.exports = { createGeneration, fields, RUN_CONFIG };
+module.exports = { createGeneration, fields, RUN_CONFIG, modelFor, HOSTED_MODEL };

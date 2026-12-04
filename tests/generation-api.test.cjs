@@ -641,3 +641,15 @@ test('reopening the local ledger preserves wallet balances, transaction fees and
   corrupt.blocks[0].hash = '0x' + '0'.repeat(64);
   await assert.rejects(openLocalChain(corrupt), /block/i);
 });
+
+test('a contract with a review period is written by the hosted model when a local model is set', () => {
+  const { modelFor, HOSTED_MODEL } = require('../backend/generation.cjs');
+  const review = { reviewPeriodSeconds: 7 * 86400, changeRequestLimit: 2 }, plain = {};
+  const local = { AGENT2_BASE_URL: 'https://example.modal.run/v1', AGENT2_MODEL: 'accord-agent2' };
+  const routed = modelFor(review, local);
+  assert.equal(routed.runConfig.model, HOSTED_MODEL);
+  assert.deepEqual(routed.env, { AGENT2_BASE_URL: '', AGENT2_MODEL: '' });
+  assert.deepEqual(modelFor(plain, local), { runConfig: { ...RUN_CONFIG }, env: null });
+  assert.deepEqual(modelFor(review, { ...local, AGENT2_REVIEW_LOCAL: '1' }).env, null);
+  assert.deepEqual(modelFor(review, {}), { runConfig: { ...RUN_CONFIG }, env: null });
+});

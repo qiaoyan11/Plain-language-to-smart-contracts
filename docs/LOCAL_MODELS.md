@@ -50,6 +50,15 @@ Railway variables and the commands that stop everything). A container stops afte
 opening the app wakes both (`backend/warm-models.cjs`), and the first reply after a long pause can
 still take a minute or two. Stop the Modal app and delete its volume when the course is graded.
 
+## Contracts with a review period
+
+When `AGENT2_BASE_URL` is set, the web app still sends an agreement with a review period to the
+hosted Agent 2 model (`gpt-5.4-mini-2026-03-17`). In its own test the fine-tuned Agent 2 passed 15 of 15
+contracts without a review period and 11 of 15 with one. In a live run its repairs kept the same
+static-analysis failure (`require(deliveredAt[id] == 0)`, a strict equality on a timestamp). The run
+records which model wrote each contract. Set `AGENT2_REVIEW_LOCAL=1` to send these to the local model
+too. Experiments (`npm run experiment`) are not affected: they use the model they are given.
+
 ## What stays the same
 
 - Agents still only propose. Node checks every rule, the validator compiles and tests the source, and the user confirms each transaction. A local model gets no extra authority.
