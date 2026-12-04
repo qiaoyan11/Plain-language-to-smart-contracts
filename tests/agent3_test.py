@@ -51,6 +51,39 @@ class RulesTest(unittest.TestCase):
         self.assertIsNone(result['intent'])
         self.assertIsNone(result['question'])
 
+    def test_a_milestone_number_the_project_lacks_is_refused_not_replaced(self):
+        for message in ('Approve milestone 7', 'release payment #9', '\u7b2c9\u7b14\u53ef\u4ee5\u4ed8\u4e86'):
+            p = state(True)
+            p['message'] = message
+            result = self.run_rules('acceptMilestone', p)
+            self.assert_blocked(result)
+            self.assertIn('does not exist', result['summary'])
+        p = state(True)
+        p['message'] = 'approve milestone 1'
+        self.assertEqual(self.run_rules('acceptMilestone', p)['status'], 'readyForConfirmation')
+
+    def test_an_unclear_message_says_what_happens_next(self):
+        unfunded = self.run_rules('unclear', state())
+        self.assertIn('Nothing has been deposited yet', unfunded['question'])
+        funded = self.run_rules('unclear', state(True))
+        self.assertIn('Nothing is paid until the client approves it', funded['question'])
+        self.assertIn('approve milestone 1', funded['question'])
+        ids = [m['id'] for m in state()['snapshot']['milestones']]
+        done = self.run_rules('unclear', state(True, paid=ids))
+        self.assert_blocked(done)
+        self.assertIn('has been paid', done['summary'])
+
+    def test_unsupported_is_said_for_the_state_of_the_escrow(self):
+        self.assertIn('Nothing has been deposited yet', self.run_rules('unsupported', state())['summary'])
+        held = self.run_rules('unsupported', state(True))['summary']
+        self.assertIn('schedule a payment', held)
+        self.assertIn('always pays its amount', held)
+        ids = [m['id'] for m in state()['snapshot']['milestones']]
+        self.assertIn('start a new agreement', self.run_rules('unsupported', state(True, paid=ids))['summary'])
+
+    def test_a_deposit_is_always_the_whole_amount(self):
+        self.assertIn('whole amount in one deposit', self.run_rules('deposit', state())['summary'])
+
     def test_address_mismatch_blocked(self):
         p = state()
         p['snapshot']['contractAddress'] = '0x' + '22' * 20

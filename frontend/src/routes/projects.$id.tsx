@@ -272,7 +272,7 @@ export function DetailPage({ id }: { id: string }) {
                       : "Your contract passed its checks. Set up the escrow to start the deposit and payments."
                     : context.confirmation
                       ? running
-                        ? "Preparing your contract. This usually takes a minute or two."
+                        ? "Preparing your contract. This usually takes a few minutes."
                         : "Prepare the contract from your confirmed payments."
                       : "The agreement changed. Review and confirm this version before generating."}
       </p>

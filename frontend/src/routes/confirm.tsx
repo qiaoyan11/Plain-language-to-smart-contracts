@@ -131,7 +131,7 @@ export function ConfirmPage() {
                 {busy ? "Confirming…" : "Confirm agreement"}
               </Button>
               <p className="mt-3 text-xs text-muted-foreground">
-                Preparing takes about a minute. No money moves until you deposit.
+                Preparing usually takes a few minutes. No money moves until you deposit.
               </p>
               {!draftReady(session) && (
                 <p className="mt-3 text-sm">

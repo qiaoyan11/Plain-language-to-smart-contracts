@@ -12,16 +12,30 @@ TEXT = {
     'en': {
         'done': 'No transaction has been sent.',
         'mismatch': 'The project record does not match the deployed contract address. {done}',
-        'unsupported': 'This request is not supported. You can ask about the escrow, deposit funds, or accept a milestone. {done}',
-        'unsupported_held': 'This contract cannot refund, cancel, change an amount or pay anyone other than the provider '
-                            'wallet. The escrow keeps its {balance} test ETH until the client approves the next milestone; '
-                            'settle anything else under your written agreement. {done}',
+        'unsupported': 'Nothing has been deposited yet, so no money is held. This contract cannot cancel, refund, '
+                       'schedule a payment, change an amount or pay anyone other than the provider wallet; if you do '
+                       'not go ahead, simply do not deposit. {done}',
+        'unsupported_done': 'Everything in this agreement has been paid and the escrow is empty. The contract cannot '
+                            'refund or pay more; for new work, start a new agreement. {done}',
+        'unsupported_held': 'This contract cannot refund, cancel, schedule a payment, change an amount, mark a milestone '
+                            'as paid without paying it, or pay anyone other than the provider wallet. Approving a '
+                            'milestone always pays its amount from the escrow. The escrow keeps its {balance} test ETH '
+                            'until the client approves the next milestone; settle anything else under your written '
+                            'agreement. {done}',
         'unclear_summary': 'The request is not clear enough to act on. {done}',
         'unclear_question': 'What do you want to do: check the escrow, deposit funds, or accept a milestone?',
-        'query': 'Escrow balance: {balance} test ETH. Funded: {funded}. Milestones: {items}. {done}',
+        'unclear_unfunded': 'Nothing has been deposited yet, so nothing can be paid. Do you want to deposit the agreed '
+                            '{total} test ETH, or check the escrow?',
+        'unclear_next': 'Nothing is paid until the client approves it. The next payment is milestone #{id} "{title}" '
+                        '({eth} test ETH). When you are happy with that work, say "approve milestone {id}". You can '
+                        'also ask about the escrow.',
+        'all_done': 'Everything in this agreement has been paid and the escrow is empty. {done}',
+        'query': 'Escrow balance: {balance} test ETH. Funded: {funded}. Milestones: {items}.{next} {done}',
+        'query_next': ' Each unpaid milestone is paid only when the client approves it.',
         'query_item': '#{id} {title}, {eth} test ETH, {state}',
         'yes': 'yes', 'no': 'no', 'paid': 'paid', 'unpaid': 'unpaid',
-        'deposit': 'Deposit {total} test ETH into the escrow. {done}',
+        'deposit': 'Deposit the full agreed {total} test ETH into the escrow. The contract takes the whole amount in '
+                   'one deposit; each milestone is then paid only when the client approves it. {done}',
         'deposit_named': 'Deposit {total} test ETH into the escrow. One deposit funds every milestone; '
                          'milestone #{id} is paid to the provider only after you accept it. {done}',
         'deposit_or_pay': 'The escrow is not funded yet, so no milestone can be paid. Deposit the full {total} test ETH '
@@ -113,9 +127,35 @@ def refusal(key, language, error=None):
     return _blocked(language, key, reason=reason, advice=advice, detail=detail)
 
 
-def clarify(language):
-    return {'status': 'needsClarification', 'question': _t(language, 'unclear_question'),
+def clarify(language, snapshot=None):
+    """Ask what to do next, said for the state the escrow is in when it is known."""
+    question = _t(language, 'unclear_question')
+    if snapshot:
+        unpaid = [m for m in snapshot.get('milestones', []) if not m.get('paid')]
+        if not snapshot.get('funded'):
+            question = _t(language, 'unclear_unfunded', total=format_eth(snapshot['totalAmountWei']))
+        elif not unpaid:
+            return _blocked(language, 'all_done')
+        else:
+            nxt = min(unpaid, key=lambda m: m['id'])
+            question = _t(language, 'unclear_next', id=nxt['id'], title=nxt['title'],
+                          eth=format_eth(nxt['amountWei']))
+    return {'status': 'needsClarification', 'question': question,
             'intent': None, 'summary': _t(language, 'unclear_summary')}
+
+
+# A milestone named by number ("milestone 3", "payment #2", "第3笔"). A number the project does not
+# have is refused even when the model leaves milestoneId empty, so no other milestone is paid instead.
+NAMED_NUMBER = re.compile(r'\b(?:milestones?|payments?|installments?|instalments?|stages?|phases?)\s*'
+                          r'(?:#|no\.?|number)?\s*(\d{1,3})\b|#\s*(\d{1,3})\b|\u7b2c\s*(\d{1,3})\s*[\u7b14\u671f\u4e2a]', re.I)
+
+
+def named_unknown_id(message, ids):
+    for match in NAMED_NUMBER.finditer(message or ''):
+        number = int(next(g for g in match.groups() if g))
+        if number not in ids:
+            return number
+    return None
 
 
 def _ready(payload, action, milestone_id, summary):
@@ -141,15 +181,20 @@ def decide(parsed, payload):
         if snap['funded'] and any(not m['paid'] for m in milestones):
             # Say plainly where the money stays, so a dispute is not mistaken for a pending refund.
             return _blocked(lang, 'unsupported_held', balance=format_eth(snap['escrowBalanceWei']))
-        return _blocked(lang, 'unsupported')
+        return _blocked(lang, 'unsupported_done' if snap['funded'] else 'unsupported')
     if kind == 'unclear':
-        return clarify(lang)
+        return clarify(lang, snap)
+    if kind in ('acceptMilestone', 'submitDelivery', 'requestChanges', 'claimMilestone'):
+        unknown = named_unknown_id(payload.get('message'), [m['id'] for m in milestones])
+        if unknown is not None:
+            return _blocked(lang, 'unknown_id', id=unknown)
     funded = snap['funded']
     if kind == 'query':
         items = '; '.join(_t(lang, 'query_item', id=m['id'], title=m['title'], eth=format_eth(m['amountWei']),
                              state=_t(lang, 'paid' if m['paid'] else 'unpaid')) for m in milestones)
         summary = _t(lang, 'query', balance=format_eth(snap['escrowBalanceWei']),
-                     funded=_t(lang, 'yes' if funded else 'no'), items=items)
+                     funded=_t(lang, 'yes' if funded else 'no'), items=items,
+                     next=_t(lang, 'query_next') if any(not m['paid'] for m in milestones) else '')
         return _ready(payload, 'query', None, summary)
     if kind == 'deposit':
         total = format_eth(snap['totalAmountWei'])
