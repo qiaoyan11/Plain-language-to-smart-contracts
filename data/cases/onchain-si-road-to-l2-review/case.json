@@ -1,0 +1,54 @@
+{
+ "id": "onchain-si-road-to-l2-review",
+ "split": "final",
+ "origin": {
+  "kind": "adapted",
+  "source": "smart-invoice-gnosis",
+  "chain": "gnosis",
+  "address": "0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+  "url": "https://app.smartinvoice.xyz/invoice/gnosis/0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+  "adaptation": "Same milestones and amounts as the on-chain invoice, plus a 7-day review period and at most 2 change requests per milestone (one fixed rule for every adapted case, set before any run).",
+  "note": "Amounts are WXDAI, a stablecoin pegged 1:1 to the US dollar, written here as USD. Milestone titles are the generic titles shown for the invoice."
+ },
+ "agreement": "private:onchain-si-road-to-l2-review.txt",
+ "currency": "USD",
+ "gold": {
+  "name": "Road to L2: Phase 1 - Allowing Raids on Optimism Chain",
+  "milestones": [
+   {
+    "title": "Milestone 1",
+    "amount": "400"
+   },
+   {
+    "title": "Milestone 2",
+    "amount": "500"
+   },
+   {
+    "title": "Milestone 3",
+    "amount": "500"
+   },
+   {
+    "title": "Milestone 4",
+    "amount": "500"
+   },
+   {
+    "title": "Milestone 5",
+    "amount": "500"
+   }
+  ],
+  "reviewPeriodDays": 7,
+  "changeRequestLimit": 2,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2024-08-12)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "5 payments in order: $400 for Milestone 1; $500 for Milestone 2; $500 for Milestone 3; $500 for Milestone 4; $500 for Milestone 5.",
+  "reviewPeriodSeconds": "After each delivery I have 7 days to approve it or ask for changes; with no answer the provider can claim the payment. At most 2 change requests per milestone.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name from the invoice page; review terms added by the adaptation rule"
+}

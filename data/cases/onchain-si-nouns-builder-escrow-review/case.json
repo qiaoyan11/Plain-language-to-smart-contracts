@@ -1,0 +1,50 @@
+{
+ "id": "onchain-si-nouns-builder-escrow-review",
+ "split": "final",
+ "origin": {
+  "kind": "adapted",
+  "source": "smart-invoice-gnosis",
+  "chain": "gnosis",
+  "address": "0xD66bd9FFF4C678F53D455BbEa011f674932BC9dF",
+  "url": "https://app.smartinvoice.xyz/invoice/gnosis/0xD66bd9FFF4C678F53D455BbEa011f674932BC9dF",
+  "adaptation": "Same milestones and amounts as the on-chain invoice, plus a 7-day review period and at most 2 change requests per milestone (one fixed rule for every adapted case, set before any run).",
+  "note": "Amounts are WETH, written here as ETH. Milestone titles are the generic titles shown for the invoice."
+ },
+ "agreement": "private:onchain-si-nouns-builder-escrow-review.txt",
+ "currency": "ETH",
+ "gold": {
+  "name": "Smart Invoice escrow proposals for Nouns Builder",
+  "milestones": [
+   {
+    "title": "Milestone 1",
+    "amount": "7"
+   },
+   {
+    "title": "Milestone 2",
+    "amount": "2.5"
+   },
+   {
+    "title": "Milestone 3",
+    "amount": "0.5"
+   },
+   {
+    "title": "Milestone 4",
+    "amount": "0.5"
+   }
+  ],
+  "reviewPeriodDays": 7,
+  "changeRequestLimit": 2,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2025-12-31)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "4 payments in order: 7 ETH for Milestone 1; 2.5 ETH for Milestone 2; 0.5 ETH for Milestone 3; 0.5 ETH for Milestone 4.",
+  "reviewPeriodSeconds": "After each delivery I have 7 days to approve it or ask for changes; with no answer the provider can claim the payment. At most 2 change requests per milestone.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name from the invoice page; review terms added by the adaptation rule"
+}

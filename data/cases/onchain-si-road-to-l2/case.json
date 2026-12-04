@@ -1,0 +1,53 @@
+{
+ "id": "onchain-si-road-to-l2",
+ "split": "final",
+ "origin": {
+  "kind": "real",
+  "source": "smart-invoice-gnosis",
+  "chain": "gnosis",
+  "address": "0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+  "url": "https://app.smartinvoice.xyz/invoice/gnosis/0x6d86C9F51e4C5fD7775C6EfC47FF441285181f08",
+  "note": "Amounts are WXDAI, a stablecoin pegged 1:1 to the US dollar, written here as USD. Milestone titles are the generic titles shown for the invoice."
+ },
+ "agreement": "private:onchain-si-road-to-l2.txt",
+ "currency": "USD",
+ "gold": {
+  "name": "Road to L2: Phase 1 - Allowing Raids on Optimism Chain",
+  "milestones": [
+   {
+    "title": "Milestone 1",
+    "amount": "400"
+   },
+   {
+    "title": "Milestone 2",
+    "amount": "500"
+   },
+   {
+    "title": "Milestone 3",
+    "amount": "500"
+   },
+   {
+    "title": "Milestone 4",
+    "amount": "500"
+   },
+   {
+    "title": "Milestone 5",
+    "amount": "500"
+   }
+  ],
+  "reviewPeriodDays": null,
+  "changeRequestLimit": null,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2024-08-12)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "5 payments in order: $400 for Milestone 1; $500 for Milestone 2; $500 for Milestone 3; $500 for Milestone 4; $500 for Milestone 5.",
+  "reviewPeriodSeconds": "There is no review period.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name from the invoice page"
+}

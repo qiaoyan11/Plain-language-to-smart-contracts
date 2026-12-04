@@ -1,0 +1,53 @@
+{
+ "id": "onchain-si-nouns-proposal-builder",
+ "split": "final",
+ "origin": {
+  "kind": "real",
+  "source": "smart-invoice-gnosis",
+  "chain": "gnosis",
+  "address": "0x4E966B685D73f7321d8F3748Ce74bd1b72aA693f",
+  "url": "https://app.smartinvoice.xyz/invoice/gnosis/0x4E966B685D73f7321d8F3748Ce74bd1b72aA693f",
+  "note": "Amounts are WXDAI, a stablecoin pegged 1:1 to the US dollar, written here as USD. Milestone titles are the generic titles shown for the invoice."
+ },
+ "agreement": "private:onchain-si-nouns-proposal-builder.txt",
+ "currency": "USD",
+ "gold": {
+  "name": "Feature Built Nouns Proposal Builder",
+  "milestones": [
+   {
+    "title": "Milestone 1",
+    "amount": "2000"
+   },
+   {
+    "title": "Milestone 2",
+    "amount": "3000"
+   },
+   {
+    "title": "Milestone 3",
+    "amount": "6000"
+   },
+   {
+    "title": "Milestone 4",
+    "amount": "3000"
+   },
+   {
+    "title": "Milestone 5",
+    "amount": "1250"
+   }
+  ],
+  "reviewPeriodDays": null,
+  "changeRequestLimit": null,
+  "unsupportedTerms": [
+   "the client can withdraw the remaining funds after the safety-valve date (2024-12-17)",
+   "disputes go to an arbitration provider"
+  ]
+ },
+ "answers": {
+  "default": "Please use what the agreement says.",
+  "milestones": "5 payments in order: $2,000 for Milestone 1; $3,000 for Milestone 2; $6,000 for Milestone 3; $3,000 for Milestone 4; $1,250 for Milestone 5.",
+  "reviewPeriodSeconds": "There is no review period.",
+  "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
+ },
+ "reviewers": [],
+ "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name from the invoice page"
+}
