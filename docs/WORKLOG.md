@@ -83,6 +83,16 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-05 · Xiangyi Zhu · 链上案例试跑完成；final 冻结为 eval-v1；正式实验已开始
+
+- 不冻结的试跑（26 个链上案例 × A/B/C × 1 遍）：微调模型 78/78 通过，0 次修复；未微调模型 0/78，全部是 `model_error`（输出格式不对，没到编译）。没有工具故障，案例不用改。
+- A/B/C 三种设置结果相同：微调模型没用到修复，未微调模型的失败轮不到修复。这批案例说明不了修复有没有用。
+- 全部通过的原因：链上托管合约的结构（全款存入、按顺序放款）正是我们支持的那一种，只有金额和里程碑数是真实的。知识产权、适用法律、仲裁这类条款不在范围内。
+- 试跑结果只在 Modal 卷 `agent2-finetune` 的 `experiments/onchain-*-trial` 下，报告不使用。
+- 已冻结：`npm run cases:freeze -- --version eval-v1`，32 个 final 案例。我这台机器没有协议文本，冻结只记录了 `case.json`。
+- 正式实验（冻结后）：`onchain-ft-final` 微调模型 3 遍，`onchain-base-final` 未微调模型 1 遍，在 Modal 上跑。gpt-5.4-mini 那一组仍由 Toby 跑。
+- 需要老板决定：无。
+
 ### 2026-12-05 · Xiangyi Zhu · 删掉从未存款的链上案例，剩 26 个；冻结检查的修复已验证
 
 - 删除 `onchain-si-nouns-builder-escrow` 和它的 `-review` 版本，以及两个评分文件。原因：这份合约链上从来没有人存过钱，不符合“至少存过一笔钱”的筛选规则（Toby 发现，我之前读到它存款和放款都是 0）。
