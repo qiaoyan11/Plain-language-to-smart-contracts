@@ -83,6 +83,15 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-05 · Xiangyi Zhu · 删掉从未存款的链上案例，剩 26 个；冻结检查的修复已验证
+
+- 删除 `onchain-si-nouns-builder-escrow` 和它的 `-review` 版本，以及两个评分文件。原因：这份合约链上从来没有人存过钱，不符合“至少存过一笔钱”的筛选规则（Toby 发现，我之前读到它存款和放款都是 0）。
+- 现在链上案例是 13 份合约 × 2 = 26 个；final 一共 32 个（26 + 原来的 6 份真实合同）。`data/manifest.csv` 的说明从 Eleven 改成 Ten。
+- Toby 的 207d03e 修好了冻结检查：没有协议文本的机器也能冻结和跑 final。在我这台没有文本的机器上跑了 `tests/cases-freeze.test.cjs`，5 项全过。
+- 约定的顺序：先不冻结试跑一轮（`--allow-unfrozen`，每个模型 1 遍），案例没问题后再冻结，然后正式跑；报告只用冻结后那一轮的数字。
+- 分工：微调模型 3 遍、未微调模型 1 遍由我在 Modal 上跑；gpt-5.4-mini 那一组由 Toby 用自己的 key 跑。
+- 需要老板决定：无。
+
 ### 2026-12-04 · Xiangyi Zhu · 核对并签名 Toby 的 28 个链上案例，生成评分测试（未冻结、未跑模型）
 
 - 核对：14 份 Smart Invoice 托管合约（Gnosis 11 份、Base 3 份），逐份读合约的 `getAmounts()`、`total()` 和代币，28 个案例的金额、里程碑数、币种全部与链上一致。前 6 份另外对照了 invoice 页面。
