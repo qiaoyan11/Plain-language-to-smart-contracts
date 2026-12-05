@@ -34,7 +34,8 @@ function main(argv) {
   if (duplicates.length) failed = true;
   const frozen = checkFrozen(cases);
   if (frozen.frozen) {
-    console.log(`Freeze ${frozen.version} (${frozen.frozenAt}): ${frozen.problems.length ? 'CHANGED' : 'unchanged'}`);
+    console.log(`Freeze ${frozen.version} (${frozen.frozenAt}): ${frozen.problems.length ? 'CHANGED' : 'unchanged'}`
+      + (frozen.textsNotCompared ? ` (${frozen.textsNotCompared} agreement text(s) not compared: they are not both in the freeze and on this machine)` : ''));
     for (const p of frozen.problems) console.log(`  - ${p}`);
     if (frozen.problems.length) failed = true;
   } else console.log('The final split is not frozen yet.');
@@ -48,7 +49,9 @@ function main(argv) {
     if (!/^[A-Za-z0-9._-]{1,40}$/.test(version ?? '') || argv.indexOf('--version') < 0) throw new Error('Give a version: npm run cases:freeze -- --version eval-v1');
     if (failed) throw new Error('Fix the problems above before freezing.');
     if (frozen.frozen) throw new Error('Already frozen. A new version needs a new decision: delete FROZEN.json on purpose and say so in the report.');
-    if (!fin.length || fin.some(c => !c.hasText)) throw new Error('Every final case needs its agreement text on this machine to freeze.');
+    if (!fin.length) throw new Error('There are no final cases to freeze.');
+    const textless = fin.filter(c => !c.hasText).length;
+    if (textless) console.log(`${textless} final case(s) have no agreement text on this machine: the freeze records only their case.json.`);
     const record = { version, frozenAt: new Date().toISOString(), files: freezeHashes(cases) };
     fs.writeFileSync(path.join(CASES, 'FROZEN.json'), JSON.stringify(record, null, 2) + '\n');
     console.log(`Frozen ${fin.length} final case(s) as ${version}. Commit data/cases/FROZEN.json now.`);

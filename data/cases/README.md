@@ -102,7 +102,11 @@ with automatic checks, not from a person.
 
 When the final cases are ready: `npm run cases:check`, then
 `npm run cases:freeze -- --version eval-v1` and commit `data/cases/FROZEN.json`. The experiment
-refuses the final split until it is frozen and stops if a frozen file changes. The checker also
+refuses the final split until it is frozen and stops if a frozen file changes. The freeze records
+every final `case.json` and the agreement texts on the freezing machine. Since `data/private` is not
+in git, a text is compared only where both the freeze and the machine have it; every `case.json` is
+compared everywhere, so anyone can freeze and a teammate or a cloud run without the texts can run
+the final split. EDGAR and CUAD texts stay pinned by `textSha256` in their `case.json`. The checker also
 fails when a development and a final agreement share a template, an SEC filer or the same
 milestones, and when a text differs from its `textSha256`. Without the texts (before
 `npm run cases:restore`) it says how many cases it could not compare.

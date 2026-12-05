@@ -160,16 +160,27 @@ function freezeHashes(cases, dir = CASES) {
   return files;
 }
 
+// Every final case.json must match the freeze. Agreement texts live in data/private, outside git, so a text is
+// compared only when both the freeze and this machine have it: whoever freezes, a teammate or a cloud run without
+// the texts still checks every case.json. (EDGAR and CUAD texts are also pinned by textSha256 inside case.json.)
 function checkFrozen(cases, dir = CASES) {
   const file = path.join(dir, 'FROZEN.json');
   if (!fs.existsSync(file)) return { frozen: false, problems: [] };
   const frozen = JSON.parse(fs.readFileSync(file, 'utf8')), now = freezeHashes(cases, dir), problems = [];
+  const isText = name => !name.endsWith('/case.json');
+  let textsNotCompared = 0;
   for (const [name, hash] of Object.entries(frozen.files)) {
-    if (!(name in now)) problems.push(`${name} is missing or no longer final`);
-    else if (now[name] !== hash) problems.push(`${name} changed after the freeze`);
+    if (!(name in now)) {
+      if (isText(name)) textsNotCompared += 1;
+      else problems.push(`${name} is missing or no longer final`);
+    } else if (now[name] !== hash) problems.push(`${name} changed after the freeze`);
   }
-  for (const name of Object.keys(now)) if (!(name in frozen.files)) problems.push(`${name} was added after the freeze`);
-  return { frozen: true, version: frozen.version, frozenAt: frozen.frozenAt, problems };
+  for (const name of Object.keys(now)) {
+    if (name in frozen.files) continue;
+    if (isText(name) && `${name.split('/')[0]}/case.json` in frozen.files) textsNotCompared += 1;
+    else problems.push(`${name} was added after the freeze`);
+  }
+  return { frozen: true, version: frozen.version, frozenAt: frozen.frozenAt, problems, textsNotCompared };
 }
 
 // The prompts the agents send, frozen for the experiments: any later change is visible.

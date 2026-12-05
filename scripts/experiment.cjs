@@ -145,7 +145,7 @@ async function run(flags) {
   const scoring = flags['no-scoring'] ? null : require('../scoring/harness.cjs');
   const scoringOn = Boolean(scoring?.available());
   const config = { name: flags.name, split: flags.split, settings, runs, maxRepairs, model, modelLabel: flags['model-label'] ?? model,
-    servedLocally: local, promptsFrozen: prompts.frozen ? { frozenAt: prompts.frozenAt, intact: !prompts.problems.length } : null, frozen: frozen.frozen ? { version: frozen.version, frozenAt: frozen.frozenAt, intact: !frozen.problems.length } : null,
+    servedLocally: local, promptsFrozen: prompts.frozen ? { frozenAt: prompts.frozenAt, intact: !prompts.problems.length } : null, frozen: frozen.frozen ? { version: frozen.version, frozenAt: frozen.frozenAt, intact: !frozen.problems.length, textsNotCompared: frozen.textsNotCompared } : null,
     cases: cases.map(c => ({ id: c.id, origin: c.origin.kind, hash: sha256(JSON.stringify(c.gold) + c.currency) })),
     scoringSuite: scoringOn ? scoring.suiteVersion() : null };
   const dir = dirOf(flags.name), configFile = path.join(dir, 'config.json'), resultsFile = path.join(dir, 'results.jsonl');
