@@ -83,6 +83,15 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-04 · Xiangyi Zhu · 核对并签名 Toby 的 28 个链上案例，生成评分测试（未冻结、未跑模型）
+
+- 核对：14 份 Smart Invoice 托管合约（Gnosis 11 份、Base 3 份），逐份读合约的 `getAmounts()`、`total()` 和代币，28 个案例的金额、里程碑数、币种全部与链上一致。前 6 份另外对照了 invoice 页面。
+- 签名：28 个 `case.json` 的 `reviewers` 填了 Xiangyi Zhu。`cases:check`：50 个有效案例，其中 final 34 个。
+- 评分测试：`scoring:generate` 写出 34 个文件；`scoring:check` 在参考合约上全部通过（原版 13–15 项，改编版 20–22 项）。
+- 要注意：有 5 份合约链上没有付清（nouns-builder-escrow 和 rip-147 放款为 0，business-development、escrow-0x7e37、raidguild-dune 部分放款），报告里不要写“都付过款”。
+- 冻结没做，原因：`FROZEN.json` 会记录本机有的协议文本的哈希。我这台机器和 Modal 都没有 `data/private` 里的文本，Toby 的机器有，所以谁冻结，另一边跑 final 时都会被 `checkFrozen` 拦下。
+- 需要老板决定：由谁冻结、文本哈希这件事怎么处理；28 个案例 × A/B/C × 3 遍 = 每个模型 252 次，是否全跑；gpt-5.4-mini 那组由谁的 key 跑。
+
 ### 2026-12-03 · Xiangyi Zhu · Agent 2 合并模型已上传到团队 HuggingFace 组织
 
 - 做了什么：在云端把适配器合并进基座模型，上传到私有仓库 `Agentic-AI-Group-8/accord-agent2`，供 Mac 本地演示用。

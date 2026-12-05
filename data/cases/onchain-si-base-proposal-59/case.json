@@ -44,6 +44,8 @@
   "reviewPeriodSeconds": "There is no review period.",
   "unsupportedTerms": "Those terms stay in our written agreement; the contract only needs to hold the milestone payments."
  },
- "reviewers": [],
+ "reviewers": [
+    "Xiangyi Zhu (amounts, milestone count and token compared with getAmounts() of the escrow contract on Base, 2026-12-04)"
+  ],
  "goldMethod": "read from the chain: amounts from the LogNewInvoice event of the Smart Invoice factory, name and milestone titles from the invoice page"
 }
