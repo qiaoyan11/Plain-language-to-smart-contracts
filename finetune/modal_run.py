@@ -91,14 +91,14 @@ def evaluate(label, name, *serve_args):
     with_server(name, serve_args, [sys.executable, '-m', 'finetune.evaluate', '--label', label, '--max-repairs', '3'])
 
 
-def experiment(name, label, served, split, runs, serve_args):
+def experiment(name, label, served, split, runs, serve_args, extra=()):
     """The team A/B/C experiment (docs/EVALUATION.md) for one served model; results stay on the volume."""
     Path('/vol/experiments', name).mkdir(parents=True, exist_ok=True)
     link = Path('/repo/experiments', name)
     if not link.exists():
         link.symlink_to(f'/vol/experiments/{name}')
     with_server(served, serve_args, ['npm', 'run', 'experiment', '--', 'run', '--name', name, '--split', split,
-                                     '--runs', str(runs), '--jobs', '1', '--model-label', label])
+                                     '--runs', str(runs), '--jobs', '1', '--model-label', label, *extra])
     run('npm', 'run', 'experiment', '--', 'report', '--name', name)
     volume.commit()
 
@@ -165,3 +165,18 @@ def team_experiment(split: str = 'development', runs: int = 1, tag: str = 'dev')
     """Section 5.8: the fine-tuned model, then the base model, on the team agreements."""
     experiment(f'ft-7b-{tag}', 'qwen2.5-coder-7b-ft', 'coder-ft', split, runs, ['--adapter', ADAPTER])
     experiment(f'base-7b-{tag}', 'qwen2.5-coder-7b-base', 'coder-base', split, runs, [])
+
+
+@app.function(gpu=GPU, timeout=20 * HOURS, volumes={'/vol': volume})
+def onchain_experiment(model: str = 'ft', runs: int = 1, tag: str = 'trial', unfrozen: bool = True):
+    """The on-chain escrow cases (data/cases/onchain-si-*) for one model: 'ft' or 'base'.
+    A trial before the case freeze passes --allow-unfrozen; after the freeze, run with --no-unfrozen."""
+    cases = sorted(p.name for p in Path('/repo/data/cases').glob('onchain-si-*') if (p / 'case.json').exists())
+    extra = ['--cases', ','.join(cases)] + (['--allow-unfrozen'] if unfrozen else [])
+    if model == 'ft':
+        experiment(f'onchain-ft-{tag}', 'qwen2.5-coder-7b-ft', 'coder-ft', 'final', runs, ['--adapter', ADAPTER], extra)
+    elif model == 'base':
+        experiment(f'onchain-base-{tag}', 'qwen2.5-coder-7b-base', 'coder-base', 'final', runs, [], extra)
+    else:
+        raise SystemExit("model must be 'ft' or 'base'")
+
