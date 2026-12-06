@@ -9,10 +9,9 @@ Once, by the owner of the Modal account:
     modal secret create accord-models HF_TOKEN=<read token of the organization> API_KEY="$KEY"
 Deploy (prints one URL per agent and keeps running after the terminal closes):
     AGENT1_REPO=Agentic-AI-Group-8/<agent1 bf16 repo> AGENT2_REPO=Agentic-AI-Group-8/<agent2 repo> \\
-    AGENT3_REPO=Agentic-AI-Group-8/<agent3 merged repo> modal deploy finetune/modal_deploy.py
-Each repository holds a merged model in Hugging Face format, for example from
-    python -m finetune.merge --base Qwen/Qwen3-4B-Instruct-2507 --adapter <LoRA folder> \\
-        --out <folder> --push Agentic-AI-Group-8/accord-agent3
+    AGENT3_REPO=Agentic-AI-Group-8/agent3-qwen3-4b-intent-lora-formal-v1 modal deploy finetune/modal_deploy.py
+AGENT1_REPO and AGENT2_REPO hold merged models in Hugging Face format. AGENT3_REPO holds only Agent 3's
+LoRA adapter: the server downloads the pinned base Qwen3-4B-Instruct-2507 and vLLM applies the adapter.
 In Railway, and in .env for the app on your own computer (npm run demo:live), set for each agent:
 AGENTn_BASE_URL=<URL>/v1, AGENTn_MODEL=accord-agent1, accord-agent2 or accord-agent3,
 AGENTn_API_KEY=$KEY, AGENT1_TIMEOUT_SECONDS=300, AGENT2_TIMEOUT_SECONDS=600,
@@ -69,9 +68,32 @@ def agent2():
     start_vllm('accord-agent2')
 
 
+# The base model Agent 3's adapter was trained and evaluated on (experiments/agent3-formal-v1).
+AGENT3_BASE = ('Qwen/Qwen3-4B-Instruct-2507', 'cdbee75f17c01a7cc42f958dc650907174af0554')
+
+
+def start_vllm_lora(name, base, max_len):
+    import subprocess
+    from huggingface_hub import snapshot_download
+    base_repo, base_revision = base
+    base_path, adapter = f'/models/{base_repo}', os.environ['MODEL_REPO']
+    adapter_path = f'/models/{adapter}'
+    if not os.path.exists(os.path.join(base_path, 'config.json')):  # first start only
+        snapshot_download(base_repo, revision=base_revision, local_dir=base_path)
+        volume.commit()
+    if not os.path.exists(os.path.join(adapter_path, 'adapter_config.json')):
+        snapshot_download(adapter, local_dir=adapter_path)
+        volume.commit()
+    # Requests name the adapter (`name`); the bare base model is served under another name.
+    subprocess.Popen(['vllm', 'serve', base_path, '--served-model-name', f'{name}-base',
+                      '--enable-lora', '--lora-modules', f'{name}={adapter_path}', '--max-lora-rank', '16',
+                      '--host', '0.0.0.0', '--port', '8000', '--max-model-len', str(max_len), '--enforce-eager',
+                      '--api-key', os.environ['API_KEY']])
+
+
 @app.function(**options('agent3'))
 @modal.concurrent(max_inputs=8)
 @modal.web_server(port=8000, startup_timeout=900)
 def agent3():
     # Agent 3 classifies one short message against the escrow state, so 4,096 tokens are plenty.
-    start_vllm('accord-agent3', max_len=4096)
+    start_vllm_lora('accord-agent3', AGENT3_BASE, max_len=4096)
