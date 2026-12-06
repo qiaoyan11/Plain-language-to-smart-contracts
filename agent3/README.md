@@ -44,9 +44,10 @@ or `unverified` (no matching receipt).
 AGENT3_MODE=live .venv/bin/python -m agent3 shared/examples/planAction.request.json   # one model call
 ```
 
-The model is gpt-5.6-luna; it needs `OPENAI_API_KEY`. A self-hosted OpenAI-compatible model can be
-used with `AGENT3_BASE_URL` and `AGENT3_MODEL`. The model call times out after 25 seconds
-(`AGENT3_TIMEOUT_SECONDS`).
+The model is gpt-5.6-luna; it needs `OPENAI_API_KEY`. Our fine-tuned Qwen3-4B, or any other
+OpenAI-compatible server, is used by setting `AGENT3_BASE_URL` and `AGENT3_MODEL`
+([serving it on a rented GPU](../finetune/agent3/VAST_DEPLOYMENT.md)). The model call times out after
+25 seconds (`AGENT3_TIMEOUT_SECONDS`).
 
 In the web app (`npm run demo:live`), open a deployed project and use **Ask in plain language**.
 The endpoints are `POST /api/projects/:id/plans` with `{message}`, then
@@ -69,6 +70,11 @@ npm run test:agent3                                                   # offline
 - A critical error is a ready action when the right answer was to ask or refuse, or a ready action
   with the wrong action or milestone.
 - With `--name`, the reports and a summary are written to `experiments/<name>/`.
+
+The fine-tuned model was also compared with gpt-5.6-luna and the untuned Qwen3-4B on these 32
+requests, on 80 synthetic requests and on 40 independently written blind requests, all frozen
+before training: [experiments/agent3-formal-v1/summary.md](../experiments/agent3-formal-v1/summary.md).
+Training data and procedure: [finetune/agent3/README.md](../finetune/agent3/README.md).
 
 ## Limits
 

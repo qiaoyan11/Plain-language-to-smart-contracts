@@ -1,0 +1,9 @@
+{
+  "frozenDate": "2026-12-06",
+  "baseCommit": "96cf34659a7ddcc5b4ad45316c6ee114696202f1",
+  "files": {
+    "finetune/agent3/requests/test.json": "sha256:9bf66618994ce5209efe350dd2905139ae9b70f7cd892cefb048c377f4190b49",
+    "finetune/agent3/requests/blind.json": "sha256:a663ffe27aabb20d4a2c1122ecc029ff053933e0d4fcddac856c534c9a7b74eb",
+    "agent3/cases/cases.json": "sha256:6ca8f60c13abfcbc7ae02cf72302d14ee1243f85b77ba57e06861b9001e684e9"
+  }
+}

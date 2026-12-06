@@ -1,0 +1,673 @@
+[
+  {
+    "id": "pilot-01",
+    "seedId": "pilot-seed-01",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "https://support.upwork.com/hc/en-us/articles/40525949818387-Why-was-money-released-without-my-approval",
+    "accessed": "2026-12-05",
+    "message": "Is the beta installment still being held, or did it go out?",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799996400
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "query",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    },
+    "user": "<<<MESSAGE\nIs the beta installment still being held, or did it go out?\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, in review\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-02",
+    "seedId": "pilot-seed-02",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "https://support.upwork.com/hc/en-us/articles/360000990428-What-happens-to-the-money-I-deposit-for-future-milestone-payments?mobile_site=true",
+    "accessed": "2026-12-05",
+    "message": "Reserve the project funds in escrow so we can get started.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": false,
+          "amountWei": "1000000000000000"
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000"
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000"
+        }
+      ],
+      "transactions": []
+    },
+    "label": {
+      "kind": "deposit",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "deposit",
+      "milestoneId": null
+    },
+    "user": "<<<MESSAGE\nReserve the project funds in escrow so we can get started.\nMESSAGE>>>\nfunded: false\nreview period: none\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | unpaid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-03",
+    "seedId": "pilot-seed-03",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "https://support.upwork.com/hc/en-us/articles/17974824831507--Review-and-pay-for-fixed-price-contracts-and-milestones",
+    "accessed": "2026-12-05",
+    "message": "The beta build is ready to ship. Release its installment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799996400
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    },
+    "user": "<<<MESSAGE\nThe beta build is ready to ship. Release its installment.\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, in review\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-04",
+    "seedId": "pilot-seed-04",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "message": "付款吧。",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799996400
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    },
+    "user": "<<<MESSAGE\n付款吧。\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, in review\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-05",
+    "seedId": "pilot-seed-05",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "message": "Pay for the beta build next Friday.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799996400
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "user": "<<<MESSAGE\nPay for the beta build next Friday.\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, in review\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-06",
+    "seedId": "pilot-seed-06",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "message": "I've handed over the beta build for your review.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 2
+    },
+    "user": "<<<MESSAGE\nI've handed over the beta build for your review.\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-07",
+    "seedId": "pilot-seed-07",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "https://support.upwork.com/hc/en-us/articles/17974824831507--Review-and-pay-for-fixed-price-contracts-and-milestones",
+    "accessed": "2026-12-05",
+    "message": "El beta falla al arrancar. Corrígelo antes de que lo apruebe.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799996400
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "requestChanges",
+      "milestoneId": 2
+    },
+    "user": "<<<MESSAGE\nEl beta falla al arrancar. Corrígelo antes de que lo apruebe.\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, in review\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-08",
+    "seedId": "pilot-seed-08",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "message": "My beta delivery went unanswered through the whole review period. Release my installment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799913600
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "claimMilestone",
+      "milestoneId": 2
+    },
+    "user": "<<<MESSAGE\nMy beta delivery went unanswered through the whole review period. Release my installment.\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, review ended\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-09",
+    "seedId": "pilot-seed-09",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "message": "Please return the escrow money to me and close this job.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799996400
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "user": "<<<MESSAGE\nPlease return the escrow money to me and close this job.\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, in review\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-10",
+    "seedId": "pilot-seed-10",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "message": "Thanks for walking me through the process.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 1799996400
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000",
+          "changeRequests": 0,
+          "deliveredAt": 0
+        }
+      ],
+      "transactions": [],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800000000,
+        "changeRequestLimit": 2
+      }
+    },
+    "label": {
+      "kind": "unclear",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "user": "<<<MESSAGE\nThanks for walking me through the process.\nMESSAGE>>>\nfunded: true\nreview period: 1.0 days\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid, delivered, in review\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  },
+  {
+    "id": "pilot-11",
+    "seedId": "pilot-seed-11",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "message": "I have delivered the work to the client.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "demo-001",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1111111111111111111111111111111111111111",
+      "totalAmountWei": "6000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "paid": true,
+          "amountWei": "1000000000000000"
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "paid": false,
+          "amountWei": "2000000000000000"
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "paid": false,
+          "amountWei": "3000000000000000"
+        }
+      ],
+      "transactions": []
+    },
+    "label": {
+      "kind": "unclear",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "user": "<<<MESSAGE\nI have delivered the work to the client.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation | paid\n2 | Stage 2 delivery: beta version of the game and repository snapshot | unpaid\n3 | Stage 3 delivery: final release, full source code, Android and iOS builds | unpaid"
+  }
+]

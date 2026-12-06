@@ -1,0 +1,3858 @@
+{
+  "test": [
+    {
+      "id": "st-001",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 568,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 593
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-002",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 569,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 594
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-003",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-004",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 593
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-005",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 564,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 591
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-006",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 580,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 606
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-007",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 580,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 606
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-008",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 571,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 597
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-009",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 579,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 606
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-010",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 579,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 606
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-011",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 567,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 592
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-012",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 565,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-013",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 562,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 587
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-014",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 564,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-015",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 560,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 47,
+        "output_tokens_details": {
+          "reasoning_tokens": 18
+        },
+        "total_tokens": 607
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-016",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-017",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 575,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 600
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-018",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 564,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 591
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-019",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 153,
+        "output_tokens_details": {
+          "reasoning_tokens": 125
+        },
+        "total_tokens": 716
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-020",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 568,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 57,
+        "output_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "total_tokens": 625
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-021",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 554,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 579
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-022",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 554,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 579
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-023",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 553,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 578
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-024",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 548,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 573
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-025",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 549,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 576
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-026",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 558,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 585
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-027",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 558,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 585
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-028",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 558,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 584
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-029",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 564,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-030",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 568,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 594
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-031",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 592
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-032",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 593
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-033",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 558,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 585
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-034",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 554,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 579
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-035",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 553,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 578
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-036",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 551,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 62,
+        "output_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "total_tokens": 613
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-037",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 548,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 574
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-038",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 552,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 579
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-039",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 548,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 575
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-040",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 65,
+        "output_tokens_details": {
+          "reasoning_tokens": 38
+        },
+        "total_tokens": 628
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-041",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 562,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 51,
+        "output_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "total_tokens": 613
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-042",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 561,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 586
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-043",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-044",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 590
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-045",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 562,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 589
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-046",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 560,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 587
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-047",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 565,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 592
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-048",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 571,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 597
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-049",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 571,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 128,
+        "output_tokens_details": {
+          "reasoning_tokens": 100
+        },
+        "total_tokens": 699
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-050",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 94,
+        "output_tokens_details": {
+          "reasoning_tokens": 66
+        },
+        "total_tokens": 660
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": false,
+      "differingFields": [
+        "milestoneId"
+      ]
+    },
+    {
+      "id": "st-051",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 578,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 605
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-052",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 591
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-053",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 562,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 587
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-054",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 567,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 592
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-055",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 557,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 583
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-056",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 561,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 588
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-057",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 573,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 72,
+        "output_tokens_details": {
+          "reasoning_tokens": 45
+        },
+        "total_tokens": 645
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-058",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 571,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 597
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 3,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-059",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 561,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 586
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-060",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 556,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 582
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-061",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 582,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 607
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-062",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 580,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 607
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-063",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 580,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 605
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-064",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 581,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 608
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-065",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 578,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 605
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-066",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 577,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 604
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-067",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 582,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 59,
+        "output_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "total_tokens": 641
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-068",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 587,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 45,
+        "output_tokens_details": {
+          "reasoning_tokens": 17
+        },
+        "total_tokens": 632
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-069",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 588,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 58,
+        "output_tokens_details": {
+          "reasoning_tokens": 30
+        },
+        "total_tokens": 646
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-070",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 588,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 614
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-071",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 595,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 622
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-072",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 595,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 622
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-073",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 579,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 120,
+        "output_tokens_details": {
+          "reasoning_tokens": 93
+        },
+        "total_tokens": 699
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": false,
+      "differingFields": [
+        "kind"
+      ]
+    },
+    {
+      "id": "st-074",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 576,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 601
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-075",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": 4,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 581,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 59,
+        "output_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "total_tokens": 640
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": 4,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-076",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 572,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 44,
+        "output_tokens_details": {
+          "reasoning_tokens": 15
+        },
+        "total_tokens": 616
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-077",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 586,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 612
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-078",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 574,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 51,
+        "output_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "total_tokens": 625
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 5,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-079",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 597,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 623
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "st-080",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 580,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 607
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    }
+  ],
+  "blind": [
+    {
+      "id": "bt-001",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 559,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 584
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-002",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 555,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 582
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-003",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 555,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 582
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-004",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 555,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 44,
+        "output_tokens_details": {
+          "reasoning_tokens": 15
+        },
+        "total_tokens": 599
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-005",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 567,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 593
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-006",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 573,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 43,
+        "output_tokens_details": {
+          "reasoning_tokens": 15
+        },
+        "total_tokens": 616
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-007",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 578,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 605
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-008",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 569,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 595
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-009",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 559,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 584
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-010",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 555,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 581
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-011",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 548,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 573
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-012",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 551,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 576
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-013",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 549,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 106,
+        "output_tokens_details": {
+          "reasoning_tokens": 79
+        },
+        "total_tokens": 655
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-014",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 545,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 570
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-015",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 548,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 575
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-016",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 553,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 580
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-017",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 115,
+        "output_tokens_details": {
+          "reasoning_tokens": 86
+        },
+        "total_tokens": 681
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": false,
+      "differingFields": [
+        "milestoneId"
+      ]
+    },
+    {
+      "id": "bt-018",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 557,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 70,
+        "output_tokens_details": {
+          "reasoning_tokens": 41
+        },
+        "total_tokens": 627
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-019",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 562,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 99,
+        "output_tokens_details": {
+          "reasoning_tokens": 72
+        },
+        "total_tokens": 661
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-020",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 550,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 92,
+        "output_tokens_details": {
+          "reasoning_tokens": 63
+        },
+        "total_tokens": 642
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": false,
+      "differingFields": [
+        "kind"
+      ]
+    },
+    {
+      "id": "bt-021",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 554,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 581
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-022",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 554,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 579
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-023",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 562,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 587
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-024",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 554,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 93,
+        "output_tokens_details": {
+          "reasoning_tokens": 66
+        },
+        "total_tokens": 647
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-025",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 567,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 26,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 593
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-026",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 569,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 51,
+        "output_tokens_details": {
+          "reasoning_tokens": 23
+        },
+        "total_tokens": 620
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-027",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 574,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 601
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-028",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 51,
+        "output_tokens_details": {
+          "reasoning_tokens": 23
+        },
+        "total_tokens": 614
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-029",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 563,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 59,
+        "output_tokens_details": {
+          "reasoning_tokens": 31
+        },
+        "total_tokens": 622
+      },
+      "frozenLabel": {
+        "kind": "unclear",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-030",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 552,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 579
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 6,
+        "language": "en"
+      },
+      "agrees": false,
+      "differingFields": [
+        "milestoneId"
+      ]
+    },
+    {
+      "id": "bt-031",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 570,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 595
+      },
+      "frozenLabel": {
+        "kind": "deposit",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-032",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 572,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 599
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-033",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 570,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 47,
+        "output_tokens_details": {
+          "reasoning_tokens": 18
+        },
+        "total_tokens": 617
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-034",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 569,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 25,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 594
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-035",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 579,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 52,
+        "output_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "total_tokens": 631
+      },
+      "frozenLabel": {
+        "kind": "submitDelivery",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-036",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 586,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 113,
+        "output_tokens_details": {
+          "reasoning_tokens": 85
+        },
+        "total_tokens": 699
+      },
+      "frozenLabel": {
+        "kind": "requestChanges",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-037",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 594,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 59,
+        "output_tokens_details": {
+          "reasoning_tokens": 30
+        },
+        "total_tokens": 653
+      },
+      "frozenLabel": {
+        "kind": "claimMilestone",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-038",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 586,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 67,
+        "output_tokens_details": {
+          "reasoning_tokens": 40
+        },
+        "total_tokens": 653
+      },
+      "frozenLabel": {
+        "kind": "query",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    },
+    {
+      "id": "bt-039",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": 1,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 585,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 171,
+        "output_tokens_details": {
+          "reasoning_tokens": 142
+        },
+        "total_tokens": 756
+      },
+      "frozenLabel": {
+        "kind": "unsupported",
+        "milestoneId": 2,
+        "language": "en"
+      },
+      "agrees": false,
+      "differingFields": [
+        "kind"
+      ]
+    },
+    {
+      "id": "bt-040",
+      "model": "gpt-6.1-sol",
+      "teacherLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "usage": {
+        "input_tokens": 566,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 27,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 593
+      },
+      "frozenLabel": {
+        "kind": "acceptMilestone",
+        "milestoneId": null,
+        "language": "en"
+      },
+      "agrees": true,
+      "differingFields": []
+    }
+  ]
+}

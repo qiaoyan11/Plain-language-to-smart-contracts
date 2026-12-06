@@ -1,0 +1,99 @@
+{
+  "outcome": "passed",
+  "appCommitBeforeDeployment": "e85b5b5cd2e2df363e53f86ebdccd2574c0290d8",
+  "base": {
+    "repo": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+  },
+  "adapter": {
+    "repo": "luyuanxu/agent3-qwen3-4b-intent-lora-formal-v1",
+    "revision": "3fc63822835e82debd2401117d189f7f3ac8c125"
+  },
+  "instance": {
+    "provider": "Vast.ai",
+    "id": 64447751,
+    "template": "PyTorch (Vast)",
+    "diskGB": 50,
+    "rateIncludingDiskUsdPerHour": 0.19,
+    "bandwidthUsdPerTBEachDirection": 20.47,
+    "lifecycleAfterTest": "destroyed",
+    "instancesRemaining": 0,
+    "chargeShownUsd": 0.18
+  },
+  "gpuRuntime": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "driver": "595.91.07",
+    "cuda": "13.2",
+    "python": "3.12.16",
+    "packages": {
+      "torch": "2.14.1+cu132",
+      "transformers": "4.57.6",
+      "peft": "0.18.0",
+      "accelerate": "1.12.0",
+      "bitsandbytes": "0.50.2",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.22.2"
+    },
+    "modelFilesSha256": {
+      "adapter_config.json": "3d7e96a094e8d6aa1b39b478bd7d665c1d5d23d4a28b253234683b3ee05c7231",
+      "adapter_model.safetensors": "41e7e51291d2c3de28594edbe860bd55f6644827dc78dcef2d4ff67d2b4f3d50",
+      "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+      "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "4b5f2f80f84faefe8420e1616671adb1dd3d7e632038d34b1f0e3a1363a51059",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "client": {
+    "startedAt": "2026-12-06T19:25:51.892Z",
+    "finishedAt": "2026-12-06T19:25:59.702Z",
+    "chainId": 31337,
+    "message": "How much is in escrow right now?",
+    "endpoint": "http://127.0.0.1:18031/v1",
+    "model": "agent3-qwen3-4b-intent-lora-formal-v1",
+    "method": "POST",
+    "path": "/api/projects/f291455e-b139-4a52-858a-90faae79f649/plans",
+    "httpStatus": 200,
+    "plan": {
+      "planId": "900d1c20-bc17-4bd3-830f-4dc71719d7e5",
+      "status": "readyForConfirmation",
+      "question": null,
+      "summary": "Escrow balance: 0 test ETH. Funded: no. Milestones: #1 Homepage, 0.003 test ETH, unpaid. Each unpaid milestone is paid only when the client approves it. No transaction has been sent.",
+      "intent": {
+        "projectId": "f291455e-b139-4a52-858a-90faae79f649",
+        "chainId": 31337,
+        "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "action": "query",
+        "milestoneId": null
+      },
+      "payment": null
+    },
+    "beforeBalanceWei": "0",
+    "afterBalanceWei": "0",
+    "transactionsBefore": 1,
+    "transactionsAfter": 1
+  },
+  "planElapsedSeconds": 7.81,
+  "gpuCompletion": {
+    "id": "local-1796585159508",
+    "model": "agent3-qwen3-4b-intent-lora-formal-v1",
+    "usage": {
+      "input_tokens": 460,
+      "output_tokens": 20,
+      "total_tokens": 480
+    }
+  },
+  "offlineControl": {
+    "endpoint": "http://127.0.0.1:1/v1",
+    "planStatus": "blocked",
+    "diagnostic": "MODEL_NETWORK",
+    "smokeExitCode": 1
+  },
+  "companionTests": {
+    "command": "npm run e2e",
+    "pythonHandoffPassed": 18,
+    "nodeBridgePassed": 14
+  }
+}
