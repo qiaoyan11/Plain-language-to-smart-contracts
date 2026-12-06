@@ -156,7 +156,11 @@ npm run test:eval        # evaluation pipeline
 
 ## Team
 
-Jiahao Zhang, Xiangyi Zhu, Jiahao Wang and Luyuan Xu.
+- **Jiahao Zhang**: project lead. Built the base pipeline and the end-to-end workflow, integrated
+  the modules, prepared the data and coordinated the team.
+- **Jiahao Wang**: Agent 1 fine-tuning and evaluation.
+- **Xiangyi Zhu**: Agent 2 fine-tuning and evaluation.
+- **Luyuan Xu**: Agent 3 fine-tuning and evaluation.
 
 ## License and data
 
