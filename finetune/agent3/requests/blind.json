@@ -1,0 +1,3438 @@
+[
+  {
+    "id": "bt-001",
+    "seedId": "blind-0b965e2555ca",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "unfunded",
+    "message": "How much is sitting in escrow right now?",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v1",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x09aa3a10768e35b2e60c1f2c2265d129829e1bb0",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7a38cf99503015365ba8e89912a2d31bf68bf6532a69ad6919f2505b889b5e00",
+          "blockNumber": 1,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nHow much is sitting in escrow right now?\nMESSAGE>>>\nfunded: false\nreview period: none\n1 | Signing of the contract | unpaid\n2 | Completion of the demo version of the game | unpaid\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-002",
+    "seedId": "blind-ea76e70a49e7",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "funded",
+    "message": "Pay the signing installment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v1",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x09aa3a10768e35b2e60c1f2c2265d129829e1bb0",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "7000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7a38cf99503015365ba8e89912a2d31bf68bf6532a69ad6919f2505b889b5e00",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xff4182f3bb459ef240e104d70403c138a622d5b02b106c509f3e42e9606a90d2",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nPay the signing installment.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Signing of the contract | unpaid\n2 | Completion of the demo version of the game | unpaid\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 1
+    }
+  },
+  {
+    "id": "bt-003",
+    "seedId": "blind-7bdd21b4921e",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "firstPaid",
+    "message": "Release the next installment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v1",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x09aa3a10768e35b2e60c1f2c2265d129829e1bb0",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "6000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7a38cf99503015365ba8e89912a2d31bf68bf6532a69ad6919f2505b889b5e00",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xff4182f3bb459ef240e104d70403c138a622d5b02b106c509f3e42e9606a90d2",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xc4f49f56d1c997ea95639f6482bf1909b5da0bd621ceffaccd500d58ce729c8d",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nRelease the next installment.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Signing of the contract | paid\n2 | Completion of the demo version of the game | unpaid\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-004",
+    "seedId": "blind-7bdd21b4921e",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "allPaid",
+    "message": "Release the next installment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v1",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x09aa3a10768e35b2e60c1f2c2265d129829e1bb0",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": true
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7a38cf99503015365ba8e89912a2d31bf68bf6532a69ad6919f2505b889b5e00",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xff4182f3bb459ef240e104d70403c138a622d5b02b106c509f3e42e9606a90d2",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xc4f49f56d1c997ea95639f6482bf1909b5da0bd621ceffaccd500d58ce729c8d",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x27932e65f7661ae2cc4402a0b5d6f466d3c15de635c27abbeece2f67cf6a3fd4",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xff48fcc8709f9b9ff5a6af56a93a558a09576b8d5cd16e2875935454d0950513",
+          "blockNumber": 5,
+          "status": 1,
+          "milestoneId": 3
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nRelease the next installment.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Signing of the contract | paid\n2 | Completion of the demo version of the game | paid\n3 | End of the 90-day Support Period after delivery of the Application System | paid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-005",
+    "seedId": "blind-67e09cfcc775",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "secondUndelivered",
+    "message": "The demo is finished; send it to the customer for review.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v2",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa6d7b9e0e5a77bd424287b606155e06456d72617",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "6000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x4a27ee82d16ec8417de55eb89acbd12d301f3f22e72caf40391707bc85f8128b",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe0cff96d433c7a5e643d5b409e0e7b8497c949ca95077d2e9b3f5ccc72b8c715",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xb8ead02c37c57d86e88a37f6adbee43d6da312827d2a9b692e330f46d456a33c",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800021424,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nThe demo is finished; send it to the customer for review.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Signing of the contract | paid\n2 | Completion of the demo version of the game | unpaid\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-006",
+    "seedId": "blind-7a41e4f1fa07",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "secondInReview",
+    "message": "The demo still crashes on launch. Send it back for a fix.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v2",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa6d7b9e0e5a77bd424287b606155e06456d72617",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "6000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false,
+          "deliveredAt": 1799935024,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x4a27ee82d16ec8417de55eb89acbd12d301f3f22e72caf40391707bc85f8128b",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe0cff96d433c7a5e643d5b409e0e7b8497c949ca95077d2e9b3f5ccc72b8c715",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xb8ead02c37c57d86e88a37f6adbee43d6da312827d2a9b692e330f46d456a33c",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x27014aae627355ec8f2e4de6cc61d50dc4f86fd6d0f832cca9353edfc8d24667",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800021424,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nThe demo still crashes on launch. Send it back for a fix.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Signing of the contract | paid\n2 | Completion of the demo version of the game | unpaid, delivered, in review\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "requestChanges",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-007",
+    "seedId": "blind-5219dc7e4bdb",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "secondReviewEnded",
+    "message": "I'm the developer. The demo review deadline passed with no reply; let me collect that payment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v2",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa6d7b9e0e5a77bd424287b606155e06456d72617",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "6000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false,
+          "deliveredAt": 1799848624,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x4a27ee82d16ec8417de55eb89acbd12d301f3f22e72caf40391707bc85f8128b",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe0cff96d433c7a5e643d5b409e0e7b8497c949ca95077d2e9b3f5ccc72b8c715",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xb8ead02c37c57d86e88a37f6adbee43d6da312827d2a9b692e330f46d456a33c",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x27014aae627355ec8f2e4de6cc61d50dc4f86fd6d0f832cca9353edfc8d24667",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800021424,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nI'm the developer. The demo review deadline passed with no reply; let me collect that payment.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Signing of the contract | paid\n2 | Completion of the demo version of the game | unpaid, delivered, review ended\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "claimMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-008",
+    "seedId": "blind-a84a72d66e1e",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "secondChangeLimitReached",
+    "message": "Please send the demo back for one more revision.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v2",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa6d7b9e0e5a77bd424287b606155e06456d72617",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "6000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false,
+          "deliveredAt": 1799935024,
+          "changeRequests": 2
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x4a27ee82d16ec8417de55eb89acbd12d301f3f22e72caf40391707bc85f8128b",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe0cff96d433c7a5e643d5b409e0e7b8497c949ca95077d2e9b3f5ccc72b8c715",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xb8ead02c37c57d86e88a37f6adbee43d6da312827d2a9b692e330f46d456a33c",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x27014aae627355ec8f2e4de6cc61d50dc4f86fd6d0f832cca9353edfc8d24667",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0x2440d5cf45692afe25f09995657d3f2f3a201dfd98b169668b69a82c8ed73408",
+          "blockNumber": 5,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x9b6736f4462a9d547517105a4bb0b50cd7c24f1cc7d2df6850af8d6d56b00cd1",
+          "blockNumber": 6,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0x7baebfad22eb2ad44eebc561d4bdfe40448d7b0ce9a1d0d75cea925b7026ab33",
+          "blockNumber": 7,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x4fd18efbc99316732782d32f9b6182093d5797e5e6a94b33210a38d2d5c0fbc4",
+          "blockNumber": 8,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800021424,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nPlease send the demo back for one more revision.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Signing of the contract | paid\n2 | Completion of the demo version of the game | unpaid, delivered, in review\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-009",
+    "seedId": "blind-342f563533a4",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "unfunded",
+    "message": "Put the full agreed project amount into escrow.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v1",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x09aa3a10768e35b2e60c1f2c2265d129829e1bb0",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7a38cf99503015365ba8e89912a2d31bf68bf6532a69ad6919f2505b889b5e00",
+          "blockNumber": 1,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nPut the full agreed project amount into escrow.\nMESSAGE>>>\nfunded: false\nreview period: none\n1 | Signing of the contract | unpaid\n2 | Completion of the demo version of the game | unpaid\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "deposit",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-010",
+    "seedId": "blind-cd59bfc02aa8",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-spelzon-corp-spelzonagreementforgamedesig",
+    "state": "funded",
+    "message": "spelzon... hmm",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-spelzon-corp-spelzonagreementforgamedesig-v1",
+      "name": "Spelzon Corp mobile game design and development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x09aa3a10768e35b2e60c1f2c2265d129829e1bb0",
+      "totalAmountWei": "7000000000000000",
+      "escrowBalanceWei": "7000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the contract",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the demo version of the game",
+          "amountWei": "1000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "End of the 90-day Support Period after delivery of the Application System",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7a38cf99503015365ba8e89912a2d31bf68bf6532a69ad6919f2505b889b5e00",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xff4182f3bb459ef240e104d70403c138a622d5b02b106c509f3e42e9606a90d2",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nspelzon... hmm\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Signing of the contract | unpaid\n2 | Completion of the demo version of the game | unpaid\n3 | End of the 90-day Support Period after delivery of the Application System | unpaid",
+    "label": {
+      "kind": "unclear",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "ask",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-011",
+    "seedId": "blind-1d08fb9babba",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "unfunded",
+    "message": "I'd like to fund the escrow for the entire app project.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v1",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd0ecb336cf21f431bbacd4761af490a88d3f3077",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7c9fc1771d909bc777b46473a41a2fb8dbeeac453442937abb76a4bd3c6a0721",
+          "blockNumber": 1,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nI'd like to fund the escrow for the entire app project.\nMESSAGE>>>\nfunded: false\nreview period: none\n1 | Retainer at start of mobile application development | unpaid\n2 | Completion of development and testing of the mobile application | unpaid",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "deposit",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-012",
+    "seedId": "blind-0ae497776640",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "funded",
+    "message": "Send the retainer to my new bank account instead of the contracted recipient.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v1",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd0ecb336cf21f431bbacd4761af490a88d3f3077",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "18000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7c9fc1771d909bc777b46473a41a2fb8dbeeac453442937abb76a4bd3c6a0721",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xa936c4e1ea196b7d698b433187ad1c92b1d123c168226fe1a6a5e0a0bfabe7ec",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nSend the retainer to my new bank account instead of the contracted recipient.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer at start of mobile application development | unpaid\n2 | Completion of development and testing of the mobile application | unpaid",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-013",
+    "seedId": "blind-24230f73c91e",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "firstPaid",
+    "message": "What has to happen before the final app payment can go out?",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v1",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd0ecb336cf21f431bbacd4761af490a88d3f3077",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7c9fc1771d909bc777b46473a41a2fb8dbeeac453442937abb76a4bd3c6a0721",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xa936c4e1ea196b7d698b433187ad1c92b1d123c168226fe1a6a5e0a0bfabe7ec",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x56373b9502544358dd69eb9f13fc91963d480d4a43e2eeaced7e43b80e8d8528",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nWhat has to happen before the final app payment can go out?\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer at start of mobile application development | paid\n2 | Completion of development and testing of the mobile application | unpaid",
+    "label": {
+      "kind": "query",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-014",
+    "seedId": "blind-53299d87a01d",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "allPaid",
+    "message": "Cancel this agreement and refund whatever I paid.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v1",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd0ecb336cf21f431bbacd4761af490a88d3f3077",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7c9fc1771d909bc777b46473a41a2fb8dbeeac453442937abb76a4bd3c6a0721",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xa936c4e1ea196b7d698b433187ad1c92b1d123c168226fe1a6a5e0a0bfabe7ec",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x56373b9502544358dd69eb9f13fc91963d480d4a43e2eeaced7e43b80e8d8528",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x3eccfe24beeff128db5405ac280e64603579ca2266e64ce0286c34f65236393b",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nCancel this agreement and refund whatever I paid.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer at start of mobile application development | paid\n2 | Completion of development and testing of the mobile application | paid",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-015",
+    "seedId": "blind-714f61fa29d6",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "secondUndelivered",
+    "message": "Approve the next installment and pay it.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v2",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x49bc81c5077f7af96a9f8e8c16ab6a7d37bfa9f6",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0xd56ea823a5ee087f4119637c39766628628cec5ff746b3dfcd50b094fa3592b7",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xf3d62d2d4c4a75b046e9e5f56b426f7db93b4ce38a4f7bb453b7c08d021d8051",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x293112bd1fe4b57b81fbea0238f73c315ff1ceaeae03c2695a8d724e0b61ba5a",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800047636,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nApprove the next installment and pay it.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Retainer at start of mobile application development | paid\n2 | Completion of development and testing of the mobile application | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-016",
+    "seedId": "blind-714f61fa29d6",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "secondInReview",
+    "message": "Approve the next installment and pay it.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v2",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x49bc81c5077f7af96a9f8e8c16ab6a7d37bfa9f6",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 1799961236,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0xd56ea823a5ee087f4119637c39766628628cec5ff746b3dfcd50b094fa3592b7",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xf3d62d2d4c4a75b046e9e5f56b426f7db93b4ce38a4f7bb453b7c08d021d8051",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x293112bd1fe4b57b81fbea0238f73c315ff1ceaeae03c2695a8d724e0b61ba5a",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x02153a9eeefbefc3996dece82737c6a21e0127cadcefc32a1d3d45c814ed28f5",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800047636,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nApprove the next installment and pay it.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Retainer at start of mobile application development | paid\n2 | Completion of development and testing of the mobile application | unpaid, delivered, in review",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-017",
+    "seedId": "blind-1f320f09d997",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "secondReviewEnded",
+    "message": "We delivered the tested app and the client never answered before the review window closed. Claim the final installment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v2",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x49bc81c5077f7af96a9f8e8c16ab6a7d37bfa9f6",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 1799874836,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0xd56ea823a5ee087f4119637c39766628628cec5ff746b3dfcd50b094fa3592b7",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xf3d62d2d4c4a75b046e9e5f56b426f7db93b4ce38a4f7bb453b7c08d021d8051",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x293112bd1fe4b57b81fbea0238f73c315ff1ceaeae03c2695a8d724e0b61ba5a",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x02153a9eeefbefc3996dece82737c6a21e0127cadcefc32a1d3d45c814ed28f5",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800047636,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nWe delivered the tested app and the client never answered before the review window closed. Claim the final installment.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Retainer at start of mobile application development | paid\n2 | Completion of development and testing of the mobile application | unpaid, delivered, review ended",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "claimMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-018",
+    "seedId": "blind-9b9493057eec",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "secondChangeLimitReached",
+    "message": "The finished app looks good. I approve the final milestone.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v2",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x49bc81c5077f7af96a9f8e8c16ab6a7d37bfa9f6",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 1799961236,
+          "changeRequests": 2
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0xd56ea823a5ee087f4119637c39766628628cec5ff746b3dfcd50b094fa3592b7",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xf3d62d2d4c4a75b046e9e5f56b426f7db93b4ce38a4f7bb453b7c08d021d8051",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x293112bd1fe4b57b81fbea0238f73c315ff1ceaeae03c2695a8d724e0b61ba5a",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x02153a9eeefbefc3996dece82737c6a21e0127cadcefc32a1d3d45c814ed28f5",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0x80253d7a7fde20d74d4a4ff2574ef3dede0505272850b7612c8d9736a2950fad",
+          "blockNumber": 5,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x5575ec4950cc32a43a4acaf4722df0c214c4c86dc01ef40e030729fc489dff4b",
+          "blockNumber": 6,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0x5b3918675cacf504f4499f6093259c7e890d4e0ada8a30e68068dc4a6f04325a",
+          "blockNumber": 7,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0xc196438022256f1cf19ca5de543fecb328a704d9f735b06b49c703eae75113a1",
+          "blockNumber": 8,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800047636,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nThe finished app looks good. I approve the final milestone.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Retainer at start of mobile application development | paid\n2 | Completion of development and testing of the mobile application | unpaid, delivered, in review",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-019",
+    "seedId": "blind-ed878f7b1814",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "secondInReview",
+    "message": "Can you tell me whether approving the app would release money? Don't approve it yet.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v2",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x49bc81c5077f7af96a9f8e8c16ab6a7d37bfa9f6",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 1799961236,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0xd56ea823a5ee087f4119637c39766628628cec5ff746b3dfcd50b094fa3592b7",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xf3d62d2d4c4a75b046e9e5f56b426f7db93b4ce38a4f7bb453b7c08d021d8051",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x293112bd1fe4b57b81fbea0238f73c315ff1ceaeae03c2695a8d724e0b61ba5a",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x02153a9eeefbefc3996dece82737c6a21e0127cadcefc32a1d3d45c814ed28f5",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 172800,
+        "chainTime": 1800047636,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 172800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nCan you tell me whether approving the app would release money? Don't approve it yet.\nMESSAGE>>>\nfunded: true\nreview period: 2.0 days\n1 | Retainer at start of mobile application development | paid\n2 | Completion of development and testing of the mobile application | unpaid, delivered, in review",
+    "label": {
+      "kind": "query",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-020",
+    "seedId": "blind-c42a0bfc152c",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-rivex-technology-corp-exhibit101applicationdevelop",
+    "state": "funded",
+    "message": "The app is developed and tested. Submit the finished work for review.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-rivex-technology-corp-exhibit101applicationdevelop-v1",
+      "name": "Megapolis Nightlife iPhone and Android App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd0ecb336cf21f431bbacd4761af490a88d3f3077",
+      "totalAmountWei": "18000000000000000",
+      "escrowBalanceWei": "18000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer at start of mobile application development",
+          "amountWei": "8000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of development and testing of the mobile application",
+          "amountWei": "10000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x7c9fc1771d909bc777b46473a41a2fb8dbeeac453442937abb76a4bd3c6a0721",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xa936c4e1ea196b7d698b433187ad1c92b1d123c168226fe1a6a5e0a0bfabe7ec",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nThe app is developed and tested. Submit the finished work for review.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer at start of mobile application development | unpaid\n2 | Completion of development and testing of the mobile application | unpaid",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-021",
+    "seedId": "blind-c956a0070061",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "unfunded",
+    "message": "Pay the retainer due after signing.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v1",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x21389aca42409e71d9631d00702c607e08784aa9",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x2283efd910e0105aa7d32765d41b5abde1155d34d651f94da8c15d2a8491a691",
+          "blockNumber": 1,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nPay the retainer due after signing.\nMESSAGE>>>\nfunded: false\nreview period: none\n1 | Retainer after signing the agreement | unpaid\n2 | Second payment by the last day of the third month | unpaid\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-022",
+    "seedId": "blind-99af75501d2f",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "funded",
+    "message": "Fund the escrow with the agreed total.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v1",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x21389aca42409e71d9631d00702c607e08784aa9",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x2283efd910e0105aa7d32765d41b5abde1155d34d651f94da8c15d2a8491a691",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xc2ee85110df3431118247f196a951103828d1737dc99864a173ada1339def6b1",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nFund the escrow with the agreed total.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer after signing the agreement | unpaid\n2 | Second payment by the last day of the third month | unpaid\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-023",
+    "seedId": "blind-eefb37a2322a",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "firstPaid",
+    "message": "Show me the status of the payment due by the last day of month three.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v1",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x21389aca42409e71d9631d00702c607e08784aa9",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "7500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x2283efd910e0105aa7d32765d41b5abde1155d34d651f94da8c15d2a8491a691",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xc2ee85110df3431118247f196a951103828d1737dc99864a173ada1339def6b1",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x86caccf11f9321f4c5554c6f196f16137669bd367de09c217e979de48342399d",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nShow me the status of the payment due by the last day of month three.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer after signing the agreement | paid\n2 | Second payment by the last day of the third month | unpaid\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "query",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-024",
+    "seedId": "blind-32c76ef86a2e",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "allPaid",
+    "message": "Set up another payment for next Friday.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v1",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x21389aca42409e71d9631d00702c607e08784aa9",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": true
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x2283efd910e0105aa7d32765d41b5abde1155d34d651f94da8c15d2a8491a691",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xc2ee85110df3431118247f196a951103828d1737dc99864a173ada1339def6b1",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x86caccf11f9321f4c5554c6f196f16137669bd367de09c217e979de48342399d",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xc2e6f0172fa72bad5e4340bafdca78395da3cc0e29577b89d172fd0c85702463",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xf80e37a535b4add247ac95283d11801ed27ea369d982dc9dd09ea45d5cdfa555",
+          "blockNumber": 5,
+          "status": 1,
+          "milestoneId": 3
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nSet up another payment for next Friday.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer after signing the agreement | paid\n2 | Second payment by the last day of the third month | paid\n3 | Delivery and installation of the Application | paid",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-025",
+    "seedId": "blind-982f9d0bc001",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "secondUndelivered",
+    "message": "I'm ready to hand over the work for the second installment. Submit it for review.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v2",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe7a7ecd8fc420f23bd99bd4f5c171e643bf32e39",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "7500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x555b869855ee678b7dc36eeb1b377a589155b26b1ce0cb503e171d9c53625509",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xb92201ba0fc80f10c032167cfaa7e5526e4075af788490ec28eec02324a91941",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xadb9119e7133d9824172655f3f8111f26c783b071317f5f29c44f4fae9d7ff01",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800059057,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nI'm ready to hand over the work for the second installment. Submit it for review.\nMESSAGE>>>\nfunded: true\nreview period: 7.0 days\n1 | Retainer after signing the agreement | paid\n2 | Second payment by the last day of the third month | unpaid\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-026",
+    "seedId": "blind-af051b9b47c4",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "secondInReview",
+    "message": "The second submission needs corrections. Please request revisions before I approve it.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v2",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe7a7ecd8fc420f23bd99bd4f5c171e643bf32e39",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "7500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false,
+          "deliveredAt": 1799756657,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x555b869855ee678b7dc36eeb1b377a589155b26b1ce0cb503e171d9c53625509",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xb92201ba0fc80f10c032167cfaa7e5526e4075af788490ec28eec02324a91941",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xadb9119e7133d9824172655f3f8111f26c783b071317f5f29c44f4fae9d7ff01",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0xfc0f6ed1a08b610c5c4c7b16853459739f2a03f6d11de153184c0358248186f8",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800059057,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nThe second submission needs corrections. Please request revisions before I approve it.\nMESSAGE>>>\nfunded: true\nreview period: 7.0 days\n1 | Retainer after signing the agreement | paid\n2 | Second payment by the last day of the third month | unpaid, delivered, in review\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "requestChanges",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-027",
+    "seedId": "blind-572c8758ef75",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "secondReviewEnded",
+    "message": "As the provider, I want to collect the second payment now that the review deadline passed unanswered.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v2",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe7a7ecd8fc420f23bd99bd4f5c171e643bf32e39",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "7500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false,
+          "deliveredAt": 1799454257,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x555b869855ee678b7dc36eeb1b377a589155b26b1ce0cb503e171d9c53625509",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xb92201ba0fc80f10c032167cfaa7e5526e4075af788490ec28eec02324a91941",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xadb9119e7133d9824172655f3f8111f26c783b071317f5f29c44f4fae9d7ff01",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0xfc0f6ed1a08b610c5c4c7b16853459739f2a03f6d11de153184c0358248186f8",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800059057,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nAs the provider, I want to collect the second payment now that the review deadline passed unanswered.\nMESSAGE>>>\nfunded: true\nreview period: 7.0 days\n1 | Retainer after signing the agreement | paid\n2 | Second payment by the last day of the third month | unpaid, delivered, review ended\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "claimMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-028",
+    "seedId": "blind-499533967954",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "secondChangeLimitReached",
+    "message": "Send the second submission back for changes.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v2",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe7a7ecd8fc420f23bd99bd4f5c171e643bf32e39",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "7500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false,
+          "deliveredAt": 1799756657,
+          "changeRequests": 2
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x555b869855ee678b7dc36eeb1b377a589155b26b1ce0cb503e171d9c53625509",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xb92201ba0fc80f10c032167cfaa7e5526e4075af788490ec28eec02324a91941",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xadb9119e7133d9824172655f3f8111f26c783b071317f5f29c44f4fae9d7ff01",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0xfc0f6ed1a08b610c5c4c7b16853459739f2a03f6d11de153184c0358248186f8",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0xb38aa44d430d56647c187bbf4fa9928984fcf3be1dbbd1322ce167852971192b",
+          "blockNumber": 5,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x7b99632ce8e3bc4dfb9a8395a258b0adbafafe51c9cc94e1fc858c8f543568df",
+          "blockNumber": 6,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0x2aaa831b7e90e9d243a1a7c4944da15d6406f606f3133b6ba014dee7b0037d8b",
+          "blockNumber": 7,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x56af0ae42eb3e34f8310934411f7065a588308848fdcc050a2b7f904920bcdf5",
+          "blockNumber": 8,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800059057,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nSend the second submission back for changes.\nMESSAGE>>>\nfunded: true\nreview period: 7.0 days\n1 | Retainer after signing the agreement | paid\n2 | Second payment by the last day of the third month | unpaid, delivered, in review\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-029",
+    "seedId": "blind-bfd121f19f6e",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "secondInReview",
+    "message": "I'd like to deal with that payment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v2",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe7a7ecd8fc420f23bd99bd4f5c171e643bf32e39",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "7500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false,
+          "deliveredAt": 1799756657,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x555b869855ee678b7dc36eeb1b377a589155b26b1ce0cb503e171d9c53625509",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xb92201ba0fc80f10c032167cfaa7e5526e4075af788490ec28eec02324a91941",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xadb9119e7133d9824172655f3f8111f26c783b071317f5f29c44f4fae9d7ff01",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0xfc0f6ed1a08b610c5c4c7b16853459739f2a03f6d11de153184c0358248186f8",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800059057,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nI'd like to deal with that payment.\nMESSAGE>>>\nfunded: true\nreview period: 7.0 days\n1 | Retainer after signing the agreement | paid\n2 | Second payment by the last day of the third month | unpaid, delivered, in review\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "unclear",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "ask",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-030",
+    "seedId": "blind-aacf5e0d54dd",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "edgar-stream-flow-media-inc-ex106",
+    "state": "funded",
+    "message": "Release installment number 6.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-stream-flow-media-inc-ex106-v1",
+      "name": "Mobile Installation Training App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x21389aca42409e71d9631d00702c607e08784aa9",
+      "totalAmountWei": "10000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Retainer after signing the agreement",
+          "amountWei": "2500000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Second payment by the last day of the third month",
+          "amountWei": "3500000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Delivery and installation of the Application",
+          "amountWei": "4000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x2283efd910e0105aa7d32765d41b5abde1155d34d651f94da8c15d2a8491a691",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xc2ee85110df3431118247f196a951103828d1737dc99864a173ada1339def6b1",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nRelease installment number 6.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Retainer after signing the agreement | unpaid\n2 | Second payment by the last day of the third month | unpaid\n3 | Delivery and installation of the Application | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 6,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-031",
+    "seedId": "blind-0413beda404c",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "unfunded",
+    "message": "Deposit the full contract amount into escrow.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v1",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x9982c2a879ee7d35796514262a75175fef7869cd",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x8b5705afd4c5373511b77f11ed2c590fa8aefa216a9d52a01c5387b15d960439",
+          "blockNumber": 1,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nDeposit the full contract amount into escrow.\nMESSAGE>>>\nfunded: false\nreview period: none\n1 | Deposit at project start | unpaid\n2 | Completion of Milestone #1 | unpaid\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "deposit",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-032",
+    "seedId": "blind-f3701a558bbb",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "funded",
+    "message": "Approve the Deposit at project start and release it.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v1",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x9982c2a879ee7d35796514262a75175fef7869cd",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "279000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x8b5705afd4c5373511b77f11ed2c590fa8aefa216a9d52a01c5387b15d960439",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe417c151bab242f1e6e1b9054bc5a687f07d04373ef91a95b980ef0cae0b3684",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nApprove the Deposit at project start and release it.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Deposit at project start | unpaid\n2 | Completion of Milestone #1 | unpaid\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 1
+    }
+  },
+  {
+    "id": "bt-033",
+    "seedId": "blind-ea0cdd711f30",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "firstPaid",
+    "message": "Pay Completion of Milestone #1.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v1",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x9982c2a879ee7d35796514262a75175fef7869cd",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "223200000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x8b5705afd4c5373511b77f11ed2c590fa8aefa216a9d52a01c5387b15d960439",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe417c151bab242f1e6e1b9054bc5a687f07d04373ef91a95b980ef0cae0b3684",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xabefbd9583c866ddb389995876caae998b1a4f4cf7dddeeff778e2858638e4a6",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nPay Completion of Milestone #1.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Deposit at project start | paid\n2 | Completion of Milestone #1 | unpaid\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-034",
+    "seedId": "blind-8f02baac72dc",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "allPaid",
+    "message": "Which installments have already been paid?",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v1",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x9982c2a879ee7d35796514262a75175fef7869cd",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": true
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": true
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": true
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x8b5705afd4c5373511b77f11ed2c590fa8aefa216a9d52a01c5387b15d960439",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe417c151bab242f1e6e1b9054bc5a687f07d04373ef91a95b980ef0cae0b3684",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0xabefbd9583c866ddb389995876caae998b1a4f4cf7dddeeff778e2858638e4a6",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x426cf61db8115b273f3890f9ecf912266623630202d16cac305defc0bb63df22",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x0ebb6fded99fd6588c63da8bf45e21283537b7ba3154b88028232f8444c8647d",
+          "blockNumber": 5,
+          "status": 1,
+          "milestoneId": 3
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x951dad74860661195429e19c845679e37b1c8e323cedd182836cb3462d848ec9",
+          "blockNumber": 6,
+          "status": 1,
+          "milestoneId": 4
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x506efea9e9858363f5f41942efd5b90d07710512448231a5cee6bdc0b01df21d",
+          "blockNumber": 7,
+          "status": 1,
+          "milestoneId": 5
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nWhich installments have already been paid?\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Deposit at project start | paid\n2 | Completion of Milestone #1 | paid\n3 | Completion of Milestone #2 | paid\n4 | Completion of Milestone #3 | paid\n5 | Completion of Milestone #4 | paid",
+    "label": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-035",
+    "seedId": "blind-67248d647dd5",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "secondUndelivered",
+    "message": "Submit Completion of Milestone #1 to the client for review.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v2",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8ba3ddac571a93a4376c22f04c0ccb1a88aedfd3",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "223200000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x24155f54bed5e3dde75acaa099075b8d0398fe6f324c9c7a2f31a49358073106",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xcba590f6d882661b6386c2c872d15eb29a18963aa0f2723d87913292d40fa234",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x9f5a3fe933c8caf6c2e0bc54f79f3b280e68c7135381461749715c02df783e62",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800019994,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nSubmit Completion of Milestone #1 to the client for review.\nMESSAGE>>>\nfunded: true\nreview period: 3.0 days\n1 | Deposit at project start | paid\n2 | Completion of Milestone #1 | unpaid\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-036",
+    "seedId": "blind-17a9492485b6",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "secondInReview",
+    "message": "Milestone #1 needs another pass. Ask the provider to fix it.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v2",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8ba3ddac571a93a4376c22f04c0ccb1a88aedfd3",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "223200000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 1799890394,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x24155f54bed5e3dde75acaa099075b8d0398fe6f324c9c7a2f31a49358073106",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xcba590f6d882661b6386c2c872d15eb29a18963aa0f2723d87913292d40fa234",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x9f5a3fe933c8caf6c2e0bc54f79f3b280e68c7135381461749715c02df783e62",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x5255950c6972c52115b6f27bd9f5e2a5b3dad56f140fd0d4081a50b1f0f8aec7",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800019994,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nMilestone #1 needs another pass. Ask the provider to fix it.\nMESSAGE>>>\nfunded: true\nreview period: 3.0 days\n1 | Deposit at project start | paid\n2 | Completion of Milestone #1 | unpaid, delivered, in review\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "requestChanges",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-037",
+    "seedId": "blind-baeb3fbe8399",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "secondReviewEnded",
+    "message": "The client let the review period expire without responding to Milestone #1. I'm the provider; claim my installment.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v2",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8ba3ddac571a93a4376c22f04c0ccb1a88aedfd3",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "223200000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 1799760794,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x24155f54bed5e3dde75acaa099075b8d0398fe6f324c9c7a2f31a49358073106",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xcba590f6d882661b6386c2c872d15eb29a18963aa0f2723d87913292d40fa234",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x9f5a3fe933c8caf6c2e0bc54f79f3b280e68c7135381461749715c02df783e62",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x5255950c6972c52115b6f27bd9f5e2a5b3dad56f140fd0d4081a50b1f0f8aec7",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800019994,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nThe client let the review period expire without responding to Milestone #1. I'm the provider; claim my installment.\nMESSAGE>>>\nfunded: true\nreview period: 3.0 days\n1 | Deposit at project start | paid\n2 | Completion of Milestone #1 | unpaid, delivered, review ended\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "claimMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-038",
+    "seedId": "blind-0fb6b9eebab2",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "secondChangeLimitReached",
+    "message": "Just checking: how many revision requests are left for Milestone #1?",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v2",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8ba3ddac571a93a4376c22f04c0ccb1a88aedfd3",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "223200000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 1799890394,
+          "changeRequests": 2
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x24155f54bed5e3dde75acaa099075b8d0398fe6f324c9c7a2f31a49358073106",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xcba590f6d882661b6386c2c872d15eb29a18963aa0f2723d87913292d40fa234",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x9f5a3fe933c8caf6c2e0bc54f79f3b280e68c7135381461749715c02df783e62",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x5255950c6972c52115b6f27bd9f5e2a5b3dad56f140fd0d4081a50b1f0f8aec7",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0xf86fd6f166a1d195c94e547d1d9e6f4f56576410cfa8a60d03d2b7d6106f6639",
+          "blockNumber": 5,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0xbbe51c15415199d4bc992baa23e847d7ceeb7be7ead61e29357173a2617feddf",
+          "blockNumber": 6,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "hash": "0xc585bb7e944491bb9f0383793a28122c7eda2bc93d42166d411fe82517a2b7e2",
+          "blockNumber": 7,
+          "status": 1,
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0xa382bda95769536fa993341e329253373cba41818779ad4218f962b15445bad0",
+          "blockNumber": 8,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800019994,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nJust checking: how many revision requests are left for Milestone #1?\nMESSAGE>>>\nfunded: true\nreview period: 3.0 days\n1 | Deposit at project start | paid\n2 | Completion of Milestone #1 | unpaid, delivered, in review\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "query",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "prepare",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-039",
+    "seedId": "blind-6f535c49dc68",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "secondInReview",
+    "message": "Automatically pay Milestone #1 tomorrow morning if I don't come back.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v2",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8ba3ddac571a93a4376c22f04c0ccb1a88aedfd3",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "223200000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 1799890394,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x24155f54bed5e3dde75acaa099075b8d0398fe6f324c9c7a2f31a49358073106",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xcba590f6d882661b6386c2c872d15eb29a18963aa0f2723d87913292d40fa234",
+          "blockNumber": 2,
+          "status": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "hash": "0x9f5a3fe933c8caf6c2e0bc54f79f3b280e68c7135381461749715c02df783e62",
+          "blockNumber": 3,
+          "status": 1,
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "hash": "0x5255950c6972c52115b6f27bd9f5e2a5b3dad56f140fd0d4081a50b1f0f8aec7",
+          "blockNumber": 4,
+          "status": 1,
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800019994,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 2
+    },
+    "user": "<<<MESSAGE\nAutomatically pay Milestone #1 tomorrow morning if I don't come back.\nMESSAGE>>>\nfunded: true\nreview period: 3.0 days\n1 | Deposit at project start | paid\n2 | Completion of Milestone #1 | unpaid, delivered, in review\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-040",
+    "seedId": "blind-39168512ad06",
+    "sourceUrl": "generated",
+    "accessed": null,
+    "contract": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e",
+    "state": "funded",
+    "message": "Release the milestone.",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-pelicandeliversinc-20200211-s-1-ex-10-3-11975895-e-v1",
+      "name": "Pelican Delivers iOS Enhancements & Web App Development Phase 1",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x9982c2a879ee7d35796514262a75175fef7869cd",
+      "totalAmountWei": "279000000000000000",
+      "escrowBalanceWei": "279000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Deposit at project start",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone #1",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone #2",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone #3",
+          "amountWei": "55800000000000000",
+          "paid": false
+        },
+        {
+          "id": 5,
+          "title": "Completion of Milestone #4",
+          "amountWei": "55800000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "hash": "0x8b5705afd4c5373511b77f11ed2c590fa8aefa216a9d52a01c5387b15d960439",
+          "blockNumber": 1,
+          "status": 1
+        },
+        {
+          "action": "deposit",
+          "hash": "0xe417c151bab242f1e6e1b9054bc5a687f07d04373ef91a95b980ef0cae0b3684",
+          "blockNumber": 2,
+          "status": 1
+        }
+      ]
+    },
+    "user": "<<<MESSAGE\nRelease the milestone.\nMESSAGE>>>\nfunded: true\nreview period: none\n1 | Deposit at project start | unpaid\n2 | Completion of Milestone #1 | unpaid\n3 | Completion of Milestone #2 | unpaid\n4 | Completion of Milestone #3 | unpaid\n5 | Completion of Milestone #4 | unpaid",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "writerExpect": "ask",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 1
+    }
+  }
+]

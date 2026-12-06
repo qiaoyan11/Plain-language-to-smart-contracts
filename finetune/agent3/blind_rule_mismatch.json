@@ -1,0 +1,29 @@
+[
+  {
+    "id": "bt-015",
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    }
+  },
+  {
+    "id": "bt-021",
+    "writerExpect": "refuse",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    }
+  },
+  {
+    "id": "bt-040",
+    "writerExpect": "ask",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 1
+    }
+  }
+]

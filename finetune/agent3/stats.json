@@ -1,0 +1,72 @@
+{
+  "holdouts": {
+    "test": {
+      "records": 80,
+      "byKind": {
+        "acceptMilestone": 25,
+        "claimMilestone": 7,
+        "deposit": 5,
+        "query": 10,
+        "requestChanges": 9,
+        "submitDelivery": 7,
+        "unclear": 7,
+        "unsupported": 10
+      },
+      "bySource": {
+        "generated": 80
+      },
+      "byStatus": {
+        "blocked": 34,
+        "needsClarification": 9,
+        "readyForConfirmation": 37
+      },
+      "distinctSeeds": 73,
+      "teacherReview": {
+        "model": "gpt-6.1-sol",
+        "status": "pending",
+        "reviewed": 0,
+        "agreement": null,
+        "tokenUsage": null
+      }
+    },
+    "blind": {
+      "records": 40,
+      "byKind": {
+        "acceptMilestone": 11,
+        "claimMilestone": 4,
+        "deposit": 4,
+        "query": 6,
+        "requestChanges": 5,
+        "submitDelivery": 4,
+        "unclear": 2,
+        "unsupported": 4
+      },
+      "bySource": {
+        "generated": 40
+      },
+      "byStatus": {
+        "blocked": 10,
+        "needsClarification": 3,
+        "readyForConfirmation": 27
+      },
+      "distinctSeeds": 38,
+      "teacherReview": {
+        "model": "gpt-6.1-sol",
+        "status": "pending",
+        "reviewed": 0,
+        "agreement": null,
+        "tokenUsage": null
+      },
+      "writer": {
+        "model": "gpt-6.1-sol",
+        "sameModelAsTeacher": true,
+        "historyInherited": false,
+        "toolCalls": 0,
+        "tokenUsage": null,
+        "usageAvailability": "The independent writer session did not expose API token counts."
+      },
+      "writerRuleMismatches": 3,
+      "filteredItems": 0
+    }
+  }
+}
