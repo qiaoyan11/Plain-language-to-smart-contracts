@@ -139,6 +139,7 @@ export function CreatePage() {
     }
   }
   const input = session?.pendingMessage?.content ?? message;
+  const firstMessage = !session?.messages.length && !session?.pendingMessage;
   const walletQuestion = ["clientWallet", "developerWallet"].includes(
     latestDraftQuestion(session)?.field ?? "",
   );
@@ -196,10 +197,22 @@ export function CreatePage() {
                   value={input}
                   onChange={(event) => setMessage(event.target.value)}
                   disabled={Boolean(occupied || session?.pendingMessage)}
-                  placeholder="Who is doing the work, what will they deliver, and when should they be paid?"
+                  placeholder={
+                    firstMessage
+                      ? `Press Tab to use this example: ${EXAMPLE}`
+                      : "Who is doing the work, what will they deliver, and when should they be paid?"
+                  }
+                  onKeyDown={(event) => {
+                    // Like the wallet fields: Tab in the empty first box fills the example. The
+                    // cursor stays in the box so the example can be edited before sending.
+                    if (event.key === "Tab" && !event.shiftKey && firstMessage && !input) {
+                      event.preventDefault();
+                      setMessage(EXAMPLE);
+                    }
+                  }}
                 />
               </ContractUpload>
-              {!session?.messages.length && !session?.pendingMessage && !input.trim() && (
+              {firstMessage && !input.trim() && (
                 <div>
                   <Button
                     type="button"

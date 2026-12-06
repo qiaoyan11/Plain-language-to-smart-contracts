@@ -122,6 +122,25 @@ describe("main flow guidance", () => {
     expect(send).not.toHaveBeenCalled();
     expect(create).not.toHaveBeenCalled();
   });
+  it("shows the example in the empty box and fills it on Tab without sending", async () => {
+    const send = vi.spyOn(api, "sendDraftMessage");
+    openPage(<CreatePage />);
+    await screen.findByRole("button", { name: "Not sure what to write? Fill in an example" });
+    const box = screen.getByLabelText<HTMLTextAreaElement>(
+      "Describe your agreement or add a detail",
+    );
+    expect(box.placeholder).toMatch(/^Press Tab to use this example: .*for \$1,000/);
+    box.focus();
+    fireEvent.keyDown(box, { key: "Tab", shiftKey: true });
+    expect(box.value).toBe("");
+    fireEvent.keyDown(box, { key: "Tab" });
+    expect(box.value).toContain("for $1,000");
+    expect(box).toHaveFocus();
+    fireEvent.change(box, { target: { value: "My own words" } });
+    fireEvent.keyDown(box, { key: "Tab" });
+    expect(box.value).toBe("My own words");
+    expect(send).not.toHaveBeenCalled();
+  });
   it("points a wallet question to the test accounts", async () => {
     const session: DraftSession = {
       id: "d",
