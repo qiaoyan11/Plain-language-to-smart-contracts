@@ -507,7 +507,13 @@ async function buildServer({ generation: generationOptions, operations: operatio
       const m = path.match(/^\/api\/projects\/([^/]+)(?:\/actions)?$/);
       if (!m) fail(404, 'Endpoint not found');
       const p = findProject(m[1]);
-      if (req.method === 'GET' && !path.endsWith('/actions')) return send(200, await projectView(p));
+      if (req.method === 'GET' && !path.endsWith('/actions')) {
+        const shown = await projectView(p);
+        // Agent 3 answers on this page, often well after the describe page woke it: wake it again while
+        // a deployed contract still has unpaid milestones.
+        if (p.contractAddress && shown.milestones?.some(x => !x.paid)) warmModels({ prefixes: ['AGENT3'] });
+        return send(200, shown);
+      }
       if (req.method !== 'POST' || !path.endsWith('/actions')) fail(405, 'Method not allowed');
       const { action, milestoneId } = await body(req);
       if (sealed(p)) fail(409, 'Use validated generation and confirmed operation plans for this agreement');

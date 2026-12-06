@@ -18,3 +18,12 @@ test('the app wakes its remote model servers when opened, at most once a minute'
     now: 0, fetchImpl }), ['AGENT3']);
   assert.deepEqual(calls.at(-1), ['https://team--accord-models-agent3.modal.run/v1/models', 'Bearer k3']);
 });
+
+test('a project page wakes only Agent 3', () => {
+  const calls = [];
+  const fetchImpl = url => { calls.push(url); return Promise.resolve({}); };
+  const env = { AGENT1_BASE_URL: 'https://team--accord-models-agent1b.modal.run/v1',
+    AGENT3_BASE_URL: 'https://team--accord-models-agent3b.modal.run/v1' };
+  assert.deepEqual(warmModels({ env, now: 0, fetchImpl, prefixes: ['AGENT3'] }), ['AGENT3']);
+  assert.deepEqual(calls, ['https://team--accord-models-agent3b.modal.run/v1/models']);
+});
