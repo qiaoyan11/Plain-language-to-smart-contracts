@@ -1,0 +1,70 @@
+[
+  {
+    "id": "st-050",
+    "model": "gpt-6.1-sol",
+    "teacherLabel": {
+      "kind": "requestChanges",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "usage": {
+      "input_tokens": 566,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 94,
+      "output_tokens_details": {
+        "reasoning_tokens": 66
+      },
+      "total_tokens": 660
+    },
+    "frozenLabel": {
+      "kind": "requestChanges",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "agrees": false,
+    "differingFields": [
+      "milestoneId"
+    ]
+  },
+  {
+    "id": "st-073",
+    "model": "gpt-6.1-sol",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "usage": {
+      "input_tokens": 579,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 120,
+      "output_tokens_details": {
+        "reasoning_tokens": 93
+      },
+      "total_tokens": 699
+    },
+    "frozenLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "agrees": false,
+    "differingFields": [
+      "kind"
+    ]
+  }
+]

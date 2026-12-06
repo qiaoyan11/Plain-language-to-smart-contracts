@@ -33,9 +33,36 @@ between the writer's expected behavior and the rules are recorded in
 either set. During preparation both sets were also checked against the 40
 previously saved local pilot blind questions using the pilot similarity cutoff.
 
-Teacher agreement on these 120 items is pending separate Responses API calls.
-Keep the frozen files intact when recording agreement, token usage and the blind
-agreement subset. There are no formal model accuracy results in this freeze.
+### Teacher agreement
+
+On 2026-12-06, gpt-6.1-sol independently classified all 120 frozen items,
+one Responses API call per item. Each call received the production SYSTEM and
+the rendered user input. The comparison used intent and milestone ID for the
+five action classes and intent alone for query, unsupported and unclear.
+
+| Frozen set | Agree / reviewed | Agreement | Disagree | Input tokens | Output tokens | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Synthetic test | 78 / 80 | 97.5% | 2 | 45,447 | 2,837 | 48,284 |
+| Independent blind | 36 / 40 | 90.0% | 4 | 22,543 | 1,931 | 24,474 |
+| Combined | 114 / 120 | 95.0% | 6 | 67,990 | 4,768 | 72,758 |
+
+Three disagreements were solely about the milestone ID. The other three
+involved the intent, including two requests for scheduled payments. In
+bt-030 the blind writer kept the requested installment number 6 and the
+teacher returned a null ID because the agreement had only three installments.
+All original questions and labels are retained.
+
+`teacher_review.json` records both labels and the API-reported token usage
+for each item. The two split-specific lists are `test_disagree.json` and
+`blind_disagree.json`. For the later model comparison, report both the
+full 40-item blind set and the 36 IDs in
+`stats.json` under `holdouts.blind.teacherReview.agreementSubsetIds`.
+The table measures agreement with frozen labels. Student model evaluation
+is a separate run.
+
+Run `python -m finetune.agent3.review_holdouts` with project API access
+to reproduce the review procedure. It verifies the frozen files and prompt,
+and resumes completed calls from the private local cache.
 
 ## Earlier pilot
 

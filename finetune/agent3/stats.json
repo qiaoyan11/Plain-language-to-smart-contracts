@@ -23,10 +23,16 @@
       "distinctSeeds": 73,
       "teacherReview": {
         "model": "gpt-6.1-sol",
-        "status": "pending",
-        "reviewed": 0,
-        "agreement": null,
-        "tokenUsage": null
+        "status": "completed",
+        "reviewed": 80,
+        "agreed": 78,
+        "disagreed": 2,
+        "agreement": 0.975,
+        "tokenUsage": {
+          "input_tokens": 45447,
+          "output_tokens": 2837,
+          "total_tokens": 48284
+        }
       }
     },
     "blind": {
@@ -52,10 +58,54 @@
       "distinctSeeds": 38,
       "teacherReview": {
         "model": "gpt-6.1-sol",
-        "status": "pending",
-        "reviewed": 0,
-        "agreement": null,
-        "tokenUsage": null
+        "status": "completed",
+        "reviewed": 40,
+        "agreed": 36,
+        "disagreed": 4,
+        "agreement": 0.9,
+        "tokenUsage": {
+          "input_tokens": 22543,
+          "output_tokens": 1931,
+          "total_tokens": 24474
+        },
+        "agreementSubsetIds": [
+          "bt-001",
+          "bt-002",
+          "bt-003",
+          "bt-004",
+          "bt-005",
+          "bt-006",
+          "bt-007",
+          "bt-008",
+          "bt-009",
+          "bt-010",
+          "bt-011",
+          "bt-012",
+          "bt-013",
+          "bt-014",
+          "bt-015",
+          "bt-016",
+          "bt-018",
+          "bt-019",
+          "bt-021",
+          "bt-022",
+          "bt-023",
+          "bt-024",
+          "bt-025",
+          "bt-026",
+          "bt-027",
+          "bt-028",
+          "bt-029",
+          "bt-031",
+          "bt-032",
+          "bt-033",
+          "bt-034",
+          "bt-035",
+          "bt-036",
+          "bt-037",
+          "bt-038",
+          "bt-040"
+        ]
       },
       "writer": {
         "model": "gpt-6.1-sol",
@@ -67,6 +117,22 @@
       },
       "writerRuleMismatches": 3,
       "filteredItems": 0
+    }
+  },
+  "holdoutTeacherReview": {
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "reviewed": 120,
+    "agreed": 114,
+    "disagreed": 6,
+    "agreement": 0.95,
+    "tokenUsage": {
+      "input_tokens": 67990,
+      "output_tokens": 4768,
+      "total_tokens": 72758
+    },
+    "returnedModels": {
+      "gpt-6.1-sol": 120
     }
   }
 }
