@@ -14,4 +14,7 @@ test('the app wakes its remote model servers when opened, at most once a minute'
   assert.deepEqual(warmModels({ env, now: 70000, fetchImpl }), ['AGENT1']);
   assert.deepEqual(warmModels({ env: {}, now: 0, fetchImpl }), []);
   assert.deepEqual(warmModels({ env: { AGENT2_BASE_URL: 'https://api.openai.com/v1' }, now: 0, fetchImpl }), []);
+  assert.deepEqual(warmModels({ env: { AGENT3_BASE_URL: 'https://team--accord-models-agent3.modal.run/v1', AGENT3_API_KEY: 'k3' },
+    now: 0, fetchImpl }), ['AGENT3']);
+  assert.deepEqual(calls.at(-1), ['https://team--accord-models-agent3.modal.run/v1/models', 'Bearer k3']);
 });

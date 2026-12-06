@@ -45,10 +45,11 @@ Deploy the models on Modal (next section), then put the same four variables per 
 
 ## The hosted app (Railway) on the fine-tuned models
 
-Railway has no GPU, so the two models are served on Modal (`finetune/modal_deploy.py`: deploy,
-Railway variables and the commands that stop everything). A container stops after 5 idle minutes;
-opening the app wakes both (`backend/warm-models.cjs`), and the first reply after a long pause can
-still take a minute or two. Stop the Modal app and delete its volume when the course is graded.
+Railway has no GPU, so the three fine-tuned models (Agent 1, Agent 2 and Agent 3) are served on
+Modal (`finetune/modal_deploy.py`: deploy, Railway variables and the commands that stop everything).
+A container stops after 5 idle minutes; opening the app wakes all three (`backend/warm-models.cjs`),
+and the first reply after a long pause can still take a minute or two, so set
+`AGENT3_TIMEOUT_SECONDS=120`. Stop the Modal app and delete its volume when the course is graded.
 
 ## Contracts with a review period
 

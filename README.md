@@ -70,7 +70,7 @@ Models:
 
 - Agent 1: gpt-5.4-mini, or our fine-tuned Qwen3-4B.
 - Agent 2: gpt-5.4-mini, or our fine-tuned Qwen2.5-Coder-7B.
-- Agent 3: gpt-5.6-luna.
+- Agent 3: gpt-5.6-luna, or our fine-tuned Qwen3-4B.
 
 The fine-tuned models run on cloud GPUs at Modal, or on a Mac with MLX
 ([docs/LOCAL_MODELS.md](docs/LOCAL_MODELS.md)). A model never signs a transaction or decides

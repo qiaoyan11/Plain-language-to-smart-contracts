@@ -46,7 +46,8 @@ AGENT3_MODE=live .venv/bin/python -m agent3 shared/examples/planAction.request.j
 
 The model is gpt-5.6-luna; it needs `OPENAI_API_KEY`. Our fine-tuned Qwen3-4B, or any other
 OpenAI-compatible server, is used by setting `AGENT3_BASE_URL` and `AGENT3_MODEL`
-([serving it on a rented GPU](../finetune/agent3/VAST_DEPLOYMENT.md)). The model call times out after
+([on Modal for the hosted app](../docs/LOCAL_MODELS.md), or
+[on a rented GPU](../finetune/agent3/VAST_DEPLOYMENT.md)). The model call times out after
 25 seconds (`AGENT3_TIMEOUT_SECONDS`).
 
 In the web app (`npm run demo:live`), open a deployed project and use **Ask in plain language**.
