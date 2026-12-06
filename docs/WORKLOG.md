@@ -83,6 +83,10 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-06 · Agent 3 正式版验收总结
+
+- [三页 PDF](../experiments/agent3-formal-v1/report.pdf) 汇总了数据、训练、评测和部署结果，并标明原 32 题分类答案的提交时间及盲测中的付款确认错例。
+
 ### 2026-12-06 · Agent 3 正式 LoRA 在 Vast.ai 上通过端到端测试
 
 - 在单张 RTX 3090 加载正式版 LoRA 和固定版本的 Qwen 基座，核对了 9 个适配器和分词器文件的哈希。
