@@ -13,7 +13,8 @@ export function useActiveDraft() {
     enabled: Boolean(id),
     retry: false,
     refetchOnReconnect: "always",
-    refetchInterval: (current) => reconnectDelay(current.state.error) || (current.state.data?.busy ? 1500 : false),
+    refetchInterval: (current) =>
+      reconnectDelay(current.state.error) || (current.state.data?.busy ? 1500 : false),
   });
   function selectDraft(nextId: string | null) {
     api.setActiveDraftId(nextId);

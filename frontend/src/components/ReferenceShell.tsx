@@ -13,11 +13,17 @@ export function Shell({ step, children }: { step: string; children: ReactNode })
     <div className="min-h-screen">
       <div className="mock-banner">
         <span className="mock-pill">{MOCK_MODE ? "MOCK MODE" : "LOCAL TEST CHAIN"}</span>
-        <span>{MOCK_MODE ? "Mock data only — no blockchain connected" : "Built-in test accounts sign automatically · no real wallet or money · projects are saved on this computer"}</span>
-        {MOCK_MODE && <label className="mock-toggle">
-          <input type="checkbox" checked={fail} onChange={toggle} />
-          Simulate failure: {fail ? "ON" : "OFF"}
-        </label>}
+        <span>
+          {MOCK_MODE
+            ? "Mock data only — no blockchain connected"
+            : "Built-in test accounts sign automatically · no real wallet or money · projects are saved on this computer"}
+        </span>
+        {MOCK_MODE && (
+          <label className="mock-toggle">
+            <input type="checkbox" checked={fail} onChange={toggle} />
+            Simulate failure: {fail ? "ON" : "OFF"}
+          </label>
+        )}
       </div>
       <header className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-6">
         <Link to="/" className="font-display text-xl font-bold">

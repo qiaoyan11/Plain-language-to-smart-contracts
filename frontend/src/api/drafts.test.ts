@@ -126,11 +126,7 @@ describe("server-owned drafting API", () => {
 
   it.each([
     ["create", () => api.createDraft(), "Agreement assistant is disabled"],
-    [
-      "restore",
-      () => api.getDraft(session.id),
-      "Draft not found.",
-    ],
+    ["restore", () => api.getDraft(session.id), "Draft not found."],
     [
       "send",
       () => api.sendDraftMessage(session.id, "New message", 3, "request-key-001"),
