@@ -16,6 +16,6 @@ def generate(payload):
     result = {'status': 'generated', 'sourceBundle': bundle, 'validationReport': None,
               'attempts': [{'attempt': 0, 'sourceHash': bundle['sourceHash'], 'reportId': None, 'feedbackUsed': []}]}
     if config['validationMode'] == 'development':
-        # No fabricated validation report. Claude owns the validator and its stub.
+        # No fabricated validation report: only the validator produces one.
         result['status'] = 'toolError'
     return validate('GenerateResult', result)

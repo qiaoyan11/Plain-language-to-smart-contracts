@@ -1,6 +1,6 @@
 # Evaluation pipeline
 
-Everything the proposal and the CA emails ask us to measure, and the command for each.
+What we measure, and the command for each measurement.
 
 1. **Cases.** Write the agreements in `data/cases` (format: `data/cases/README.md`), check them
    with `npm run cases:check`, and freeze the final split with

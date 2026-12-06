@@ -1,14 +1,20 @@
-# Development and integration tests
+# Tests
 
-Write test scenarios, example agreements, model requests and expected product messages in English. Keep exact amounts and wallet addresses in assertions. Unicode parsing tests can exercise international punctuation or currency notation without changing the language of the scenario.
+None of these tests call a paid model or a public network. Agents are replaced by fixed replies
+or a fake model server on the local machine.
 
-| Command | Coverage |
+| Command | What it covers |
 | --- | --- |
-| `npm test` | Reference contracts on the local EVM: permissions, exact amounts, ordering, duplicates and recipient failures |
-| `npm run test:api` | Reference HTTP lifecycle plus explicit confirmation, version changes, async generation, duplicate requests and failure handling |
-| `npm run e2e` | Python/Node handoff formats and bridge process handling; fixture-based, not a full AI product test |
-| `npm run test:agent2` | Agent 2 workflow, validation feedback and repair limits with controlled dependencies |
+| `npm test` | Reference contracts on a local chain: permissions, exact amounts, order, duplicates, failed transfers |
+| `npm run test:api` | Backend API: drafts, confirmation, generation runs, actions, hosted mode, restarts |
+| `npm run e2e` | Data formats between Node and Python, and the bridge process |
+| `npm run test:agent1`, `test:agent2`, `test:agent3` | Each agent with fixed or fake model replies |
+| `npm run test:validation` | The validator's self-tests |
+| `npm run test:v2` | Contracts with a review period: reference contract, validator tests, API, drafting |
+| `npm run test:sepolia` | Sepolia code against a local node |
+| `npm run test:eval` | The evaluation pipeline: case freeze, experiments, scoring generation, fine-tuning data |
 
-`generation-api.test.cjs` injects controlled worker responses and checks the actual HTTP endpoints. Its synthetic reports are test fixtures, not independent validation evidence. One case uses the real Python bridge in stub mode to check error propagation. These tests never invoke a paid model; they do not establish the quality of generated contracts.
+Test scenarios and expected messages are in English. Some parsing tests use other languages and
+currency formats on purpose.
 
-Independent validation tests are maintained by Claude in `validation/` (`npm run test:validation`). Final evaluation cases remain separate from development feedback. Public-testnet signing and wallet approval are not implemented or covered here.
+The final scoring tests are in [scoring/](../scoring/), not here.

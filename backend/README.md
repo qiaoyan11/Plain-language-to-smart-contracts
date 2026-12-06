@@ -1,17 +1,43 @@
-# Node 后端
+# Backend
 
-已实现：接收网页请求、检查项目参数、部署参考合约、存款、逐阶段付款、读取链上状态。新增了确认规则、修改规则版本、异步启动 Agent 2 和查询结果的接口；新网页已接入。负责人 Jiahao。
+A Node server (`npm run backend`, port 3001) between the web app, the Python agents and the
+chain. It saves every draft and project, checks every action before it runs, and holds the two
+test wallets that sign transactions. Agents only propose.
 
-保留 [Project API v2](../shared/PROJECT_API_V2.md)。新接口见 [Generation HTTP API v1](../shared/GENERATION_API_V1.md)，Python 输入输出仍用 [模块接口 v1](../shared/INTERFACES.md)。
+## Files
 
-文件分工：`server.cjs` 接 HTTP 和参考合约操作；`generation.cjs` 管确认、版本、运行记录及重复请求；`python-bridge.cjs` 调固定 Python worker 并检查完整输出。修复循环仍只在 Python 中。
+| File | Role |
+| --- | --- |
+| `server.cjs` | HTTP API, projects, deployment, deposits and payments, reading the contract state |
+| `drafting.cjs` | Conversations with Agent 1: messages, draft versions, explicit confirmation |
+| `generation.cjs` | Confirmed rule versions, starting Agent 2 runs (setting C, up to 3 repairs), polling |
+| `operations.cjs` | Agent 3 plans: keeps each plan, checks the state again, then executes after confirmation |
+| `python-bridge.cjs` | Runs `flows/worker.py` and checks every reply against the shared schema |
+| `local-chain.cjs` | The private chain: Hardhat running inside this process, saved to disk |
+| `sepolia.cjs` | Sepolia: two wallets from `.env`, a journal of signed transactions, Etherscan links |
+| `state-store.cjs` | Saves projects and drafts to disk, with a lock so two processes cannot write at once |
+| `saved-generation.cjs` | Reuses a saved Agent 2 result after a restart, only if it recompiles to the same bytecode |
+| `gateway.cjs` | Hosted mode: access-key cover page, one workspace per key, a daily limit of model calls |
+| `warm-models.cjs` | Wakes the model servers on Modal when someone opens the app |
 
-默认 `npm run backend` 不启动收费模型。配置好 Python、验证工具和本地 key 后，显式用 `AGENT2_MODE=live npm run backend` 启用；当前服务端固定 C、最多 3 次修复。只有用户请求生成才启动任务。模型和修复预算不接受网页传入。
+## Modes
 
-普通本地服务把项目、确认、草稿、运行结果和本地测试链写入 `data/private/local-demo/`。重启时校验并载入保存的区块和回执，网页可以沿用原项目地址。数据库目录可通过 `LOCAL_STATE_DIR` 配置；各实例应使用独立目录。Python 的逐轮产物另存于 `artifacts/agent2/`。修改规则会撤销旧确认，并标记旧结果过期。费用相关的调用仅由用户主动触发。
+- `npm run backend`: no model calls. The hand-written reference demo works.
+- `AGENT1_MODE=live AGENT2_MODE=live AGENT3_MODE=live npm run backend`: the three agents call
+  their models. `npm run demo:live` sets this and also starts the web app.
+- `npm run demo:sepolia`: the same, on Sepolia ([docs/SEPOLIA.md](../docs/SEPOLIA.md)).
+- `npm run serve`: hosted mode behind the access-key gateway ([docs/DEPLOY.md](../docs/DEPLOY.md)).
 
-生成项目通过 `POST /api/projects/:id/generation-runs/:runId/deployment` 显式部署验证器提供的合约。启用 `AGENT3_MODE=live` 后，`/plans` 和确认接口使用该次部署的地址、ABI 和源码标识；手写演示使用原有 `/actions`。本地 Hardhat 网络编号为 31337。
+Local data goes to `data/private/local-demo/` (not committed); a restart reloads the projects and
+the chain.
 
-运行现有版本见 [本地演示说明](../docs/FRONTEND_INTEGRATION.md)。
+## How a transaction is sent
 
-验证：`npm run test:api`。新增测试使用受控 worker 输出，不调用收费模型；它们检查 HTTP 交接，不代替独立合约验证。
+After the user confirms an action, from a button or from Agent 3, the server reads the contract
+again and refuses the action if the state has changed. It then signs with the client's wallet
+(deposit, approval, change request) or the provider's wallet (delivery, claim). On Sepolia every signed
+transaction is saved before it is broadcast, so a restart waits for the same transaction and
+never signs it twice. A deployment uses only bytecode that passed every check.
+
+API formats: [shared/PROJECT_API_V2.md](../shared/PROJECT_API_V2.md) and
+[shared/GENERATION_API_V1.md](../shared/GENERATION_API_V1.md). Tests: `npm run test:api`.

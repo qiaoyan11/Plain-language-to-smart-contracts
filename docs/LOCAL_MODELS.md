@@ -1,6 +1,6 @@
-# Replacing the hosted API with local fine-tuned models
+# Running the agents on our fine-tuned models
 
-The team plans to serve fine-tuned open models locally and use them in place of the hosted API. Each agent already accepts an OpenAI-compatible server, so the swap is configuration, not a code change. The browser never chooses the model.
+Each agent can use any OpenAI-compatible model server instead of the hosted API, so switching to a fine-tuned open model is a setting, not a code change. The browser never chooses the model.
 
 ## Configure an agent
 
@@ -64,7 +64,7 @@ too. Experiments (`npm run experiment`) are not affected: they use the model the
 - Agents still only propose. Node checks every rule, the validator compiles and tests the source, and the user confirms each transaction. A local model gets no extra authority.
 - Output validation is shared: a local reply is converted to the same shape and checked by the same parser as the hosted API, so malformed, refused or truncated output fails the same way.
 - Agent 1 waits 45 seconds for a reply by default. A model on one GPU can take minutes for a long contract: set `AGENT1_TIMEOUT_SECONDS` (for example 300); the backend's limit for an Agent 1 turn follows it. `npm run ft:agent1 -- eval` sets 300 seconds for a local server.
-- Agent 3 keeps its 8-second model deadline and the 10-second bridge limit. A slower local model needs those limits raised deliberately.
+- Agent 3 waits 25 seconds for the model (`AGENT3_TIMEOUT_SECONDS`); the backend gives the request 15 seconds more.
 
 ## Comparing hosted and fine-tuned models
 

@@ -1,17 +1,17 @@
 # Generation HTTP API v1
 
-This is the connection for the new frontend: review rules → explicitly confirm → start Agent 2 → poll the result. It is implemented in `backend/generation.cjs` and routed by `backend/server.cjs`. The frontend now calls it from the agreement review and project pages.
+The web app uses these endpoints to review the rules, confirm them, start Agent 2, poll the result and deploy the contract. They are implemented in `backend/generation.cjs` and routed by `backend/server.cjs`.
 
 Project API v2 and Python handoff v1 are unchanged. A generation run is a separate resource, not a field added to the Project object. The backend calls the existing Python worker; it does not implement another repair loop.
 
 ## Scope and enablement
 
-- Local development only, with the two addresses from `GET /api/local-accounts`. No authentication, browser wallet or public hosting is added.
+- Locally, the two wallet addresses come from `GET /api/local-accounts`. In hosted mode the access-key gateway sits in front of these endpoints ([docs/DEPLOY.md](../docs/DEPLOY.md)).
 - Default `npm run backend` leaves generation disabled. Once Python, the validator and the local API key are configured as described in [Agent 2 setup](../agent2/README.md), explicitly start with `AGENT2_MODE=live npm run backend` to enable paid calls. The Node switch must be in the process environment, not only in `.env`.
-- Server-owned configuration: development validation, feedback setting C, `maxRepairs=3`, model `gpt-5.4-mini-2026-03-17`. This means at most one initial generation plus three repairs, with early stop on success or tool error. This is the current development configuration, not a formal A/B/C experiment budget.
+- Server-owned configuration: development validation, feedback setting C, `maxRepairs=3`, model `gpt-5.4-mini-2026-03-17`. This means at most one initial generation plus three repairs, with early stop on success or tool error. The A/B/C experiment sets its own configuration ([docs/EVALUATION.md](../docs/EVALUATION.md)).
 - Browser requests cannot set a model, budget, source bundle, validation report, signing key or confirmation timestamp.
 - The normal local backend saves project rules, confirmations, runs, request keys and test-chain receipts in `data/private/local-demo/`. Restarting it with the same directory restores these records at the original project URL. A running generation interrupted by a restart is marked interrupted and requires an explicit new request. This state stays on this computer; moving to another computer or deleting the data directory does not preserve the URL's project. Python's detailed run artifacts are separately written under `artifacts/agent2/`.
-- After a successful generation, a user can deploy the validated artifact to the local Hardhat chain (31337). The reference demo uses its own deployment action. The home-page conversation requires `AGENT1_MODE=live`; generation requires `AGENT2_MODE=live`; optional natural-language operation planning requires `AGENT3_MODE=live`. Direct deposit and milestone buttons make no model request.
+- After a successful generation, the web app deploys the validated artifact once, right after the user's confirmation: to the local Hardhat chain (31337) or to Sepolia. The reference demo uses its own deployment action. The home-page conversation requires `AGENT1_MODE=live`; generation requires `AGENT2_MODE=live`; optional natural-language operation planning requires `AGENT3_MODE=live`. Direct deposit and milestone buttons make no model request.
 
 ## Resources
 
@@ -103,7 +103,7 @@ Only one worker per project may run at a time. Editing rules invalidates its res
 | Run status | Display and behavior |
 | --- | --- |
 | `running` | “Generating and checking your contract.” Continue polling; result is null. |
-| `completed` + result.status `validated` | Show the report and enable explicit local deployment if this run is current, confirmed and eligible. |
+| `completed` + result.status `validated` | Show the report and deploy it if this run is current and confirmed (the web app does this automatically). |
 | `completed` + result.status `failed` | Checks failed. Show the failed checks and stop; no automatic deployment or retry. |
 | `completed` + result.status `toolError` | A model/tool step could not finish. Show a tool problem, not a successful contract. |
 | `error` | Transport, timeout or invalid worker response. Show the safe error message and offer an explicit retry. |
@@ -119,6 +119,6 @@ HTTP errors use the existing `{error: "message"}` body: 400 malformed input, 403
 
 Deployment resolves the latest stored validated run, checks its confirmation and version, and submits the trusted artifact's bytecode with the confirmed client, provider and milestone amounts. GET `/agreement` supplies its address and source identity. Repeating the same successful deployment returns the current project. Superseded runs and a second, different deployment return 409. Project snapshots keep the Project API v2 format. A startup-only import of a checked Agent 2 archive onto a fresh local chain is distinct from reopening the persisted chain: it has no prior deployment or payment receipts.
 
-For Agent 3 the project page calls `/plans` and `/plans/:planId/confirmation`. The backend supplies the ABI and address recorded at deployment. Generated-project payments use these plan endpoints. See [operation planning and receipts](INTERFACES.md#7-agent-3--plan-an-operation-then-report-the-result).
+For Agent 3 the project page calls `/plans` and `/plans/:planId/confirmation`. The backend supplies the ABI and address recorded at deployment. Generated-project payments use these plan endpoints. See [operation planning and receipts](INTERFACES.md#6-agent-3-planaction-and-reportaction).
 
 Verification: `npm run test:api` covers the original reference lifecycle and these generation endpoints. Controlled worker outputs are fixtures, not claims that AI or independent validation ran. One test also crosses the actual Node→Python boundary in stub mode and checks that its refusal is surfaced. No API test calls a paid model.
