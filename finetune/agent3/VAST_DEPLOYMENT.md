@@ -21,7 +21,7 @@ The instance was destroyed after the test. Vast.ai showed zero remaining instanc
 
 ## Start the GPU service
 
-From the repository root, on a client with read access to the private Hugging Face repo, download the pinned adapter. The recorded run used the local copy whose weights and tokenizer had already been verified against that revision. The GPU downloads the public base directly.
+From the repository root, on a client that can read the Hugging Face repo, download the pinned adapter. The recorded run used the local copy whose weights and tokenizer had already been verified against that revision. The GPU downloads the public base directly.
 
 ```bash
 export ADAPTER_DIR="$PWD/data/private/agent3-finetune/deploy-v1/formal-adapter"

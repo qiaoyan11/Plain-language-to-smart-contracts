@@ -42,9 +42,9 @@ obeys these rules.
 | Base model with the code fence removed (section 5.3, step 5) | Complete in the cloud run. See section 6.2. |
 | Cloud run of the full procedure (section 5.9) | Complete. See section 6.2. |
 | Published adapter | https://huggingface.co/nickzhu52/agent2-escrow-qwen2.5-coder-7b-lora (from the cloud run) |
-| Merged model for the Mac demo (`docs/LOCAL_MODELS.md`) | Uploaded to the private repository `Agentic-AI-Group-8/accord-agent2` (from the cloud run) |
+| Merged model for the Mac demo (`docs/LOCAL_MODELS.md`) | Uploaded to `Agentic-AI-Group-8/accord-agent2` on Hugging Face (from the cloud run) |
 | Hosted reference models (section 5.6) | Not started |
-| Evaluation on the team agreements in `data/cases` (section 5.8) | Development split: complete, 1 run. See section 6.4. Final split: not started. The final split is not frozen. |
+| Evaluation on the team agreements in `data/cases` (section 5.8) | Development split: complete, 1 run. See section 6.4. Final split: not started. The final split is frozen as eval-v1 (`data/cases/FROZEN.json`). |
 
 ## 4. Data
 

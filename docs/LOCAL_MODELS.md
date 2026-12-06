@@ -24,8 +24,8 @@ AGENT2_MODE=live AGENT2_BASE_URL=http://127.0.0.1:8001/v1 AGENT2_MODEL=escrow-co
 Agent 1 (Qwen3-4B, `finetune/agent1/`) and Agent 2 (Qwen2.5-Coder-7B, `finetune/`) run on the Mac
 with MLX; Agent 3 keeps the hosted model.
 
-1. Each fine-tuner uploads a merged model once to a private Hugging Face repository and gives the
-   teammate who runs the app read access:
+1. Each fine-tuner uploads a merged model once to a Hugging Face repository (a private one needs
+   read access for the teammate who runs the app):
    `python -m finetune.merge --base <base> --adapter <adapter folder> --out <folder> --push <name>/<repo>`,
    or `--merged <folder> --push <name>/<repo>` for a model that is already merged (an MLX 4-bit
    folder works too).

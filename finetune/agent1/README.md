@@ -23,8 +23,7 @@ teacher through the unchanged app and frozen prompt. Commands: `scripts/agent1-f
 
 ## Run of 2026-12-01
 
-Weights and training data are private repositories of the Hugging Face organization
-Agentic-AI-Group-8 (ask a member for an invitation):
+Weights and training data are in the Hugging Face organization Agentic-AI-Group-8:
 
 - [agent1-qwen3-4b-escrow](https://huggingface.co/Agentic-AI-Group-8/agent1-qwen3-4b-escrow): merged bf16, for vLLM or transformers on a GPU
 - [agent1-qwen3-4b-escrow-mlx-4bit](https://huggingface.co/Agentic-AI-Group-8/agent1-qwen3-4b-escrow-mlx-4bit): MLX 4-bit, for Apple silicon (`mlx_lm server --max-tokens 4096`)
@@ -55,4 +54,4 @@ out), and a weekly-hourly request reached confirmation instead of a refusal.
 
 Known issues in the data: ten JPY requests write the amount with "¥", which also means CNY, so
 Agent 1 converts at the CNY rate and every model fails them (one is in the test split,
-ft-test-021). The final split is not frozen yet (`npm run cases:freeze`).
+ft-test-021). The final contracts are frozen as eval-v1 ([data/cases/FROZEN.json](../../data/cases/FROZEN.json)).
