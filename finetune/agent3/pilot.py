@@ -34,6 +34,7 @@ CASES = [
     ("claimMilestone", 2, "expired", "My beta delivery went unanswered through the whole review period. Release my installment.", None),
     ("unsupported", None, "review", "Please return the escrow money to me and close this job.", None),
     ("unclear", None, "review", "Thanks for walking me through the process.", None),
+    ("unclear", None, "v1", "I have delivered the work to the client.", None),
 ]
 
 
