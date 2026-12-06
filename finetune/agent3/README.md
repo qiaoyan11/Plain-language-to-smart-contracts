@@ -171,3 +171,34 @@ calibration.json. The recorded calibration and adopted convention are in
 `calibration.json` and `LABELING.md`.
 
 Run cross-split checks again when adding any new training requests.
+
+## Formal three-model evaluation
+
+The [comparison table](../../experiments/agent3-formal-v1/summary.md) links the
+predictions and all errors. Every model gets the same 152 production prompts.
+The 36 teacher-agreed blind items are a slice of the original 40 predictions.
+
+Run `python -m finetune.agent3.score_formal` from the repository root to
+validate the published predictions against the frozen cases and regenerate the
+tables without model access. To repeat inference, use a fresh checkout, the
+project Python dependencies, Python 3.11, PyTorch 2.8.0 (used by the token
+enforcer integration), and the inference package versions listed in the report.
+On an Apple Silicon Mac, set `BASE_DIR` to the original Hugging Face weights,
+`MLX_DIR` to the local conversion output, and `ADAPTER_DIR` to the formal
+adapter. The conversion uses the [MLX LM CLI](https://github.com/ml-explore/mlx-lm).
+
+```bash
+hf download Qwen/Qwen3-4B-Instruct-2507 --revision cdbee75f17c01a7cc42f958dc650907174af0554 --local-dir "$BASE_DIR"
+hf download luyuanxu/agent3-qwen3-4b-intent-lora-formal-v1 --revision 3fc63822835e82debd2401117d189f7f3ac8c125 --local-dir "$ADAPTER_DIR"
+python -m mlx_lm convert --hf-path "$BASE_DIR" --mlx-path "$MLX_DIR" --quantize --q-bits 4 --q-group-size 64 --q-mode affine
+python -m finetune.agent3.verify_holdouts
+python -m finetune.agent3.formal_eval hosted
+python -m finetune.agent3.formal_eval base --base-dir "$BASE_DIR" --mlx-dir "$MLX_DIR"
+python -m finetune.agent3.formal_eval formal --base-dir "$BASE_DIR" --mlx-dir "$MLX_DIR" --adapter-dir "$ADAPTER_DIR"
+python -m finetune.agent3.score_formal --from-cache
+```
+
+The hosted run uses the production OpenAI credentials and settings. Access to
+the private model is needed only to download the adapter. Completed predictions
+are checkpointed per item under `data/private/agent3-finetune/formal-eval-v1/`.
+Use a fresh cache for a new experiment.
