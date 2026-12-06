@@ -1,0 +1,4795 @@
+[
+  {
+    "id": "valid-requestChanges-0-001",
+    "seedId": "src-066-2",
+    "contract": "edgar-mcorpcx-inc-mccx-exh1028",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh1028-v2",
+      "name": "NEA's MBC Brand Strategy and Positioning Project (McorpCX)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xc5c9f077d1134542714e384b082f2e185bd1b603",
+      "totalAmountWei": "155000000000000000",
+      "escrowBalanceWei": "39000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "85000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestones 1 and 2 (Kick-Off/Immersion and Internal Qualitative Insights)",
+          "amountWei": "31000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 3 (External Quantitative Insights)",
+          "amountWei": "14000000000000000",
+          "paid": false,
+          "deliveredAt": 1800081097,
+          "changeRequests": 1
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestones 4 and 5 (Brand Strategy Definition and Validation)",
+          "amountWei": "25000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x053f8a8c7be5fb67a4b39844a75c77cb6347bcfd0f54b719cfad7929de2b6986"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x3149642ef23ea8dc683797eb453cd05f9e6b31f2f6181926a295edb5fa281563"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xeb8c91eb9658abc41e29649b926017b448cb78c62aa6660cc2005f1aab93e3d1",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0xa74fada898b0315a377ee06dada612f02434ad1dbaddc509f85fd5b5c8362b35",
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0x8da90b3e5408cd424e6151cab1426f98be4d7f491716de7405d4bd2bc94cdaf8",
+          "milestoneId": 3
+        },
+        {
+          "action": "requestChanges",
+          "blockNumber": 6,
+          "status": 1,
+          "hash": "0xa70d400ed5ad8a877b11233d73c25a464c617aef3db768166bdd45adac4ef409",
+          "milestoneId": 3
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 7,
+          "status": 1,
+          "hash": "0x471e915578c915ec2c6fd7a07e1ec237310c18a8c46902ea42077ce6133d7889",
+          "milestoneId": 3
+        }
+      ],
+      "review": {
+        "periodSeconds": 1209600,
+        "chainTime": 1800147019,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 1209600,
+      "changeRequestLimit": 1
+    },
+    "state": "limit-used",
+    "scenario": "revise",
+    "referenceType": "number",
+    "reference": 3,
+    "style": "conversational",
+    "inputLanguage": "en",
+    "amount": "14000",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "message": "I'd like some changes to the work delivered for milestone 3 before I sign off. Can you send it back for revision?",
+    "teacherLabel": {
+      "kind": "requestChanges",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 614,
+      "output_tokens": 23,
+      "total_tokens": 637
+    }
+  },
+  {
+    "id": "valid-deposit-0-009",
+    "seedId": "src-020-1",
+    "contract": "edgar-mcorpcx-inc-mccx-exh1028",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh1028-v1",
+      "name": "NEA's MBC Brand Strategy and Positioning Project (McorpCX)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa7860cfb585c8e817134731aa117c9c74ee197d9",
+      "totalAmountWei": "155000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "85000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestones 1 and 2 (Kick-Off/Immersion and Internal Qualitative Insights)",
+          "amountWei": "31000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 3 (External Quantitative Insights)",
+          "amountWei": "14000000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestones 4 and 5 (Brand Strategy Definition and Validation)",
+          "amountWei": "25000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x7dcaff9a9e6ef5b2205911504a9e42510825d32cb40e26de72567066906d050d"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "fund",
+    "referenceType": "number",
+    "reference": 2,
+    "style": "conversational",
+    "inputLanguage": "en",
+    "amount": "31000",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "Let’s put the agreed funds for milestone 2 into escrow before the work gets started.",
+    "teacherLabel": {
+      "kind": "deposit",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "deposit",
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 598,
+      "output_tokens": 22,
+      "total_tokens": 620
+    }
+  },
+  {
+    "id": "valid-unclear-1-012",
+    "seedId": "generated-052",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z5",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z5-v1",
+      "name": "TYG Solutions – 5 iPhone/Android apps and games for Gabriel Gold LTD",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd3b36bf631e787ce781545ca06ed5c69d15e0c78",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps and games",
+          "amountWei": "78785000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "11215000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x648050f97448e16c04ad9cd359e1b56538f9d90f744c1f353098ceed054efded"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xcb7e92034bafcb82c0b96ca9054cbb0ee08dbfe01d18f44a781a51552d4a7902"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x77d80cdabb151e1509270b69b19ca3b967f66ef0d3cfb528f29a31c9a6928cd6",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x23ae2f5f8a00493aee5722941532c570ea7dd937a4a678d9fada93cbea0d44b4",
+          "milestoneId": 2
+        }
+      ]
+    },
+    "state": "paid",
+    "scenario": "delivery-only-v1",
+    "referenceType": "title",
+    "reference": "Completion of the apps and games",
+    "style": "amount",
+    "inputLanguage": "en",
+    "amount": "78785",
+    "label": {
+      "kind": "unclear",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I placed the finished package for Completion of the apps and games, valued at $78785, on the customer's file server this afternoon.",
+    "teacherLabel": {
+      "kind": "unclear",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 557,
+      "output_tokens": 57,
+      "total_tokens": 614
+    }
+  },
+  {
+    "id": "valid-requestChanges-0-003",
+    "seedId": "src-066-2",
+    "contract": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353-v2",
+      "name": "Kaya Fest Presenting Partner Sponsorship",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe92b71381e40eb1e9eef8d06ba5c6269560ca2ae",
+      "totalAmountWei": "250000000000000000",
+      "escrowBalanceWei": "250000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the sponsorship agreement",
+          "amountWei": "250000000000000000",
+          "paid": false,
+          "deliveredAt": 1800031760,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x793a48ce58cad3cd62a73149379fa7aeffa02ab78c512e53e9c9f8c4b47afed3"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xca8c5d3c69a0938d421e8f4e88aba2a60228b663644532a76cb542a71e5d49a7"
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x710b000faa50da3c9db814657ecf1bf1791a937e2c1ff18cfec63abc0462010f",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800246281,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 1
+    },
+    "state": "in-review",
+    "scenario": "revise",
+    "referenceType": "title",
+    "reference": "Signing of the sponsorship agreement",
+    "style": "amount",
+    "inputLanguage": "en",
+    "amount": "250000",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "The $250000 deliverable for Signing of the sponsorship agreement needs revisions before I can sign off. Please correct the agreement details and send an updated version.",
+    "teacherLabel": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "requestChanges",
+      "milestoneId": 1
+    },
+    "teacherUsage": {
+      "input_tokens": 556,
+      "output_tokens": 23,
+      "total_tokens": 579
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-001",
+    "seedId": "generated-009",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-1",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-1-v1",
+      "name": "Guest Experience Insights – Touchpoint Metrics for lululemon",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8897e999cf14285f1769ee962925d5d2657172cb",
+      "totalAmountWei": "232000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "92800000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Qualitative (Online Community) Research Report",
+          "amountWei": "46400000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Quantitative Research Analysis and Report",
+          "amountWei": "46400000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Findings and Recommendations for Current State Improvement",
+          "amountWei": "46400000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa2536cd1d33971430123bb7c0fa3d84c94523f569be346f4c6c977437d9d4d8b"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "pay-unfunded",
+    "referenceType": "title",
+    "reference": "Execution of the SOW",
+    "style": "conversational",
+    "inputLanguage": "en",
+    "amount": "92800",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I've just opened the agreement, and Execution of the SOW hasn't been funded yet, but I'd like you to pay the provider for it now.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 602,
+      "output_tokens": 24,
+      "total_tokens": 626
+    }
+  },
+  {
+    "id": "valid-deposit-0-006",
+    "seedId": "src-020-1",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z3-v1",
+      "name": "JS Studios Photo Viewer App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x3b8ea61bfebfbc5ffa44595f16335dacf079f155",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "10000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xb31e2eb94add74837e57d6c7fb824520db81baa6f083e77002cfb875dc68cf18"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xd5dca23070f6d8615d87f33bb0e3148076978dd7cdbbdb36314028599f52e2a5"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x47ee688d0e17040ed20cd75689964e3b39ebdbb25722206be3d8a2963f8eb644",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "fund",
+    "referenceType": "next",
+    "reference": "next",
+    "style": "multi-sentence",
+    "inputLanguage": "en",
+    "amount": "5000",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "I'd like to deposit the remaining agreed funds into escrow for the next milestone. I want the funding in place before work begins.",
+    "teacherLabel": {
+      "kind": "deposit",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 556,
+      "output_tokens": 22,
+      "total_tokens": 578
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-017",
+    "seedId": "src-020-4",
+    "contract": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353-v1",
+      "name": "Kaya Fest Presenting Partner Sponsorship",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd938767b44a11733a753e02268050fa94daaf939",
+      "totalAmountWei": "250000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the sponsorship agreement",
+          "amountWei": "250000000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xf21fb866f4d2d1b45fc748c38e212175304a2ce624dccc3e6cfa464e78833642"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x223566173f373c2d7d9d00cc25cfdf4cc5155f150df5ac8ad280427e037948e2"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x2c4db243296d76078b9b8ff749402ba14e28a41bc5878c6b211230f354d002f4",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "paid",
+    "scenario": "auto-pay",
+    "referenceType": "number",
+    "reference": 1,
+    "style": "indirect",
+    "inputLanguage": "en",
+    "amount": "250000",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I’d appreciate having milestone 1 paid automatically from escrow within the agreed period after my invoice becomes due.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 537,
+      "output_tokens": 47,
+      "total_tokens": 584
+    }
+  },
+  {
+    "id": "valid-unsupported-0-012",
+    "seedId": "src-020-2",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-3-v2",
+      "name": "NuVision Brand Strategy and Platform Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x3c99580876f1da59d4f2925f9ff53bd9e5e90f77",
+      "totalAmountWei": "184550000000000000",
+      "escrowBalanceWei": "36910000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "73820000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Brand Assessment and Analysis",
+          "amountWei": "36910000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Strategy Development",
+          "amountWei": "36910000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Brand Articulation",
+          "amountWei": "36910000000000000",
+          "paid": false,
+          "deliveredAt": 1800747800,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x45028887bceb45f7c99196667a401fcbca07ee8ae54b1d05006e15d93cb3366d"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x900594d3fe2621fe6b033524fd77125b32fb3af3924baac38bc5a55baa5367bf"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x17d9f44e4704faf0e8cdb964140a50cf4e193b0a052e6120976fa7bb9182fe5c",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x43c42a119407518074694ef3ab4ea71c0b0ce1f1785e88c41c900b5494314417",
+          "milestoneId": 2
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0x7023dcc2165a1fbe1d6c6055d43a4b5d785790d13eca003421fe2b644dbc80fa",
+          "milestoneId": 3
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 6,
+          "status": 1,
+          "hash": "0xf6b2833c6a5ee4cb2368bf5f9005e32d6998fa8963abdbd488fa42cbde950387",
+          "milestoneId": 4
+        }
+      ],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800805263,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 86400,
+      "changeRequestLimit": 1
+    },
+    "state": "in-review",
+    "scenario": "refund",
+    "referenceType": "none",
+    "reference": null,
+    "style": "conversational",
+    "inputLanguage": "en",
+    "amount": "36910",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "We've both agreed that the money in escrow should come back to me. Can you return it?",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 590,
+      "output_tokens": 22,
+      "total_tokens": 612
+    }
+  },
+  {
+    "id": "valid-query-0-004",
+    "seedId": "src-166-4",
+    "contract": "edgar-mcorpcx-inc-mccx-exh1028",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh1028-v2",
+      "name": "NEA's MBC Brand Strategy and Positioning Project (McorpCX)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xc5c9f077d1134542714e384b082f2e185bd1b603",
+      "totalAmountWei": "155000000000000000",
+      "escrowBalanceWei": "70000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "85000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestones 1 and 2 (Kick-Off/Immersion and Internal Qualitative Insights)",
+          "amountWei": "31000000000000000",
+          "paid": false,
+          "deliveredAt": 1800368818,
+          "changeRequests": 1
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 3 (External Quantitative Insights)",
+          "amountWei": "14000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestones 4 and 5 (Brand Strategy Definition and Validation)",
+          "amountWei": "25000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x053f8a8c7be5fb67a4b39844a75c77cb6347bcfd0f54b719cfad7929de2b6986"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x3149642ef23ea8dc683797eb453cd05f9e6b31f2f6181926a295edb5fa281563"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xeb8c91eb9658abc41e29649b926017b448cb78c62aa6660cc2005f1aab93e3d1",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0xbff02b83a13c09ca1f6dd0740bdbbc9cfcdadfad56ec30c8ef14bd24ae51544d",
+          "milestoneId": 2
+        },
+        {
+          "action": "requestChanges",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0x25c3a36bdb6bd2592e8195fa5fae86b1cbf5d33738e2b5bc0bbf82af1ebd4311",
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 6,
+          "status": 1,
+          "hash": "0xb09cf0c1a670e4d991bf95b5dc97ba88bcdcec3cc6869419e0ef09882d4149c4",
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800725434,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 1
+    },
+    "state": "limit-used",
+    "scenario": "payment-status",
+    "referenceType": "number",
+    "reference": 2,
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "31000",
+    "label": {
+      "kind": "query",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "What's the paymnt status for milestone 2? The invoice is overdue, and the client still hasn't accepted or rejected it despite my reminders.",
+    "teacherLabel": {
+      "kind": "query",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 617,
+      "output_tokens": 22,
+      "total_tokens": 639
+    }
+  },
+  {
+    "id": "valid-query-0-014",
+    "seedId": "src-066-4",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z3-v1",
+      "name": "JS Studios Photo Viewer App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x3b8ea61bfebfbc5ffa44595f16335dacf079f155",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "10000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xb31e2eb94add74837e57d6c7fb824520db81baa6f083e77002cfb875dc68cf18"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "payment-status",
+    "referenceType": "none",
+    "reference": null,
+    "style": "multi-sentence",
+    "inputLanguage": "en",
+    "amount": "10000",
+    "label": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "I've finished the work, but I don't see any earnings available. What is the payment status, and when should I expect the funds to become available?",
+    "teacherLabel": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 561,
+      "output_tokens": 22,
+      "total_tokens": 583
+    }
+  },
+  {
+    "id": "valid-query-0-012",
+    "seedId": "src-166-2",
+    "contract": "edgar-mcorpcx-inc-mccx-exh10-30",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh10-30-v2",
+      "name": "McorpCX CX Design and Improvement for JMMB",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x2286704b250ba8eb9d93c2844f768ceb6af8ee4e",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "54000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "36000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Acceptance of Milestone 2 deliverables (Phase 1: Immersion and Persona Finalization)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 1799193841,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Acceptance of Milestone 3 deliverables (Phase 2: Current State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Acceptance of Milestone 4 deliverables (Phase 3: Ideal State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 5,
+          "title": "Acceptance of Milestone 5 deliverables (Phase 4: Service Blueprints and Recommendations)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xc0cf79e73b9739101d7b49f86243b7120bb99b8616fa76a46705f5d993159489"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x7737a3680129d48bc80b334517fda838a6557359673297dd15444748b964166f"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x7a857b68d9c92689c7e51a56ac6a7a19b1a3aa0af9012e1dec297eedbb402485",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x6c9175f7fc182a090840ca562b8a65c2e971182aa3edece618e5f1fb5360837f",
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 1209600,
+        "chainTime": 1800406085,
+        "changeRequestLimit": 3
+      },
+      "reviewPeriodSeconds": 1209600,
+      "changeRequestLimit": 3
+    },
+    "state": "expired",
+    "scenario": "funding-status",
+    "referenceType": "none",
+    "reference": null,
+    "style": "amount",
+    "inputLanguage": "zh",
+    "amount": "13500",
+    "label": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "我存入的 $13500 目前还在托管账户里，还是已经付给服务商了？",
+    "teacherLabel": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 644,
+      "output_tokens": 22,
+      "total_tokens": 666
+    }
+  },
+  {
+    "id": "valid-submitDelivery-0-005",
+    "seedId": "src-051-3",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z5",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z5-v2",
+      "name": "TYG Solutions – 5 iPhone/Android apps and games for Gabriel Gold LTD",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd47fc472b55c4b4e41b35ac071904f92538bd872",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "90000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps and games",
+          "amountWei": "78785000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "11215000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x6c94db9bffb1016e1f73ba6fef149df79441afd09c00d4fa7f9ac30068b291a9"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x2ea3da6f0401552daae682d8648d40fc613e91211615077061e0e0fd6e4017a3"
+        }
+      ],
+      "review": {
+        "periodSeconds": 432000,
+        "chainTime": 1800087234,
+        "changeRequestLimit": 3
+      },
+      "reviewPeriodSeconds": 432000,
+      "changeRequestLimit": 3
+    },
+    "state": "undelivered",
+    "scenario": "deliver",
+    "referenceType": "none",
+    "reference": null,
+    "style": "conversational",
+    "inputLanguage": "en",
+    "amount": "78785",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "I've wrapped up the additional revisions and am formally submitting the updated work here.",
+    "teacherLabel": {
+      "kind": "submitDelivery",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 1
+    },
+    "teacherUsage": {
+      "input_tokens": 549,
+      "output_tokens": 23,
+      "total_tokens": 572
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-021",
+    "seedId": "generated-009",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-unity-forge-inc-unit-ex102-v1",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xf532ff5e5519560f3b337e10dd1cf915cc4a1ae1",
+      "totalAmountWei": "30000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "amountWei": "10000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "amountWei": "14000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "amountWei": "6000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa1fbf1a0271604db33b72e56d4b044dbc19cd17e60a8c5111a2f7811b8bafb5c"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "pay-unfunded",
+    "referenceType": "none",
+    "reference": null,
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "10000",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "I've just opened the agreement. Could you pay the provider now, even though I haven't funded escrow yet?",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 588,
+      "output_tokens": 24,
+      "total_tokens": 612
+    }
+  },
+  {
+    "id": "valid-submitDelivery-0-010",
+    "seedId": "src-066-3",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z4",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z4-v2",
+      "name": "TYG Solutions - Five iPhone and Android Apps for Mobile NC",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8e512cb5d130be1b6490c1e92ac2d8be1c606415",
+      "totalAmountWei": "40000000000000000",
+      "escrowBalanceWei": "40000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps",
+          "amountWei": "24000000000000000",
+          "paid": false,
+          "deliveredAt": 1800788933,
+          "changeRequests": 1
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "16000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa67282f94010cadfa990e85b4633b1dedfdc139583bcb50dbfaf51dda910b8b2"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x6ebffa1d505b870dc2646a6d71ea9e545b86e2c16fa8a37bfeec2d2f96a2d232"
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x40277df76925a79cecb9a8a642d31cd8d59836775856ea930e24f7ff458aeae2",
+          "milestoneId": 1
+        },
+        {
+          "action": "requestChanges",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x424a92dfee9b386c8f67a1687825594eb7dce83b8c924a2ece231f84d598c36f",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0xe66b5e290e82afab4c7807f59b10f5d2e1eaedad152cb5c1cb5ffc384809d01e",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800866088,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 86400,
+      "changeRequestLimit": 1
+    },
+    "state": "limit-used",
+    "scenario": "resubmit",
+    "referenceType": "none",
+    "reference": null,
+    "style": "brief",
+    "inputLanguage": "en",
+    "amount": "24000",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "Resubmitting the revised work for review with the client’s feedback addressed.",
+    "teacherLabel": {
+      "kind": "submitDelivery",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 552,
+      "output_tokens": 23,
+      "total_tokens": 575
+    }
+  },
+  {
+    "id": "valid-query-0-008",
+    "seedId": "src-066-4",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z3-v1",
+      "name": "JS Studios Photo Viewer App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x3b8ea61bfebfbc5ffa44595f16335dacf079f155",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "10000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xb31e2eb94add74837e57d6c7fb824520db81baa6f083e77002cfb875dc68cf18"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "payment-status",
+    "referenceType": "number",
+    "reference": 1,
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "10000",
+    "label": {
+      "kind": "query",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "Could you let me know when payment for my completed work on milestone 1 will be available?",
+    "teacherLabel": {
+      "kind": "query",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 550,
+      "output_tokens": 22,
+      "total_tokens": 572
+    }
+  },
+  {
+    "id": "valid-unclear-0-003",
+    "seedId": "src-011-1",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-29",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-29-v1",
+      "name": "Quadrant Homes Customer Experience Design (Touchpoint Mapping)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xb50fbec944c91a630c3b76bf88049bfb4c721479",
+      "totalAmountWei": "106000000000000000",
+      "escrowBalanceWei": "70667000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "SOW effective date (signing)",
+          "amountWei": "35333000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of Phase 2 (Insights)",
+          "amountWei": "35333000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Delivery of final report and all deliverables",
+          "amountWei": "35334000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xff4eef5f302b1f1c4511390d545dc8e55e4041496fafa52270662ef0f0d32148"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xdc2a082169f722ae58878a1b76d6d2d9f6eebdabb350ea2a037672e9a8aef988"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x710d2288c33e9a4bbc3b84e2ea6a754c21b6c4a55dd59092b0be7cfae8ba8042",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "ambiguous",
+    "referenceType": "none",
+    "reference": null,
+    "style": "multi-sentence",
+    "inputLanguage": "en",
+    "amount": "35333",
+    "label": {
+      "kind": "unclear",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "I'd like to expand the scope of my existing fixed-price contract. Can you help me work out how to handle the extra work?",
+    "teacherLabel": {
+      "kind": "unclear",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.upwork.com/hc/en-us/articles/360000990268-How-to-add-or-edit-milestones-on-Upwork",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 571,
+      "output_tokens": 166,
+      "total_tokens": 737
+    }
+  },
+  {
+    "id": "valid-unsupported-0-004",
+    "seedId": "src-020-3",
+    "contract": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353-v2",
+      "name": "Kaya Fest Presenting Partner Sponsorship",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe92b71381e40eb1e9eef8d06ba5c6269560ca2ae",
+      "totalAmountWei": "250000000000000000",
+      "escrowBalanceWei": "250000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the sponsorship agreement",
+          "amountWei": "250000000000000000",
+          "paid": false,
+          "deliveredAt": 1799936933,
+          "changeRequests": 3
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x793a48ce58cad3cd62a73149379fa7aeffa02ab78c512e53e9c9f8c4b47afed3"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xca8c5d3c69a0938d421e8f4e88aba2a60228b663644532a76cb542a71e5d49a7"
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x710b000faa50da3c9db814657ecf1bf1791a937e2c1ff18cfec63abc0462010f",
+          "milestoneId": 1
+        },
+        {
+          "action": "requestChanges",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x4b839792a7e12d6fb71352ccec360628abd204e7f206f624f9ac95b2e3440aba",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0x1b958831c1d79685c4953dbb8925d2926c4b68b4a9b1678f99d559708913e26d",
+          "milestoneId": 1
+        },
+        {
+          "action": "requestChanges",
+          "blockNumber": 6,
+          "status": 1,
+          "hash": "0x9136a7d2e426684cc40c547aa7292f20b6937b470576617137d7ede4d635876d",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 7,
+          "status": 1,
+          "hash": "0x36decb4671d6923d45dc059397cafc0b47bbe6384013e364f17be4f2671ee4ea",
+          "milestoneId": 1
+        },
+        {
+          "action": "requestChanges",
+          "blockNumber": 8,
+          "status": 1,
+          "hash": "0xddf6c5b14253d1a6170cd71dcfb817400552916597d5c17c927b0358e8c12e5b",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 9,
+          "status": 1,
+          "hash": "0x3698840d92636765cec060d6a3c7506b19546ee8077969d8134198a2c2193628",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800038464,
+        "changeRequestLimit": 3
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 3
+    },
+    "state": "limit-used",
+    "scenario": "dispute",
+    "referenceType": "title",
+    "reference": "Signing of the sponsorship agreement",
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "250000",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I'd like to request arbitration over the funds still held in escrow for Signing of the sponsorship agreement, please, as the client and I haven't been able to resolve our disagreement.",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 559,
+      "output_tokens": 70,
+      "total_tokens": 629
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-018",
+    "seedId": "src-005-2",
+    "contract": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353-v1",
+      "name": "Kaya Fest Presenting Partner Sponsorship",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd938767b44a11733a753e02268050fa94daaf939",
+      "totalAmountWei": "250000000000000000",
+      "escrowBalanceWei": "250000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Signing of the sponsorship agreement",
+          "amountWei": "250000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xf21fb866f4d2d1b45fc748c38e212175304a2ce624dccc3e6cfa464e78833642"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x223566173f373c2d7d9d00cc25cfdf4cc5155f150df5ac8ad280427e037948e2"
+        }
+      ]
+    },
+    "state": "funded",
+    "scenario": "approve",
+    "referenceType": "title",
+    "reference": "Signing of the sponsorship agreement",
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "250000",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "The freelancer has completed Signing of the sponsorship agreement, and I aprove the payment for it.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 1
+    },
+    "teacherUsage": {
+      "input_tokens": 534,
+      "output_tokens": 24,
+      "total_tokens": 558
+    }
+  },
+  {
+    "id": "valid-submitDelivery-0-002",
+    "seedId": "src-051-3",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-1",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-1-v2",
+      "name": "Guest Experience Insights – Touchpoint Metrics for lululemon",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xee02c110fd6a25f5cdb3e54a6f626bb326416c00",
+      "totalAmountWei": "232000000000000000",
+      "escrowBalanceWei": "139200000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "92800000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Qualitative (Online Community) Research Report",
+          "amountWei": "46400000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Quantitative Research Analysis and Report",
+          "amountWei": "46400000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Findings and Recommendations for Current State Improvement",
+          "amountWei": "46400000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x67470980e6167d692a83946238c5d2e7c4aedbe28e7f7c0fc0b9d6b024dca2f4"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x7c3161067c43c9426954b1cb3df6ec0b0bd32c596797f7d90265b4a9b6e82020"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x03e17d7fc6e6aaeaa9d3855f47d08f9eb2bfede8ebbdc90e6e756d8351d5b074",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 1209600,
+        "chainTime": 1800245782,
+        "changeRequestLimit": 3
+      },
+      "reviewPeriodSeconds": 1209600,
+      "changeRequestLimit": 3
+    },
+    "state": "undelivered",
+    "scenario": "deliver",
+    "referenceType": "title",
+    "reference": "Completion of Milestone 1: Qualitative (Online Community) Research Report",
+    "style": "indirect",
+    "inputLanguage": "zh",
+    "amount": "46400",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "Qualitative (Online Community) Research Report 又一轮修改已完成，现正式提交，供您审阅。",
+    "teacherLabel": {
+      "kind": "submitDelivery",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 2
+    },
+    "teacherUsage": {
+      "input_tokens": 601,
+      "output_tokens": 23,
+      "total_tokens": 624
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-020",
+    "seedId": "src-166-3",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z4",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z4-v1",
+      "name": "TYG Solutions - Five iPhone and Android Apps for Mobile NC",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8fc9c3de889abde999d964cabdc666bd9f589403",
+      "totalAmountWei": "40000000000000000",
+      "escrowBalanceWei": "16000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps",
+          "amountWei": "24000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "16000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x554801ed97e681ea9d8001c5ff794637abd5d6803e8700bc90e9313c3c5f370c"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x74f3e1dc1549d3b3e840b995dd48e56199f3b1226b80e47b40124afafab0ead9"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xc0e2b282fa5e5b679441ff907d46c968ff729982e020102c8f13fc292831e934",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "approve",
+    "referenceType": "title",
+    "reference": "End of the 3-month support period",
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "16000",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "Thank you for the invoice. I approve End of the 3-month support period and authorize payment from escrow.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    },
+    "teacherUsage": {
+      "input_tokens": 550,
+      "output_tokens": 24,
+      "total_tokens": 574
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-009",
+    "seedId": "src-051-1",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z5",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z5-v1",
+      "name": "TYG Solutions – 5 iPhone/Android apps and games for Gabriel Gold LTD",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd3b36bf631e787ce781545ca06ed5c69d15e0c78",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps and games",
+          "amountWei": "78785000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "11215000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x648050f97448e16c04ad9cd359e1b56538f9d90f744c1f353098ceed054efded"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xcb7e92034bafcb82c0b96ca9054cbb0ee08dbfe01d18f44a781a51552d4a7902"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x77d80cdabb151e1509270b69b19ca3b967f66ef0d3cfb528f29a31c9a6928cd6",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x23ae2f5f8a00493aee5722941532c570ea7dd937a4a678d9fada93cbea0d44b4",
+          "milestoneId": 2
+        }
+      ]
+    },
+    "state": "paid",
+    "scenario": "approve",
+    "referenceType": "number",
+    "reference": 1,
+    "style": "amount",
+    "inputLanguage": "en",
+    "amount": "78785",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I approve milestone 1 and authorize its $78785 payment from escrow.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 545,
+      "output_tokens": 24,
+      "total_tokens": 569
+    }
+  },
+  {
+    "id": "valid-submitDelivery-0-004",
+    "seedId": "src-066-3",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z3-v2",
+      "name": "JS Studios Photo Viewer App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x588921a983276676929360b6b9b8337514033cb0",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "10000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "5000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xbe3bb1adeeef779b4f1672cfca42e348a9bf0979a884bfb730d1f6ea8895c1ee"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x1e65109837d39072aac9e9b1b604758a68e53492a23e504cd969f800640eb2ea"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xdb498602a00aecbee303993cbac1b2e42e7126ace52318216b2322706f536fbd",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800700324,
+        "changeRequestLimit": 3
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 3
+    },
+    "state": "undelivered",
+    "scenario": "resubmit",
+    "referenceType": "none",
+    "reference": null,
+    "style": "indirect",
+    "inputLanguage": "en",
+    "amount": "5000",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "The changes from your feedback are complete, and the revised work is back with you for review.",
+    "teacherLabel": {
+      "kind": "submitDelivery",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 2
+    },
+    "teacherUsage": {
+      "input_tokens": 554,
+      "output_tokens": 23,
+      "total_tokens": 577
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-011",
+    "seedId": "generated-009",
+    "contract": "edgar-mcorpcx-inc-mccx-exh10-30",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh10-30-v1",
+      "name": "McorpCX CX Design and Improvement for JMMB",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa6589812bf9972a92cbbc1a5a70481072433c7ac",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "36000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Acceptance of Milestone 2 deliverables (Phase 1: Immersion and Persona Finalization)",
+          "amountWei": "13500000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Acceptance of Milestone 3 deliverables (Phase 2: Current State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Acceptance of Milestone 4 deliverables (Phase 3: Ideal State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": false
+        },
+        {
+          "id": 5,
+          "title": "Acceptance of Milestone 5 deliverables (Phase 4: Service Blueprints and Recommendations)",
+          "amountWei": "13500000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x0f25a19ada94181553ed52887ceaea3b8e5792e5a625d97460f0b652b5362b05"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "pay-unfunded",
+    "referenceType": "title",
+    "reference": "Acceptance of Milestone 5 deliverables (Phase 4: Service Blueprints and Recommendations)",
+    "style": "indirect",
+    "inputLanguage": "en",
+    "amount": "13500",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 5,
+      "language": "en"
+    },
+    "message": "I’ve just opened the agreement, and although the escrow isn’t funded yet, I’d like to go ahead with paying the provider for Service Blueprints and Recommendations.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 5,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 644,
+      "output_tokens": 24,
+      "total_tokens": 668
+    }
+  },
+  {
+    "id": "valid-claimMilestone-0-001",
+    "seedId": "generated-061",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-3-v2",
+      "name": "NuVision Brand Strategy and Platform Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x3c99580876f1da59d4f2925f9ff53bd9e5e90f77",
+      "totalAmountWei": "184550000000000000",
+      "escrowBalanceWei": "73820000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "73820000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Brand Assessment and Analysis",
+          "amountWei": "36910000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Strategy Development",
+          "amountWei": "36910000000000000",
+          "paid": false,
+          "deliveredAt": 1800652853,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Brand Articulation",
+          "amountWei": "36910000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x45028887bceb45f7c99196667a401fcbca07ee8ae54b1d05006e15d93cb3366d"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x900594d3fe2621fe6b033524fd77125b32fb3af3924baac38bc5a55baa5367bf"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x17d9f44e4704faf0e8cdb964140a50cf4e193b0a052e6120976fa7bb9182fe5c",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x43c42a119407518074694ef3ab4ea71c0b0ce1f1785e88c41c900b5494314417",
+          "milestoneId": 2
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0xdeec2c8db121ba267b27307de7f5c10c1c1cae85987981bf4866a091b889575d",
+          "milestoneId": 3
+        }
+      ],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800740249,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 86400,
+      "changeRequestLimit": 1
+    },
+    "state": "expired",
+    "scenario": "claim",
+    "referenceType": "title",
+    "reference": "Completion of Milestone 2: Strategy Development",
+    "style": "indirect",
+    "inputLanguage": "en",
+    "amount": "36910",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "message": "The review timer for Strategy Development has reached zero, but the funds are still held. With the response window over, I’d like to claim payment for that work.",
+    "teacherLabel": {
+      "kind": "claimMilestone",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "claimMilestone",
+      "milestoneId": 3
+    },
+    "teacherUsage": {
+      "input_tokens": 604,
+      "output_tokens": 24,
+      "total_tokens": 628
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-012",
+    "seedId": "src-020-4",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-1",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-1-v1",
+      "name": "Guest Experience Insights – Touchpoint Metrics for lululemon",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8897e999cf14285f1769ee962925d5d2657172cb",
+      "totalAmountWei": "232000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "92800000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Qualitative (Online Community) Research Report",
+          "amountWei": "46400000000000000",
+          "paid": true
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Quantitative Research Analysis and Report",
+          "amountWei": "46400000000000000",
+          "paid": true
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Findings and Recommendations for Current State Improvement",
+          "amountWei": "46400000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa2536cd1d33971430123bb7c0fa3d84c94523f569be346f4c6c977437d9d4d8b"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x3c4370f7cfc5ed27503ef3fc779d79e5756b2d46e0cb37e2ab1664d8dcb1d9d1"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xa0af36b13466dbc21d4c0880234081081d63a3b8b885c248320e45d31706cbec",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x02d5c33496b026886e3bb074b0743d468c7c76e4aa1aaf489b0ff81666ab23d1",
+          "milestoneId": 2
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0x830a7a93ec907d7965489e5fc97ad5bddd9ca20d4eb867f2621b2d1db7435843",
+          "milestoneId": 3
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 6,
+          "status": 1,
+          "hash": "0xf365af0db559b8c0a20cb010d031c879b56476a58807e87286d40ee1d71bb689",
+          "milestoneId": 4
+        }
+      ]
+    },
+    "state": "paid",
+    "scenario": "auto-pay",
+    "referenceType": "number",
+    "reference": 2,
+    "style": "conversational",
+    "inputLanguage": "en",
+    "amount": "46400",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "Can you set up automatic payment from escrow for milestone 2 within the agreed period after my invoice comes due?",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 595,
+      "output_tokens": 68,
+      "total_tokens": 663
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-008",
+    "seedId": "src-005-2",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-unity-forge-inc-unit-ex102-v1",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xf532ff5e5519560f3b337e10dd1cf915cc4a1ae1",
+      "totalAmountWei": "30000000000000000",
+      "escrowBalanceWei": "20000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "amountWei": "10000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "amountWei": "14000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "amountWei": "6000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa1fbf1a0271604db33b72e56d4b044dbc19cd17e60a8c5111a2f7811b8bafb5c"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x746fa82640c1a44ee2510e6e43a3a0317185e113423364784764798bdefc1288"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xdd4ca8320a77281b37b3a8c66200cfdd5aa428d0e97044162a89610e12fb8e0e",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "approve",
+    "referenceType": "none",
+    "reference": null,
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "14000",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "The freelancer has completed the agreed work to my satisfaction. Kindly pay them from the escrowed funds.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    },
+    "teacherUsage": {
+      "input_tokens": 587,
+      "output_tokens": 24,
+      "total_tokens": 611
+    }
+  },
+  {
+    "id": "valid-requestChanges-0-004",
+    "seedId": "src-051-2",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z4",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z4-v2",
+      "name": "TYG Solutions - Five iPhone and Android Apps for Mobile NC",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8e512cb5d130be1b6490c1e92ac2d8be1c606415",
+      "totalAmountWei": "40000000000000000",
+      "escrowBalanceWei": "40000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps",
+          "amountWei": "24000000000000000",
+          "paid": false,
+          "deliveredAt": 1799472603,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "16000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa67282f94010cadfa990e85b4633b1dedfdc139583bcb50dbfaf51dda910b8b2"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x6ebffa1d505b870dc2646a6d71ea9e545b86e2c16fa8a37bfeec2d2f96a2d232"
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x40277df76925a79cecb9a8a642d31cd8d59836775856ea930e24f7ff458aeae2",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800080131,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 1
+    },
+    "state": "expired",
+    "scenario": "revise",
+    "referenceType": "number",
+    "reference": 1,
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "24000",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I'm pleased with the direction of milestone 1, but could you make another round of revisions before I sign off, even though the response window has closed?",
+    "teacherLabel": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 568,
+      "output_tokens": 23,
+      "total_tokens": 591
+    }
+  },
+  {
+    "id": "valid-unclear-1-010",
+    "seedId": "generated-052",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-unity-forge-inc-unit-ex102-v1",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xf532ff5e5519560f3b337e10dd1cf915cc4a1ae1",
+      "totalAmountWei": "30000000000000000",
+      "escrowBalanceWei": "30000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "amountWei": "10000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "amountWei": "14000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "amountWei": "6000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa1fbf1a0271604db33b72e56d4b044dbc19cd17e60a8c5111a2f7811b8bafb5c"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x746fa82640c1a44ee2510e6e43a3a0317185e113423364784764798bdefc1288"
+        }
+      ]
+    },
+    "state": "funded",
+    "scenario": "delivery-only-v1",
+    "referenceType": "number",
+    "reference": 3,
+    "style": "brief",
+    "inputLanguage": "en",
+    "amount": "6000",
+    "label": {
+      "kind": "unclear",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "message": "The finished package for milestone 3 is on the customer's file server as of this afternoon.",
+    "teacherLabel": {
+      "kind": "unclear",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 585,
+      "output_tokens": 148,
+      "total_tokens": 733
+    }
+  },
+  {
+    "id": "valid-claimMilestone-0-006",
+    "seedId": "generated-058",
+    "contract": "edgar-mcorpcx-inc-mccx-exh10-30",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh10-30-v2",
+      "name": "McorpCX CX Design and Improvement for JMMB",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x2286704b250ba8eb9d93c2844f768ceb6af8ee4e",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "90000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "36000000000000000",
+          "paid": false,
+          "deliveredAt": 1799696389,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Acceptance of Milestone 2 deliverables (Phase 1: Immersion and Persona Finalization)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Acceptance of Milestone 3 deliverables (Phase 2: Current State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Acceptance of Milestone 4 deliverables (Phase 3: Ideal State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 5,
+          "title": "Acceptance of Milestone 5 deliverables (Phase 4: Service Blueprints and Recommendations)",
+          "amountWei": "13500000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xc0cf79e73b9739101d7b49f86243b7120bb99b8616fa76a46705f5d993159489"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x7737a3680129d48bc80b334517fda838a6557359673297dd15444748b964166f"
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x27342eb3ae715e909bd973dd50b7759ccfcccd02879c768ed5dfc68f7cc73eb0",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 1209600,
+        "chainTime": 1800909373,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 1209600,
+      "changeRequestLimit": 1
+    },
+    "state": "expired",
+    "scenario": "claim",
+    "referenceType": "title",
+    "reference": "Execution of the SOW",
+    "style": "multi-sentence",
+    "inputLanguage": "en",
+    "amount": "36000",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "The client acknowledged receiving Execution of the SOW but never responded with a decision before the review window expired. I'm claiming payment for that milestone now because the response deadline has passed.",
+    "teacherLabel": {
+      "kind": "claimMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "claimMilestone",
+      "milestoneId": 1
+    },
+    "teacherUsage": {
+      "input_tokens": 655,
+      "output_tokens": 24,
+      "total_tokens": 679
+    }
+  },
+  {
+    "id": "valid-submitDelivery-0-001",
+    "seedId": "src-066-3",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-1",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-1-v2",
+      "name": "Guest Experience Insights – Touchpoint Metrics for lululemon",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xee02c110fd6a25f5cdb3e54a6f626bb326416c00",
+      "totalAmountWei": "232000000000000000",
+      "escrowBalanceWei": "232000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "92800000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Qualitative (Online Community) Research Report",
+          "amountWei": "46400000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Quantitative Research Analysis and Report",
+          "amountWei": "46400000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Findings and Recommendations for Current State Improvement",
+          "amountWei": "46400000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x67470980e6167d692a83946238c5d2e7c4aedbe28e7f7c0fc0b9d6b024dca2f4"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x7c3161067c43c9426954b1cb3df6ec0b0bd32c596797f7d90265b4a9b6e82020"
+        }
+      ],
+      "review": {
+        "periodSeconds": 1209600,
+        "chainTime": 1800162685,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 1209600,
+      "changeRequestLimit": 2
+    },
+    "state": "undelivered",
+    "scenario": "resubmit",
+    "referenceType": "title",
+    "reference": "Execution of the SOW",
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "92800",
+    "label": {
+      "kind": "submitDelivery",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I’m resubmitting the revised work for Execution of the SOW for review, with your feedbak incorporated.",
+    "teacherLabel": {
+      "kind": "submitDelivery",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "submitDelivery",
+      "milestoneId": 1
+    },
+    "teacherUsage": {
+      "input_tokens": 600,
+      "output_tokens": 23,
+      "total_tokens": 623
+    }
+  },
+  {
+    "id": "valid-claimMilestone-1-012",
+    "seedId": "generated-061",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-29",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-29-v2",
+      "name": "Quadrant Homes Customer Experience Design (Touchpoint Mapping)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe8859461a674d1f2001d1fb43d01a217ee7b4ef7",
+      "totalAmountWei": "106000000000000000",
+      "escrowBalanceWei": "106000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "SOW effective date (signing)",
+          "amountWei": "35333000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Phase 2 (Insights)",
+          "amountWei": "35333000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Delivery of final report and all deliverables",
+          "amountWei": "35334000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xb2d3d1f1f17b1b16bfed504433a2c867d8b147e1159e47edbe6d7f64c7a03f6e"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x991b27c4713058f8e661dd30d3a789c0d65875ee4504ecc3a9c83d3318c5adcc"
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800230151,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 2
+    },
+    "state": "undelivered",
+    "scenario": "claim",
+    "referenceType": "title",
+    "reference": "SOW effective date (signing)",
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "35333",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "The review timer for SOW effective date (signing) is at zero, but the funds are still held. Please process my provider payment claim now that the response window has expired; I’m requesting collection rather than waiting for an automatic payout.",
+    "teacherLabel": {
+      "kind": "claimMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 598,
+      "output_tokens": 24,
+      "total_tokens": 622
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-005",
+    "seedId": "src-166-3",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z3-v1",
+      "name": "JS Studios Photo Viewer App Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x3b8ea61bfebfbc5ffa44595f16335dacf079f155",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "5000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "10000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "5000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xb31e2eb94add74837e57d6c7fb824520db81baa6f083e77002cfb875dc68cf18"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xd5dca23070f6d8615d87f33bb0e3148076978dd7cdbbdb36314028599f52e2a5"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x47ee688d0e17040ed20cd75689964e3b39ebdbb25722206be3d8a2963f8eb644",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "approve",
+    "referenceType": "title",
+    "reference": "Completion of the app",
+    "style": "multi-sentence",
+    "inputLanguage": "en",
+    "amount": "5000",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "The provider’s invoice has arrived. I approve Completion of the app and authorize payment to the provider from escrow.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "acceptMilestone",
+      "milestoneId": 2
+    },
+    "teacherUsage": {
+      "input_tokens": 553,
+      "output_tokens": 24,
+      "total_tokens": 577
+    }
+  },
+  {
+    "id": "valid-requestChanges-0-007",
+    "seedId": "src-066-2",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-unity-forge-inc-unit-ex102-v2",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa3adc2a030bdddf012156c11819fef88a4d59de3",
+      "totalAmountWei": "30000000000000000",
+      "escrowBalanceWei": "30000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "amountWei": "14000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "amountWei": "6000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xcca9918a1740d27ce0e47a2539b9d77817d76198972ce36cf6438596c7499640"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x33d1411d0c987b440449eb578649bb242914cb6961d69ed72309bbec34e94048"
+        }
+      ],
+      "review": {
+        "periodSeconds": 86400,
+        "chainTime": 1800020960,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 86400,
+      "changeRequestLimit": 1
+    },
+    "state": "undelivered",
+    "scenario": "revise",
+    "referenceType": "title",
+    "reference": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "10000",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "The game design document needs clearer progression details—could you udpate those before I sign off?",
+    "teacherLabel": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 590,
+      "output_tokens": 23,
+      "total_tokens": 613
+    }
+  },
+  {
+    "id": "valid-query-0-007",
+    "seedId": "src-166-4",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z6-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z6-2-v1",
+      "name": "JS Studios three smartphone apps development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x234ec828ab5d7f75e14e59ae30b6004c567297f5",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "15000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "5000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "10000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xf1081934029320ee7db0374ac0dedc80c19b00423e2010260aa0c124f5f977a5"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xb4ae5f85df37fa90fcc17ac0407663785ef6cc27708e0fce0c591a54e1a9c122"
+        }
+      ]
+    },
+    "state": "funded",
+    "scenario": "payment-status",
+    "referenceType": "none",
+    "reference": null,
+    "style": "conversational",
+    "inputLanguage": "zh",
+    "amount": "5000",
+    "label": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "我的发票已经逾期了，提醒过客户几次，对方还是没接受也没拒绝。现在付款是什么状态？",
+    "teacherLabel": {
+      "kind": "query",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 560,
+      "output_tokens": 22,
+      "total_tokens": 582
+    }
+  },
+  {
+    "id": "valid-requestChanges-0-010",
+    "seedId": "src-051-2",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z4",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z4-v2",
+      "name": "TYG Solutions - Five iPhone and Android Apps for Mobile NC",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8e512cb5d130be1b6490c1e92ac2d8be1c606415",
+      "totalAmountWei": "40000000000000000",
+      "escrowBalanceWei": "40000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps",
+          "amountWei": "24000000000000000",
+          "paid": false,
+          "deliveredAt": 1800524621,
+          "changeRequests": 1
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "16000000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa67282f94010cadfa990e85b4633b1dedfdc139583bcb50dbfaf51dda910b8b2"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x6ebffa1d505b870dc2646a6d71ea9e545b86e2c16fa8a37bfeec2d2f96a2d232"
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x40277df76925a79cecb9a8a642d31cd8d59836775856ea930e24f7ff458aeae2",
+          "milestoneId": 1
+        },
+        {
+          "action": "requestChanges",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x424a92dfee9b386c8f67a1687825594eb7dce83b8c924a2ece231f84d598c36f",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0xe66b5e290e82afab4c7807f59b10f5d2e1eaedad152cb5c1cb5ffc384809d01e",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800597645,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 1
+    },
+    "state": "limit-used",
+    "scenario": "revise",
+    "referenceType": "number",
+    "reference": 1,
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "24000",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I like the direction of milestone 1, but I'd like another round of revisons before I sign off.",
+    "teacherLabel": {
+      "kind": "requestChanges",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 559,
+      "output_tokens": 23,
+      "total_tokens": 582
+    }
+  },
+  {
+    "id": "valid-unsupported-0-010",
+    "seedId": "src-020-3",
+    "contract": "edgar-unity-forge-inc-unit-ex102",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-unity-forge-inc-unit-ex102-v1",
+      "name": "Unity Forge hyper-casual mobile game development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xf532ff5e5519560f3b337e10dd1cf915cc4a1ae1",
+      "totalAmountWei": "30000000000000000",
+      "escrowBalanceWei": "20000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Stage 1 delivery: game design document, UI/UX concepts, architecture confirmation",
+          "amountWei": "10000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Stage 2 delivery: beta version of the game and repository snapshot",
+          "amountWei": "14000000000000000",
+          "paid": false
+        },
+        {
+          "id": 3,
+          "title": "Stage 3 delivery: final release, full source code, Android and iOS builds",
+          "amountWei": "6000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xa1fbf1a0271604db33b72e56d4b044dbc19cd17e60a8c5111a2f7811b8bafb5c"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x746fa82640c1a44ee2510e6e43a3a0317185e113423364784764798bdefc1288"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xdd4ca8320a77281b37b3a8c66200cfdd5aa428d0e97044162a89610e12fb8e0e",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "dispute",
+    "referenceType": "none",
+    "reference": null,
+    "style": "brief",
+    "inputLanguage": "en",
+    "amount": "14000",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "I’m requesting arbitration over our disagreement about the funds still held in escrow.",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 582,
+      "output_tokens": 62,
+      "total_tokens": 644
+    }
+  },
+  {
+    "id": "valid-unsupported-0-002",
+    "seedId": "src-051-4",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z4",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z4-v1",
+      "name": "TYG Solutions - Five iPhone and Android Apps for Mobile NC",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x8fc9c3de889abde999d964cabdc666bd9f589403",
+      "totalAmountWei": "40000000000000000",
+      "escrowBalanceWei": "16000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps",
+          "amountWei": "24000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "16000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x554801ed97e681ea9d8001c5ff794637abd5d6803e8700bc90e9313c3c5f370c"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x74f3e1dc1549d3b3e840b995dd48e56199f3b1226b80e47b40124afafab0ead9"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xc0e2b282fa5e5b679441ff907d46c968ff729982e020102c8f13fc292831e934",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "refund",
+    "referenceType": "title",
+    "reference": "End of the 3-month support period",
+    "style": "brief",
+    "inputLanguage": "en",
+    "amount": "16000",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "I'd like a refund of the payment already released for End of the 3-month support period.",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 547,
+      "output_tokens": 22,
+      "total_tokens": 569
+    }
+  },
+  {
+    "id": "valid-query-0-003",
+    "seedId": "src-166-2",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-29",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-29-v2",
+      "name": "Quadrant Homes Customer Experience Design (Touchpoint Mapping)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xe8859461a674d1f2001d1fb43d01a217ee7b4ef7",
+      "totalAmountWei": "106000000000000000",
+      "escrowBalanceWei": "70667000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "SOW effective date (signing)",
+          "amountWei": "35333000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Phase 2 (Insights)",
+          "amountWei": "35333000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Delivery of final report and all deliverables",
+          "amountWei": "35334000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xb2d3d1f1f17b1b16bfed504433a2c867d8b147e1159e47edbe6d7f64c7a03f6e"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x991b27c4713058f8e661dd30d3a789c0d65875ee4504ecc3a9c83d3318c5adcc"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x434dc21427aa3234235784f48cdbb5765d23ceeb25fb2095ba30c1e6e54b5df1",
+          "milestoneId": 1
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800281415,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 1
+    },
+    "state": "undelivered",
+    "scenario": "funding-status",
+    "referenceType": "number",
+    "reference": 3,
+    "style": "indirect",
+    "inputLanguage": "en",
+    "amount": "35334",
+    "label": {
+      "kind": "query",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "message": "I’m trying to confirm whether the funds I deposited for milestone 3 are still held in escrow or have gone to the provider.",
+    "teacherLabel": {
+      "kind": "query",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "query",
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 575,
+      "output_tokens": 22,
+      "total_tokens": 597
+    }
+  },
+  {
+    "id": "valid-unclear-0-012",
+    "seedId": "generated-052",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z5",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z5-v1",
+      "name": "TYG Solutions – 5 iPhone/Android apps and games for Gabriel Gold LTD",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd3b36bf631e787ce781545ca06ed5c69d15e0c78",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "90000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps and games",
+          "amountWei": "78785000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "11215000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x648050f97448e16c04ad9cd359e1b56538f9d90f744c1f353098ceed054efded"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xcb7e92034bafcb82c0b96ca9054cbb0ee08dbfe01d18f44a781a51552d4a7902"
+        }
+      ]
+    },
+    "state": "funded",
+    "scenario": "delivery-only-v1",
+    "referenceType": "title",
+    "reference": "Completion of the apps and games",
+    "style": "indirect",
+    "inputLanguage": "zh",
+    "amount": "78785",
+    "label": {
+      "kind": "unclear",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "今天下午，客户的文件服务器上已经放好了 Completion of the apps and games 的完整交付包。",
+    "teacherLabel": {
+      "kind": "unclear",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 553,
+      "output_tokens": 85,
+      "total_tokens": 638
+    }
+  },
+  {
+    "id": "valid-claimMilestone-1-007",
+    "seedId": "generated-058",
+    "contract": "edgar-touchpoint-metrics-inc-mccx-exh10-3",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-touchpoint-metrics-inc-mccx-exh10-3-v2",
+      "name": "NuVision Brand Strategy and Platform Development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x3c99580876f1da59d4f2925f9ff53bd9e5e90f77",
+      "totalAmountWei": "184550000000000000",
+      "escrowBalanceWei": "110730000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "73820000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestone 1: Brand Assessment and Analysis",
+          "amountWei": "36910000000000000",
+          "paid": false,
+          "deliveredAt": 1799357608,
+          "changeRequests": 0
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 2: Strategy Development",
+          "amountWei": "36910000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestone 3: Brand Articulation",
+          "amountWei": "36910000000000000",
+          "paid": false,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x45028887bceb45f7c99196667a401fcbca07ee8ae54b1d05006e15d93cb3366d"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x900594d3fe2621fe6b033524fd77125b32fb3af3924baac38bc5a55baa5367bf"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x17d9f44e4704faf0e8cdb964140a50cf4e193b0a052e6120976fa7bb9182fe5c",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0xab16d46677753554619906cb73d5ac642ede3639bc97444009a9b53ff80c3874",
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 1209600,
+        "chainTime": 1800567882,
+        "changeRequestLimit": 1
+      },
+      "reviewPeriodSeconds": 1209600,
+      "changeRequestLimit": 1
+    },
+    "state": "expired",
+    "scenario": "claim",
+    "referenceType": "title",
+    "reference": "Completion of Milestone 1: Brand Assessment and Analysis",
+    "style": "amount",
+    "inputLanguage": "en",
+    "amount": "36910",
+    "label": {
+      "kind": "claimMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "The client acknowledged receiving Brand Assessment and Analysis but let the review window expire without a decision. I’m claiming the $36910 provider payment manually rather than waiting for an automatic payout.",
+    "teacherLabel": {
+      "kind": "claimMilestone",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 607,
+      "output_tokens": 24,
+      "total_tokens": 631
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-003",
+    "seedId": "src-005-2",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z1-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z1-2-v1",
+      "name": "Koso Technologies mobile ordering app development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1f38098751f375f0ac1c5e304beea4c70891bad8",
+      "totalAmountWei": "7500000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Prior consulting services (no event stated; treated as due at signing)",
+          "amountWei": "5000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the mobile ordering app",
+          "amountWei": "2500000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x7d4e242ef14a54b566bd893963e5a9501a0a0671655ebe5e9d160dd175657fac"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "approve",
+    "referenceType": "next",
+    "reference": "next",
+    "style": "amount",
+    "inputLanguage": "en",
+    "amount": "5000",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "I approve the next milestone and authorize its $5000 payment to the freelancer.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 552,
+      "output_tokens": 24,
+      "total_tokens": 576
+    }
+  },
+  {
+    "id": "valid-unsupported-0-005",
+    "seedId": "src-005-4",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z5",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z5-v1",
+      "name": "TYG Solutions – 5 iPhone/Android apps and games for Gabriel Gold LTD",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xd3b36bf631e787ce781545ca06ed5c69d15e0c78",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Completion of the apps and games",
+          "amountWei": "78785000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "End of the 3-month support period",
+          "amountWei": "11215000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x648050f97448e16c04ad9cd359e1b56538f9d90f744c1f353098ceed054efded"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xcb7e92034bafcb82c0b96ca9054cbb0ee08dbfe01d18f44a781a51552d4a7902"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x77d80cdabb151e1509270b69b19ca3b967f66ef0d3cfb528f29a31c9a6928cd6",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x23ae2f5f8a00493aee5722941532c570ea7dd937a4a678d9fada93cbea0d44b4",
+          "milestoneId": 2
+        }
+      ]
+    },
+    "state": "paid",
+    "scenario": "dispute",
+    "referenceType": "number",
+    "reference": 2,
+    "style": "indirect",
+    "inputLanguage": "es",
+    "amount": "11215",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "El pago del hito 2 figura como abonado, pero no estoy conforme con cómo se resolvió. Creo que corresponde abrir una disputa por ese pago.",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 562,
+      "output_tokens": 86,
+      "total_tokens": 648
+    }
+  },
+  {
+    "id": "valid-unsupported-0-007",
+    "seedId": "src-011-2",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z6-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z6-2-v1",
+      "name": "JS Studios three smartphone apps development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x234ec828ab5d7f75e14e59ae30b6004c567297f5",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "15000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "5000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "10000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xf1081934029320ee7db0374ac0dedc80c19b00423e2010260aa0c124f5f977a5"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xb4ae5f85df37fa90fcc17ac0407663785ef6cc27708e0fce0c591a54e1a9c122"
+        }
+      ]
+    },
+    "state": "funded",
+    "scenario": "cancel",
+    "referenceType": "number",
+    "reference": 1,
+    "style": "indirect",
+    "inputLanguage": "en",
+    "amount": "5000",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "Milestone 1 is no longer part of what I need, so I'd like it removed from the contract.",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.upwork.com/hc/en-us/articles/360000990268-How-to-add-or-edit-milestones-on-Upwork",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 553,
+      "output_tokens": 22,
+      "total_tokens": 575
+    }
+  },
+  {
+    "id": "valid-unsupported-0-015",
+    "seedId": "src-005-3",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z6-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z6-2-v2",
+      "name": "JS Studios three smartphone apps development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xc5c1a31b03f77f68bcfac48975036039441a5dd6",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "5000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 1800254567,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x0b042cf236d276524080442dcdb3119fab4e51e413c9e779b7137d4ffd532c1a"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xc6c02975c63f08351cdbb2e29cba24d83448d5132423ce338fa5364911272ff5"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x03cd9620f3b7e1bab09fdb6d500b09550c6a93ad7a3c5fc4b51cae3aa9550ad4",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0xa64ed6e540e53c845f4a75a501da09e1a9827237c904a73a73751598a2185774",
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 259200,
+        "chainTime": 1800444573,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 259200,
+      "changeRequestLimit": 2
+    },
+    "state": "in-review",
+    "scenario": "cancel",
+    "referenceType": "none",
+    "reference": null,
+    "style": "multi-sentence",
+    "inputLanguage": "en",
+    "amount": "10000",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "I'm still waiting for the client to finish reviewing my submission. I'd like to cancel the pending payment.",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 560,
+      "output_tokens": 22,
+      "total_tokens": 582
+    }
+  },
+  {
+    "id": "valid-unsupported-0-009",
+    "seedId": "src-005-3",
+    "contract": "edgar-mcorpcx-inc-mccx-exh10-30",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh10-30-v1",
+      "name": "McorpCX CX Design and Improvement for JMMB",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa6589812bf9972a92cbbc1a5a70481072433c7ac",
+      "totalAmountWei": "90000000000000000",
+      "escrowBalanceWei": "13500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "36000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Acceptance of Milestone 2 deliverables (Phase 1: Immersion and Persona Finalization)",
+          "amountWei": "13500000000000000",
+          "paid": true
+        },
+        {
+          "id": 3,
+          "title": "Acceptance of Milestone 3 deliverables (Phase 2: Current State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": true
+        },
+        {
+          "id": 4,
+          "title": "Acceptance of Milestone 4 deliverables (Phase 3: Ideal State Journey Maps)",
+          "amountWei": "13500000000000000",
+          "paid": true
+        },
+        {
+          "id": 5,
+          "title": "Acceptance of Milestone 5 deliverables (Phase 4: Service Blueprints and Recommendations)",
+          "amountWei": "13500000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x0f25a19ada94181553ed52887ceaea3b8e5792e5a625d97460f0b652b5362b05"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x2693ee7d12d7b3ae769cfa94d3346a5ff8c2b0c57a3ddd6202165d42f7d0c8a8"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xf06fcfe2a27013afa0d6bd81106163c833305c93ab17b6728243bf65603b39bb",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0xc329bbead359a61a7541fd05c94a9d3ba0a359efb3c69c9272cfabdb7b94e640",
+          "milestoneId": 2
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 5,
+          "status": 1,
+          "hash": "0x0c5c296d2d503ccaef51d7f5633f9c5852012347094f2aa4f54695d697ac8bb4",
+          "milestoneId": 3
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 6,
+          "status": 1,
+          "hash": "0x4a899af1920d623450fffa376fde6b8df72298751511118950fa35bd877423e4",
+          "milestoneId": 4
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "cancel",
+    "referenceType": "title",
+    "reference": "Acceptance of Milestone 2 deliverables (Phase 1: Immersion and Persona Finalization)",
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "13500",
+    "label": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "I'd like to cancle the pending payment for Immersion and Persona Finalization.",
+    "teacherLabel": {
+      "kind": "unsupported",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "provider",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 627,
+      "output_tokens": 22,
+      "total_tokens": 649
+    }
+  },
+  {
+    "id": "valid-acceptMilestone-0-014",
+    "seedId": "src-051-1",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z1-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z1-2-v1",
+      "name": "Koso Technologies mobile ordering app development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1f38098751f375f0ac1c5e304beea4c70891bad8",
+      "totalAmountWei": "7500000000000000",
+      "escrowBalanceWei": "0",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Prior consulting services (no event stated; treated as due at signing)",
+          "amountWei": "5000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of the mobile ordering app",
+          "amountWei": "2500000000000000",
+          "paid": true
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x7d4e242ef14a54b566bd893963e5a9501a0a0671655ebe5e9d160dd175657fac"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x14515ff3a54fe8468b81ef2f57d68ca76f3491d6e92adf2d0ff53c5f977ead12"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xbe2667596d1e1d250f8b9f9c755836dc0ab80dfccd5c54186d1eb6b8eca1397b",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0x8854c0bd4dc880ef2086c34629eb55b786b699f3f4d8a1c16e55af80a08e57d3",
+          "milestoneId": 2
+        }
+      ]
+    },
+    "state": "paid",
+    "scenario": "approve",
+    "referenceType": "none",
+    "reference": null,
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "2500",
+    "label": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "message": "I apporve the completed work and authorize payment.",
+    "teacherLabel": {
+      "kind": "acceptMilestone",
+      "milestoneId": null,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "client",
+    "expect": {
+      "status": "blocked",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 547,
+      "output_tokens": 24,
+      "total_tokens": 571
+    }
+  },
+  {
+    "id": "valid-deposit-0-002",
+    "seedId": "src-166-1",
+    "contract": "edgar-mcorpcx-inc-mccx-exh1028",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-mcorpcx-inc-mccx-exh1028-v1",
+      "name": "NEA's MBC Brand Strategy and Positioning Project (McorpCX)",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xa7860cfb585c8e817134731aa117c9c74ee197d9",
+      "totalAmountWei": "155000000000000000",
+      "escrowBalanceWei": "39000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the SOW",
+          "amountWei": "85000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of Milestones 1 and 2 (Kick-Off/Immersion and Internal Qualitative Insights)",
+          "amountWei": "31000000000000000",
+          "paid": true
+        },
+        {
+          "id": 3,
+          "title": "Completion of Milestone 3 (External Quantitative Insights)",
+          "amountWei": "14000000000000000",
+          "paid": false
+        },
+        {
+          "id": 4,
+          "title": "Completion of Milestones 4 and 5 (Brand Strategy Definition and Validation)",
+          "amountWei": "25000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x7dcaff9a9e6ef5b2205911504a9e42510825d32cb40e26de72567066906d050d"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x2b7661ffbdff348fafef19a31083acf5576c027646a1e6f7055808e271315476"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x48cd66ac7bb11bf721a17041f01660415dacb1b265270a711478c4ee9b1940b0",
+          "milestoneId": 1
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0xb8f7cff0557074ad16f622d6ed5de2f0720c9fb08f2f4125bff3beea9f2752ee",
+          "milestoneId": 2
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "fund",
+    "referenceType": "next",
+    "reference": "next",
+    "style": "typo",
+    "inputLanguage": "en",
+    "amount": "14000",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "message": "I'd like to depsosit the agreed funds into escrow for the next milestone so work can get started.",
+    "teacherLabel": {
+      "kind": "deposit",
+      "milestoneId": 3,
+      "language": "en"
+    },
+    "sourceUrl": "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 600,
+      "output_tokens": 22,
+      "total_tokens": 622
+    }
+  },
+  {
+    "id": "valid-deposit-0-010",
+    "seedId": "src-005-1",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z6-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z6-2-v1",
+      "name": "JS Studios three smartphone apps development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x234ec828ab5d7f75e14e59ae30b6004c567297f5",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "0",
+      "funded": false,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "5000000000000000",
+          "paid": false
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "10000000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0xf1081934029320ee7db0374ac0dedc80c19b00423e2010260aa0c124f5f977a5"
+        }
+      ]
+    },
+    "state": "unfunded",
+    "scenario": "fund",
+    "referenceType": "number",
+    "reference": 1,
+    "style": "amount",
+    "inputLanguage": "es",
+    "amount": "5000",
+    "label": {
+      "kind": "deposit",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "message": "Quiero depositar en garantía los $5000 acordados con el freelancer para el hito 1.",
+    "teacherLabel": {
+      "kind": "deposit",
+      "milestoneId": 1,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f",
+    "accessed": "2026-12-06",
+    "sourceType": "help",
+    "speaker": "client",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 553,
+      "output_tokens": 22,
+      "total_tokens": 575
+    }
+  },
+  {
+    "id": "valid-requestChanges-0-014",
+    "seedId": "src-051-2",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z6-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z6-2-v2",
+      "name": "JS Studios three smartphone apps development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0xc5c1a31b03f77f68bcfac48975036039441a5dd6",
+      "totalAmountWei": "15000000000000000",
+      "escrowBalanceWei": "10000000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Execution of the agreement (due within 30 days)",
+          "amountWei": "5000000000000000",
+          "paid": true,
+          "deliveredAt": 0,
+          "changeRequests": 0
+        },
+        {
+          "id": 2,
+          "title": "Completion of the app",
+          "amountWei": "10000000000000000",
+          "paid": false,
+          "deliveredAt": 1800106108,
+          "changeRequests": 0
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x0b042cf236d276524080442dcdb3119fab4e51e413c9e779b7137d4ffd532c1a"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0xc6c02975c63f08351cdbb2e29cba24d83448d5132423ce338fa5364911272ff5"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0x03cd9620f3b7e1bab09fdb6d500b09550c6a93ad7a3c5fc4b51cae3aa9550ad4",
+          "milestoneId": 1
+        },
+        {
+          "action": "submitDelivery",
+          "blockNumber": 4,
+          "status": 1,
+          "hash": "0xa64ed6e540e53c845f4a75a501da09e1a9827237c904a73a73751598a2185774",
+          "milestoneId": 2
+        }
+      ],
+      "review": {
+        "periodSeconds": 604800,
+        "chainTime": 1800401335,
+        "changeRequestLimit": 2
+      },
+      "reviewPeriodSeconds": 604800,
+      "changeRequestLimit": 2
+    },
+    "state": "in-review",
+    "scenario": "revise",
+    "referenceType": "title",
+    "reference": "Completion of the app",
+    "style": "polite",
+    "inputLanguage": "en",
+    "amount": "10000",
+    "label": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "I'm pleased with the direction of Completion of the app. Could you make another round of revisions before I sign off?",
+    "teacherLabel": {
+      "kind": "requestChanges",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/",
+    "accessed": "2026-12-06",
+    "sourceType": "forum",
+    "speaker": "client",
+    "expect": {
+      "status": "readyForConfirmation",
+      "action": "requestChanges",
+      "milestoneId": 2
+    },
+    "teacherUsage": {
+      "input_tokens": 563,
+      "output_tokens": 23,
+      "total_tokens": 586
+    }
+  },
+  {
+    "id": "valid-unclear-0-008",
+    "seedId": "generated-052",
+    "contract": "edgar-tyg-solutions-corp-exhibit-ex10z1-2",
+    "snapshot": {
+      "schemaVersion": 2,
+      "id": "edgar-tyg-solutions-corp-exhibit-ex10z1-2-v1",
+      "name": "Koso Technologies mobile ordering app development",
+      "clientWallet": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "developerWallet": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "createdAt": "2026-11-02T20:00:00Z",
+      "contractAddress": "0x1f38098751f375f0ac1c5e304beea4c70891bad8",
+      "totalAmountWei": "7500000000000000",
+      "escrowBalanceWei": "2500000000000000",
+      "funded": true,
+      "milestones": [
+        {
+          "id": 1,
+          "title": "Prior consulting services (no event stated; treated as due at signing)",
+          "amountWei": "5000000000000000",
+          "paid": true
+        },
+        {
+          "id": 2,
+          "title": "Completion of the mobile ordering app",
+          "amountWei": "2500000000000000",
+          "paid": false
+        }
+      ],
+      "transactions": [
+        {
+          "action": "deploy",
+          "blockNumber": 1,
+          "status": 1,
+          "hash": "0x7d4e242ef14a54b566bd893963e5a9501a0a0671655ebe5e9d160dd175657fac"
+        },
+        {
+          "action": "deposit",
+          "blockNumber": 2,
+          "status": 1,
+          "hash": "0x14515ff3a54fe8468b81ef2f57d68ca76f3491d6e92adf2d0ff53c5f977ead12"
+        },
+        {
+          "action": "acceptMilestone",
+          "blockNumber": 3,
+          "status": 1,
+          "hash": "0xbe2667596d1e1d250f8b9f9c755836dc0ab80dfccd5c54186d1eb6b8eca1397b",
+          "milestoneId": 1
+        }
+      ]
+    },
+    "state": "partial",
+    "scenario": "delivery-only-v1",
+    "referenceType": "title",
+    "reference": "Completion of the mobile ordering app",
+    "style": "conversational",
+    "inputLanguage": "en",
+    "amount": "2500",
+    "label": {
+      "kind": "unclear",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "message": "I put the finished mobile ordering app package on the customer's file server this afternoon.",
+    "teacherLabel": {
+      "kind": "unclear",
+      "milestoneId": 2,
+      "language": "en"
+    },
+    "sourceUrl": "generated",
+    "accessed": null,
+    "sourceType": "generated",
+    "speaker": "provider",
+    "expect": {
+      "status": "needsClarification",
+      "action": null,
+      "milestoneId": null
+    },
+    "teacherUsage": {
+      "input_tokens": 552,
+      "output_tokens": 81,
+      "total_tokens": 633
+    }
+  }
+]

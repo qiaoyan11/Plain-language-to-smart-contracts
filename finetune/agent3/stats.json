@@ -134,5 +134,482 @@
     "returnedModels": {
       "gpt-6.1-sol": 120
     }
+  },
+  "corpus": {
+    "sourceExtraction": {
+      "opened": 95,
+      "evidenceMatched": 224,
+      "independentCheckRejected": 45,
+      "supported": 179,
+      "usedPages": 85
+    },
+    "seedCount": 244,
+    "additionalWaveQuotas": {
+      "1": {
+        "train": {
+          "acceptMilestone": 21,
+          "deposit": 27,
+          "claimMilestone": 26
+        },
+        "valid": {
+          "unclear": 2,
+          "claimMilestone": 2
+        }
+      }
+    },
+    "seedsBySourceType": {
+      "generated": 66,
+      "help": 94,
+      "forum": 84
+    },
+    "seedsBySourceUrl": {
+      "generated": 66,
+      "https://help.fiverr.com/hc/en-us/articles/360010560178-Working-with-Milestones": 2,
+      "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process": 4,
+      "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process": 3,
+      "https://help.fiverr.com/hc/en-us/articles/37552729722129-Milestones": 1,
+      "https://qa-wp.guru.com/help/employer/understanding-a-quote/": 2,
+      "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/": 4,
+      "https://support.peopleperhour.com/hc/en-us/articles/17825935090705-How-do-I-raise-an-invoice": 1,
+      "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow": 4,
+      "https://support.peopleperhour.com/hc/en-us/articles/205217367-Paying-invoices": 4,
+      "https://support.peopleperhour.com/hc/en-us/articles/205217387-I-have-received-an-invoice-but-I-am-not-happy-with-the-work-provided": 3,
+      "https://support.upwork.com/hc/en-us/articles/17931377993107--Decide-between-hourly-and-fixed-price-contract": 1,
+      "https://support.upwork.com/hc/en-us/articles/17974824831507--Review-and-pay-for-fixed-price-contracts-and-milestones": 4,
+      "https://support.upwork.com/hc/en-us/articles/17974934396947--End-a-fixed-price-contract": 2,
+      "https://support.upwork.com/hc/en-us/articles/211062058-How-to-get-a-refund-of-a-deposit-you-ve-paid": 1,
+      "https://support.upwork.com/hc/en-us/articles/211063718-How-payments-for-milestones-and-fixed-price-contracts-work": 2,
+      "https://support.upwork.com/hc/en-us/articles/211063748-How-Fixed-Price-Payment-Protection-works-for-freelancers-on-Upwork?flash_digest=503a7b5906059c6e609ce802b3e2260428d394bd": 2,
+      "https://support.upwork.com/hc/en-us/articles/211068428-How-to-end-a-contract-with-a-client": 1,
+      "https://support.upwork.com/hc/en-us/articles/211068538-How-to-give-a-refund-to-your-client": 2,
+      "https://support.upwork.com/hc/en-us/articles/25163345192851--Milestones-for-Enterprise-fixed-price-jobs": 2,
+      "https://support.upwork.com/hc/en-us/articles/34262508186899-How-to-request-changes-to-an-offer": 1,
+      "https://support.upwork.com/hc/en-us/articles/34262531838099-What-to-do-if-a-freelancer-wants-to-change-the-terms-of-your-job-offer": 1,
+      "https://support.upwork.com/hc/en-us/articles/360000990228-How-to-end-a-fixed-price-contract": 1,
+      "https://support.upwork.com/hc/en-us/articles/360000990268-How-to-add-or-edit-milestones-on-Upwork": 2,
+      "https://support.upwork.com/hc/en-us/articles/360000990428-What-happens-to-the-money-I-deposit-for-future-milestone-payments": 3,
+      "https://support.upwork.com/hc/en-us/articles/360023544173-How-to-propose-or-respond-to-milestone-changes-as-a-freelancer": 3,
+      "https://support.upwork.com/hc/en-us/articles/40525891840787-The-money-has-already-been-released-can-I-still-get-a-refund": 2,
+      "https://support.upwork.com/hc/en-us/articles/40525923260563-Can-I-release-a-portion-of-the-funds-and-get-a-refund-for-the-rest": 3,
+      "https://www.escrow.com/inspection-period": 3,
+      "https://www.escrow.com/milestones/how-it-works?amp=true": 1,
+      "https://www.escrow.com/support/faqs/how-do-i-check-the-status-of-my-transactions?amp=true": 2,
+      "https://www.escrow.com/support/faqs/how-do-sellers-get-paid": 2,
+      "https://www.escrow.com/support/faqs/how-does-escrowcom-protect-me": 4,
+      "https://www.escrow.com/support/faqs/what-is-a-milestone-or-phase": 3,
+      "https://www.escrow.com/support/faqs/when-are-funds-released-to-the-seller": 2,
+      "https://www.escrow.com/support/faqs/why-is-my-transaction-complete-but-the-funds-are-not-released-what-does-pending-verification-mean": 2,
+      "https://www.freelancer.com/faq/topic.php?id=12": 3,
+      "https://www.freelancer.com/support/Payments/can-an-employer-cancel-a-milestone-payment?w=f": 3,
+      "https://www.freelancer.com/support/freelancer/payments/milestone-payment-status?w=f": 4,
+      "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f": 4,
+      "https://www.reddit.com/r/Fiverr/comments/142fpu6/advice_buyer_didnt_respond_to_the_initial_draft/": 2,
+      "https://www.reddit.com/r/Fiverr/comments/14y0u9e/help_do_i_need_making_revisions_after_an_order_is/": 1,
+      "https://www.reddit.com/r/Fiverr/comments/17yplri/help_buyer_not_responding_after_placing_an_order/": 2,
+      "https://www.reddit.com/r/Fiverr/comments/1ll5zfz/advice_cant_deliver_a_gig_as_the_client_vanished/": 2,
+      "https://www.reddit.com/r/Fiverr/comments/1pa2qtb/help_buyer_asks_changes_after_two_months/": 2,
+      "https://www.reddit.com/r/Fiverr/comments/1s9yypm/advice_nightmare_client_wont_finish_the_project/": 3,
+      "https://www.reddit.com/r/Upwork/comments/12krze2/how_do_i_get_my_client_to_fund_the_milestone/": 2,
+      "https://www.reddit.com/r/Upwork/comments/15skoj4/client_wants_full_refund_on_fixed_price_contract/": 3,
+      "https://www.reddit.com/r/Upwork/comments/16flta0/client_i_want_to_change_original_milestone/": 1,
+      "https://www.reddit.com/r/Upwork/comments/17vtwhi/partial_refund_on_fixed_price_contract_howto/": 1,
+      "https://www.reddit.com/r/Upwork/comments/187yukl/client_funded_1st_milestone/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1cwoxto/how_do_you_guys_professionally_ask_your_clients/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1de264t/refunding_a_fixed_price_contract_jss_impact/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1e8kr3b/client_has_requested_changes_to_milestone_to/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1iywnr3/i_accidentally_worked_on_on_an_unfunded_milestone/": 3,
+      "https://www.reddit.com/r/Upwork/comments/1jzmf57/scam_fixed_price_where_you_wont_see_all_the_money/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1krzg86/changing_the_payment_amount_of_the_contract/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1l7t4mu/ask_client_to_release_the_remaining_milestone/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1lni67y/cannot_get_my_money/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1lof5a3/client_requested_change_to_the_milestone_after/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1nqj048/client_promised_to_release_a_pending_milestone/": 3,
+      "https://www.reddit.com/r/Upwork/comments/1nqzfvl/client_hasnt_paid_after_i_delivered_work_on/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1nrw8gq/funds_availability_date_is_tdb/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1olfex5/client_not_releasing_milestone_funds/": 3,
+      "https://www.reddit.com/r/Upwork/comments/1owc8ir/how_do_i_deal_with_a_client_who_keeps_refusing_to/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1pbe4b2/what_is_the_best_option_here/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1qzz08g/no_reply_from_client_in_middle_of_1st_milestone/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1r1g0st/client_not_responding/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1r2sxo5/client_accidentally_approved_milestone_on_upwork/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1rqmgwj/the_client_asked_for_a_refund/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1sqrsje/upwork_fixedprice_nightmare/": 3,
+      "https://www.reddit.com/r/Upwork/comments/1swtoc7/so_a_client_can_make_a_payment_reversal_for_fixed/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1t11g22/client_accepted_milestone_before_i_submitted_a/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1tjdkv7/what_should_i_do_here_client_changing_milestones/": 3,
+      "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/": 4,
+      "https://www.reddit.com/r/Upwork/comments/1ue98vs/ghosted_by_client/": 3,
+      "https://www.reddit.com/r/Upwork/comments/1ulf662/stuck/": 3,
+      "https://www.reddit.com/r/Upwork/comments/1v8dp4i/does_the_full_amount_for_a_fixedprice_contract_go/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1vmlozg/client_wants_refund_after_work_is_complete_he/": 2,
+      "https://www.reddit.com/r/Upwork/comments/1vst37m/freelancer_requested_release_of_1_milestone/": 1,
+      "https://www.reddit.com/r/Upwork/comments/1y2ok1o/ghost_clients/": 2,
+      "https://www.reddit.com/r/Upwork/comments/pj8wsn/question_wasnt_there_a_kind_of_payment_timeline/": 1,
+      "https://www.reddit.com/r/Upwork/comments/po6bq0/client_requested_refund_for_approved_milestone/": 2,
+      "https://www.reddit.com/r/Upwork/comments/vo9xz5/the_contract_ended_due_to_inactivity/": 1,
+      "https://www.reddit.com/r/Upwork/comments/wnd0y8/quick_question_about_escrow_refunds/": 3,
+      "https://www.reddit.com/r/UpworkOfficial/comments/1snxuqd/is_anyone_havent_receive_money_after_work_in/": 1
+    },
+    "seedsBySplit": {
+      "train": 218,
+      "valid": 26
+    },
+    "candidateCount": 1336,
+    "filterCounts": {
+      "teacher kind mismatch": 45,
+      "scheduled payment cue not recognized": 8,
+      "paraphrase of frozen benchmark": 327,
+      "similar wording within selected corpus": 14,
+      "similar wording to validation": 0,
+      "paraphrase of validation": 199,
+      "eligible surplus beyond selection": 193
+    },
+    "teacherReview": {
+      "train": {
+        "reviewed": 1179,
+        "agreed": 1149,
+        "agreement": 0.9745547073791349
+      },
+      "valid": {
+        "reviewed": 149,
+        "agreed": 134,
+        "agreement": 0.8993288590604027
+      }
+    },
+    "semanticChecks": {
+      "againstFrozen": {
+        "comparedPairs": 2883,
+        "flaggedPairs": 464,
+        "flaggedCandidates": 327
+      },
+      "againstValidation": {
+        "comparedPairs": 1740,
+        "flaggedPairs": 281,
+        "flaggedCandidates": 199
+      }
+    },
+    "usage": {
+      "embedding": {
+        "calls": 20,
+        "inputTokens": 42181,
+        "outputTokens": 0,
+        "totalTokens": 42181
+      },
+      "paraphrases": {
+        "calls": 370,
+        "inputTokens": 375541,
+        "outputTokens": 154431,
+        "totalTokens": 529972
+      },
+      "source_check": {
+        "calls": 89,
+        "inputTokens": 57452,
+        "outputTokens": 8127,
+        "totalTokens": 65579
+      },
+      "sources": {
+        "calls": 95,
+        "inputTokens": 60418,
+        "outputTokens": 39194,
+        "totalTokens": 99612
+      },
+      "teacher": {
+        "calls": 1328,
+        "inputTokens": 771686,
+        "outputTokens": 45063,
+        "totalTokens": 816749
+      },
+      "writer": {
+        "calls": 168,
+        "inputTokens": 234025,
+        "outputTokens": 67805,
+        "totalTokens": 301830
+      }
+    },
+    "splits": {
+      "train": {
+        "records": 500,
+        "representedSeeds": 196,
+        "byKind": {
+          "acceptMilestone": 120,
+          "claimMilestone": 45,
+          "deposit": 45,
+          "query": 60,
+          "requestChanges": 55,
+          "submitDelivery": 45,
+          "unclear": 50,
+          "unsupported": 80
+        },
+        "byState": {
+          "expired": 56,
+          "funded": 72,
+          "in-review": 62,
+          "limit-used": 33,
+          "paid": 62,
+          "partial": 87,
+          "undelivered": 53,
+          "unfunded": 75
+        },
+        "byContract": {
+          "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353": 44,
+          "edgar-mcorpcx-inc-mccx-exh10-30": 40,
+          "edgar-mcorpcx-inc-mccx-exh1028": 47,
+          "edgar-touchpoint-metrics-inc-mccx-exh10-1": 40,
+          "edgar-touchpoint-metrics-inc-mccx-exh10-29": 42,
+          "edgar-touchpoint-metrics-inc-mccx-exh10-3": 36,
+          "edgar-tyg-solutions-corp-exhibit-ex10z1-2": 46,
+          "edgar-tyg-solutions-corp-exhibit-ex10z3": 40,
+          "edgar-tyg-solutions-corp-exhibit-ex10z4": 40,
+          "edgar-tyg-solutions-corp-exhibit-ex10z5": 42,
+          "edgar-tyg-solutions-corp-exhibit-ex10z6-2": 41,
+          "edgar-unity-forge-inc-unit-ex102": 42
+        },
+        "byStyle": {
+          "amount": 63,
+          "brief": 74,
+          "conversational": 84,
+          "indirect": 68,
+          "multi-sentence": 80,
+          "polite": 64,
+          "typo": 67
+        },
+        "bySourceType": {
+          "forum": 169,
+          "generated": 193,
+          "help": 138
+        },
+        "bySourceUrl": {
+          "generated": 193,
+          "https://help.fiverr.com/hc/en-us/articles/360010560178-Working-with-Milestones": 3,
+          "https://help.fiverr.com/hc/en-us/articles/37332473202065-The-complete-guide-to-your-Fiverr-order-Statuses-and-process": 1,
+          "https://help.fiverr.com/hc/en-us/articles/37552729722129-Milestones": 2,
+          "https://qa-wp.guru.com/help/employer/understanding-a-quote/": 7,
+          "https://support.peopleperhour.com/hc/en-us/articles/17825935090705-How-do-I-raise-an-invoice": 3,
+          "https://support.peopleperhour.com/hc/en-us/articles/205217367-Paying-invoices": 14,
+          "https://support.peopleperhour.com/hc/en-us/articles/205217387-I-have-received-an-invoice-but-I-am-not-happy-with-the-work-provided": 6,
+          "https://support.upwork.com/hc/en-us/articles/17931377993107--Decide-between-hourly-and-fixed-price-contract": 2,
+          "https://support.upwork.com/hc/en-us/articles/17974824831507--Review-and-pay-for-fixed-price-contracts-and-milestones": 10,
+          "https://support.upwork.com/hc/en-us/articles/17974934396947--End-a-fixed-price-contract": 5,
+          "https://support.upwork.com/hc/en-us/articles/211062058-How-to-get-a-refund-of-a-deposit-you-ve-paid": 1,
+          "https://support.upwork.com/hc/en-us/articles/211063718-How-payments-for-milestones-and-fixed-price-contracts-work": 3,
+          "https://support.upwork.com/hc/en-us/articles/211063748-How-Fixed-Price-Payment-Protection-works-for-freelancers-on-Upwork?flash_digest=503a7b5906059c6e609ce802b3e2260428d394bd": 1,
+          "https://support.upwork.com/hc/en-us/articles/211068428-How-to-end-a-contract-with-a-client": 1,
+          "https://support.upwork.com/hc/en-us/articles/211068538-How-to-give-a-refund-to-your-client": 4,
+          "https://support.upwork.com/hc/en-us/articles/25163345192851--Milestones-for-Enterprise-fixed-price-jobs": 4,
+          "https://support.upwork.com/hc/en-us/articles/34262508186899-How-to-request-changes-to-an-offer": 4,
+          "https://support.upwork.com/hc/en-us/articles/34262531838099-What-to-do-if-a-freelancer-wants-to-change-the-terms-of-your-job-offer": 4,
+          "https://support.upwork.com/hc/en-us/articles/360000990228-How-to-end-a-fixed-price-contract": 3,
+          "https://support.upwork.com/hc/en-us/articles/360000990428-What-happens-to-the-money-I-deposit-for-future-milestone-payments": 6,
+          "https://support.upwork.com/hc/en-us/articles/360023544173-How-to-propose-or-respond-to-milestone-changes-as-a-freelancer": 5,
+          "https://support.upwork.com/hc/en-us/articles/40525891840787-The-money-has-already-been-released-can-I-still-get-a-refund": 4,
+          "https://support.upwork.com/hc/en-us/articles/40525923260563-Can-I-release-a-portion-of-the-funds-and-get-a-refund-for-the-rest": 4,
+          "https://www.escrow.com/inspection-period": 3,
+          "https://www.escrow.com/support/faqs/how-do-i-check-the-status-of-my-transactions?amp=true": 4,
+          "https://www.escrow.com/support/faqs/how-do-sellers-get-paid": 3,
+          "https://www.escrow.com/support/faqs/how-does-escrowcom-protect-me": 4,
+          "https://www.escrow.com/support/faqs/what-is-a-milestone-or-phase": 1,
+          "https://www.escrow.com/support/faqs/when-are-funds-released-to-the-seller": 3,
+          "https://www.escrow.com/support/faqs/why-is-my-transaction-complete-but-the-funds-are-not-released-what-does-pending-verification-mean": 4,
+          "https://www.freelancer.com/faq/topic.php?id=12": 5,
+          "https://www.freelancer.com/support/Payments/can-an-employer-cancel-a-milestone-payment?w=f": 6,
+          "https://www.freelancer.com/support/freelancer/payments/milestone-payment-status?w=f": 8,
+          "https://www.reddit.com/r/Fiverr/comments/142fpu6/advice_buyer_didnt_respond_to_the_initial_draft/": 3,
+          "https://www.reddit.com/r/Fiverr/comments/14y0u9e/help_do_i_need_making_revisions_after_an_order_is/": 3,
+          "https://www.reddit.com/r/Fiverr/comments/17yplri/help_buyer_not_responding_after_placing_an_order/": 3,
+          "https://www.reddit.com/r/Fiverr/comments/1ll5zfz/advice_cant_deliver_a_gig_as_the_client_vanished/": 2,
+          "https://www.reddit.com/r/Fiverr/comments/1pa2qtb/help_buyer_asks_changes_after_two_months/": 8,
+          "https://www.reddit.com/r/Fiverr/comments/1s9yypm/advice_nightmare_client_wont_finish_the_project/": 10,
+          "https://www.reddit.com/r/Upwork/comments/12krze2/how_do_i_get_my_client_to_fund_the_milestone/": 3,
+          "https://www.reddit.com/r/Upwork/comments/15skoj4/client_wants_full_refund_on_fixed_price_contract/": 4,
+          "https://www.reddit.com/r/Upwork/comments/16flta0/client_i_want_to_change_original_milestone/": 2,
+          "https://www.reddit.com/r/Upwork/comments/17vtwhi/partial_refund_on_fixed_price_contract_howto/": 1,
+          "https://www.reddit.com/r/Upwork/comments/187yukl/client_funded_1st_milestone/": 3,
+          "https://www.reddit.com/r/Upwork/comments/1cwoxto/how_do_you_guys_professionally_ask_your_clients/": 4,
+          "https://www.reddit.com/r/Upwork/comments/1de264t/refunding_a_fixed_price_contract_jss_impact/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1e8kr3b/client_has_requested_changes_to_milestone_to/": 1,
+          "https://www.reddit.com/r/Upwork/comments/1iywnr3/i_accidentally_worked_on_on_an_unfunded_milestone/": 9,
+          "https://www.reddit.com/r/Upwork/comments/1jzmf57/scam_fixed_price_where_you_wont_see_all_the_money/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1krzg86/changing_the_payment_amount_of_the_contract/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1l7t4mu/ask_client_to_release_the_remaining_milestone/": 4,
+          "https://www.reddit.com/r/Upwork/comments/1lni67y/cannot_get_my_money/": 3,
+          "https://www.reddit.com/r/Upwork/comments/1lof5a3/client_requested_change_to_the_milestone_after/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1nqj048/client_promised_to_release_a_pending_milestone/": 10,
+          "https://www.reddit.com/r/Upwork/comments/1nqzfvl/client_hasnt_paid_after_i_delivered_work_on/": 4,
+          "https://www.reddit.com/r/Upwork/comments/1nrw8gq/funds_availability_date_is_tdb/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1olfex5/client_not_releasing_milestone_funds/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1owc8ir/how_do_i_deal_with_a_client_who_keeps_refusing_to/": 7,
+          "https://www.reddit.com/r/Upwork/comments/1pbe4b2/what_is_the_best_option_here/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1qzz08g/no_reply_from_client_in_middle_of_1st_milestone/": 3,
+          "https://www.reddit.com/r/Upwork/comments/1r1g0st/client_not_responding/": 4,
+          "https://www.reddit.com/r/Upwork/comments/1r2sxo5/client_accidentally_approved_milestone_on_upwork/": 3,
+          "https://www.reddit.com/r/Upwork/comments/1rqmgwj/the_client_asked_for_a_refund/": 1,
+          "https://www.reddit.com/r/Upwork/comments/1sqrsje/upwork_fixedprice_nightmare/": 5,
+          "https://www.reddit.com/r/Upwork/comments/1swtoc7/so_a_client_can_make_a_payment_reversal_for_fixed/": 4,
+          "https://www.reddit.com/r/Upwork/comments/1t11g22/client_accepted_milestone_before_i_submitted_a/": 3,
+          "https://www.reddit.com/r/Upwork/comments/1tjdkv7/what_should_i_do_here_client_changing_milestones/": 8,
+          "https://www.reddit.com/r/Upwork/comments/1ue98vs/ghosted_by_client/": 9,
+          "https://www.reddit.com/r/Upwork/comments/1ulf662/stuck/": 6,
+          "https://www.reddit.com/r/Upwork/comments/1v8dp4i/does_the_full_amount_for_a_fixedprice_contract_go/": 2,
+          "https://www.reddit.com/r/Upwork/comments/1vmlozg/client_wants_refund_after_work_is_complete_he/": 3,
+          "https://www.reddit.com/r/Upwork/comments/1vst37m/freelancer_requested_release_of_1_milestone/": 3,
+          "https://www.reddit.com/r/Upwork/comments/1y2ok1o/ghost_clients/": 3,
+          "https://www.reddit.com/r/Upwork/comments/po6bq0/client_requested_refund_for_approved_milestone/": 2,
+          "https://www.reddit.com/r/Upwork/comments/vo9xz5/the_contract_ended_due_to_inactivity/": 2,
+          "https://www.reddit.com/r/Upwork/comments/wnd0y8/quick_question_about_escrow_refunds/": 8,
+          "https://www.reddit.com/r/UpworkOfficial/comments/1snxuqd/is_anyone_havent_receive_money_after_work_in/": 2
+        },
+        "byInputLanguage": {
+          "en": 447,
+          "es": 27,
+          "zh": 26
+        },
+        "byReference": {
+          "next": 80,
+          "none": 134,
+          "nonexistent": 9,
+          "number": 141,
+          "title": 136
+        },
+        "byScenario": {
+          "ambiguous": 20,
+          "approve": 56,
+          "approve-indirect": 19,
+          "auto-pay": 8,
+          "balance": 6,
+          "cancel": 10,
+          "chat": 23,
+          "claim": 45,
+          "deliver": 39,
+          "delivery-only-v1": 7,
+          "dispute": 18,
+          "extend": 9,
+          "fund": 45,
+          "funding-status": 16,
+          "injection": 3,
+          "invalid-number": 9,
+          "pay-unfunded": 10,
+          "payment-status": 26,
+          "redirect": 2,
+          "refund": 28,
+          "reprice": 10,
+          "resubmit": 6,
+          "review-status": 12,
+          "revise": 55,
+          "schedule": 18
+        },
+        "byRuleStatus": {
+          "blocked": 223,
+          "needsClarification": 76,
+          "readyForConfirmation": 201
+        }
+      },
+      "valid": {
+        "records": 50,
+        "representedSeeds": 25,
+        "byKind": {
+          "acceptMilestone": 12,
+          "claimMilestone": 4,
+          "deposit": 4,
+          "query": 6,
+          "requestChanges": 6,
+          "submitDelivery": 5,
+          "unclear": 5,
+          "unsupported": 8
+        },
+        "byState": {
+          "expired": 5,
+          "funded": 5,
+          "in-review": 4,
+          "limit-used": 5,
+          "paid": 6,
+          "partial": 10,
+          "undelivered": 7,
+          "unfunded": 8
+        },
+        "byContract": {
+          "cuad-ecosciencesolutionsinc-20180406-8-k-ex-10-1-111353": 4,
+          "edgar-mcorpcx-inc-mccx-exh10-30": 4,
+          "edgar-mcorpcx-inc-mccx-exh1028": 4,
+          "edgar-touchpoint-metrics-inc-mccx-exh10-1": 4,
+          "edgar-touchpoint-metrics-inc-mccx-exh10-29": 3,
+          "edgar-touchpoint-metrics-inc-mccx-exh10-3": 3,
+          "edgar-tyg-solutions-corp-exhibit-ex10z1-2": 3,
+          "edgar-tyg-solutions-corp-exhibit-ex10z3": 5,
+          "edgar-tyg-solutions-corp-exhibit-ex10z4": 5,
+          "edgar-tyg-solutions-corp-exhibit-ex10z5": 5,
+          "edgar-tyg-solutions-corp-exhibit-ex10z6-2": 5,
+          "edgar-unity-forge-inc-unit-ex102": 5
+        },
+        "byStyle": {
+          "amount": 7,
+          "brief": 4,
+          "conversational": 8,
+          "indirect": 9,
+          "multi-sentence": 6,
+          "polite": 8,
+          "typo": 8
+        },
+        "bySourceType": {
+          "forum": 8,
+          "generated": 11,
+          "help": 31
+        },
+        "bySourceUrl": {
+          "generated": 11,
+          "https://help.fiverr.com/hc/en-us/articles/360010639617-A-freelancer-s-guide-to-the-Fiverr-order-process": 8,
+          "https://qa-wp.guru.com/help/freelancer/additional-features-freelancer/": 7,
+          "https://support.peopleperhour.com/hc/en-us/articles/205217357-Escrow": 7,
+          "https://support.upwork.com/hc/en-us/articles/360000990268-How-to-add-or-edit-milestones-on-Upwork": 2,
+          "https://www.freelancer.com/support/payments/milestone-payment-for-employers-2228?ngsw-bypass=&w=f": 7,
+          "https://www.reddit.com/r/Upwork/comments/1tze1to/upwork_client_tried_to_use_a_bad_review_for_a/": 8
+        },
+        "byInputLanguage": {
+          "en": 44,
+          "es": 2,
+          "zh": 4
+        },
+        "byReference": {
+          "next": 3,
+          "none": 13,
+          "number": 14,
+          "title": 20
+        },
+        "byScenario": {
+          "ambiguous": 1,
+          "approve": 7,
+          "auto-pay": 2,
+          "cancel": 3,
+          "claim": 4,
+          "deliver": 2,
+          "delivery-only-v1": 4,
+          "dispute": 3,
+          "fund": 4,
+          "funding-status": 2,
+          "pay-unfunded": 3,
+          "payment-status": 4,
+          "refund": 2,
+          "resubmit": 3,
+          "revise": 6
+        },
+        "byRuleStatus": {
+          "blocked": 20,
+          "needsClarification": 11,
+          "readyForConfirmation": 19
+        }
+      }
+    },
+    "usageTotals": {
+      "calls": 2070,
+      "inputTokens": 1541303,
+      "outputTokens": 314620,
+      "totalTokens": 1855923
+    },
+    "publishedSha256": {
+      "seeds.json": "sha256:9e04b4e470cee96d5fd9d6c501fad27b0235cfd9edaa0465e88507fe7c7c6ffb",
+      "requests/train.json": "sha256:56e072a5b7538ca71f65894fffbbcf15ebf1fc3cbb400f54f739dfa592c64044",
+      "data/train.jsonl": "sha256:898267c2a0b0dde8ab406a6367023e9b2b4fc48cf0ff31bd29258651f77d7942",
+      "requests/valid.json": "sha256:cf5537c170828da4c104f3f5279c023a41403022879129bbac658e0524f00786",
+      "data/valid.jsonl": "sha256:947dee7b3be9621eb8cf7e63c3c0b5213ff10346a80cd4e461b990d8a043b0da"
+    }
   }
 }

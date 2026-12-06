@@ -1,5 +1,93 @@
 # Agent 3 intent data
 
+## Training and validation corpus
+
+The 2026-12-06 release contains **500 training and 50 validation records**.
+Both splits cover all eight intents, all 12 eligible development contracts
+and agreements with one to five milestones.
+
+| Split | English | Spanish | Chinese | Without review | With review | Distinct seeds represented |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Train | 447 | 27 | 26 | 296 | 204 | 196 |
+| Validation | 44 | 2 | 4 | 29 | 21 | 25 |
+
+The collection opened 95 public pages. Of 224 evidence-matched candidate
+seeds, a separate grounding check retained 179 and normalized deduplication
+removed one. The **244 seeds** include 84 from forums, 94 from platform help
+and 66 generated scenarios. The 178 source-derived seeds come from 85
+pages across Reddit, Upwork, Freelancer, Fiverr, Escrow.com, Guru and
+PeoplePerHour. No source-backed claim scenario survived the grounding check.
+All 14 provider-claim seeds are generated adaptations of the escrow's manual
+claim operation. Platform examples of automatic disbursement were excluded
+from that class.
+
+Across both passes, 1,336 rewrites yielded 1,328 teacher calls. Eight rewrites
+lacked a scheduled-payment cue recognized by the rules. The teacher agreed
+with the code on 1,283 of 1,328 labels (96.61%). The 45 disagreements were
+intent mismatches. Before publication, the semantic check excluded 327
+candidates matching frozen questions and 199 matching selected validation
+questions. The wording check removed 14 more, and 193 eligible surplus items
+were omitted when selecting the final 550. The API reported 1,855,923 tokens
+across extraction, grounding, rewriting, teacher checks, embedding and
+paraphrase audits, including the initial audit before replenishment. The
+per-stage counts and full breakdowns by class, source, style, state and
+reference are in `stats.json` under `corpus`.
+
+Training contains 67 typo-style, 68 indirect and 63 amount-bearing messages.
+There are 136 title references, 80 “next” references, nine nonexistent
+milestone numbers, three harmless prompt-injection messages, and 23 chat
+messages. The 50-item validation split includes all seven rewrite styles.
+The injection and nonexistent-number scenarios occur in training only.
+
+`seeds.json` is the seed inventory. Each source-derived seed records its URL,
+access date, speaker, situation and an original first-person request. Source
+passages and API receipts stay in `data/private/agent3-finetune/corpus/`.
+Supplemental scenarios are marked `generated`. Each source page and each seed
+belongs to one split, assigned before any rewrites. Source situations are
+adapted to the development agreements. The original platforms have different
+escrow features and payment policies.
+
+`requests/train.json` and `requests/valid.json` contain the complete records.
+`data/train.jsonl` and `data/valid.jsonl` contain the corresponding
+system/user/assistant messages for fine-tuning. The assistant message is a
+serialized intent label. The separate `expect` field in each request comes
+from the production rules. The earlier 24/5 pilot files are available at
+commit `f0e6ef8`.
+
+For each candidate, code sets the contract, synthetic state, intent, milestone
+reference, input language and style first. The writer receives the seed and
+these constraints. A separate gpt-6.1-sol call sees only the frozen classifier
+prompt and its normal rendered input. A disagreement drops the candidate.
+This selection can remove genuinely difficult cases when the teacher is wrong.
+All classifier outputs use `language: en` irrespective of the input language.
+The recorded style describes the requested rewrite. References, amounts,
+sentence breaks and input language receive additional programmatic checks.
+
+Leakage checks use normalized text with a bidirectional SequenceMatcher cutoff
+of 0.88. The semantic audit separately retrieves multilingual embedding
+neighbors and asks a fresh comparison call about translations and paraphrases.
+For each candidate it checks the nearest two messages, plus neighbors through
+rank six with cosine similarity of at least 0.80. Each legacy question also
+retrieves four candidate neighbors per input language. It checks candidates against
+the 32 legacy, 80 synthetic and 40 blind questions, then checks training
+candidates against selected validation messages. Retrieved questions are only
+passed to the comparison call. This is a near-duplicate screen with limited
+retrieval depth and can miss more distant paraphrases.
+
+With the project dependencies, NumPy and lingua-language-detector 2.2.0
+installed, run the offline data check from the repository root:
+
+    python -m finetune.agent3.check_corpus
+
+To regenerate from the published seeds with API access, run
+`python -m finetune.agent3.corpus_candidates --wave 0`, then
+`python -m finetune.agent3.build_corpus`. Additional candidate waves, if
+needed, use the missing class counts. Writing and independent labeling use
+gpt-6.1-sol. Retrieval uses text-embedding-3-small. The generator uses the
+project test-chain fixture and deterministic per-candidate random seeds.
+Amounts in wei and review windows are synthetic. Model wording can vary on a
+fresh run. The published files have SHA-256 hashes in `stats.json`.
+
 ## Frozen evaluation for the next training run
 
 `requests/test.json` has 80 synthetic items and `requests/blind.json` has 40
@@ -82,5 +170,4 @@ Calibration requires authorized Responses API access to gpt-6.1-sol. It sends
 calibration.json. The recorded calibration and adopted convention are in
 `calibration.json` and `LABELING.md`.
 
-The larger training and validation corpus and its teacher filtering are pending.
 Run cross-split checks again when adding any new training requests.
