@@ -30,6 +30,7 @@ def main():
     parser.add_argument('--adapter')
     parser.add_argument('--name', required=True, help='model name that requests must use')
     parser.add_argument('--port', type=int, default=8001)
+    parser.add_argument('--log-usage', action='store_true', help='log successful completion IDs, model names and token counts')
     parser.add_argument('--no-4bit', action='store_true')
     parser.add_argument('--strip-fence', action='store_true', help='remove one code fence around the whole reply')
     args = parser.parse_args()
@@ -81,7 +82,10 @@ def main():
                 body = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))))
                 if body.get('model') != args.name:
                     return self.reply(400, {'error': f'this server only serves {args.name}'})
-                self.reply(200, complete(body))
+                completion = complete(body)
+                self.reply(200, completion)
+                if args.log_usage:
+                    print(json.dumps({key: completion[key] for key in ('id', 'model', 'usage')}), flush=True)
             except Exception as error:
                 self.reply(500, {'error': type(error).__name__})
 

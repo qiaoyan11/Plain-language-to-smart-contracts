@@ -86,7 +86,7 @@ The deposit report shows the current escrow balance, including any later payouts
 Prerequisites:
 
 - Python virtual environment at `.venv`.
-- For live mode: `OPENAI_API_KEY` in the environment or in `.env` at the repository root. Never commit `.env`.
+- For hosted live mode, set `OPENAI_API_KEY` in the environment or the repository's local `.env`. For the formal LoRA, configure the [Vast.ai service and SSH tunnel](../finetune/agent3/VAST_DEPLOYMENT.md).
 
 Stub mode (default, no network):
 
@@ -98,12 +98,13 @@ Live mode (one model call):
 1. Run `AGENT3_MODE=live .venv/bin/python -m agent3 shared/examples/planAction.request.json`
 2. The example project is not funded. The result is `blocked`: deposit first.
 
-`AGENT3_MODEL` defaults to `gpt-5.6-luna`. This is the only allowed model.
-Agent 3 reads `AGENT3_MODEL` from the environment only, not from `.env`.
+With the hosted Responses API, Agent 3 uses `gpt-5.6-luna`.
+Setting `AGENT3_BASE_URL` switches it to an OpenAI-compatible chat endpoint.
+Set `AGENT3_MODEL` to the name served there and export `AGENT3_MODE=live` before starting the application.
 
 ### Use it from the web page
 
-Prerequisites: the steps in `docs/FRONTEND_INTEGRATION.md` work, and `OPENAI_API_KEY` is set.
+Prerequisites: the steps in `docs/FRONTEND_INTEGRATION.md` work and one of the live model endpoints above is configured.
 
 1. In the repository root, run `AGENT3_MODE=live npm run backend`
 2. In `frontend/`, run `npm run dev`

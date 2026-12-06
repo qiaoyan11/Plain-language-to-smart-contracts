@@ -1,5 +1,7 @@
 # Agent 3 intent data
 
+The [formal Vast.ai deployment](VAST_DEPLOYMENT.md) documents the pinned model, Agent 3 connection and live HTTP smoke test.
+
 ## Training and validation corpus
 
 The 2026-12-06 release contains **500 training and 50 validation records**.

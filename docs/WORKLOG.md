@@ -83,6 +83,13 @@ interface IMilestoneEscrow {
 
 ## 日志（最新在上）
 
+### 2026-12-06 · Agent 3 正式 LoRA 在 Vast.ai 上通过端到端测试
+
+- 在单张 RTX 3090 加载正式版 LoRA 和固定版本的 Qwen 基座，核对了 9 个适配器和分词器文件的哈希。
+- 本地应用通过 `AGENT3_BASE_URL` 和 SSH 隧道查询测试托管余额，HTTP 200，耗时 7.810 秒，返回 `query` 和 0 test ETH，交易记录未增加。
+- GPU 记录 460 个输入和 20 个输出 token。关闭模型端口的负对照按预期失败，原有 32 项交接和桥接测试全部通过。
+- 测完已销毁实例，控制台显示 0 台，本实例计费 US$0.18。见[部署步骤](../finetune/agent3/VAST_DEPLOYMENT.md)和[实测记录](../experiments/agent3-formal-v1/vast-smoke.json)。
+
 ### 2026-12-06 · Agent 3 正式版 LoRA 三模型对照评测
 
 - 三个模型各答相同的 32、80、40 题，共 456 条预测。额外列出盲测中教师一致的 36 题。
