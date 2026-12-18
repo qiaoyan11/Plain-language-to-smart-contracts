@@ -24,7 +24,7 @@ redeploy keeps it.
 | `ACCORD_SESSION_SECRET` | recommended | A random string of 32+ characters, so logins survive restarts. |
 | `ACCORD_LIMIT_MESSAGES`, `ACCORD_LIMIT_GENERATIONS`, `ACCORD_LIMIT_REQUESTS` | no | Daily limits per key for messages, contract generations and Agent 3 requests (default 150 / 15 / 150). |
 | `ACCORD_CHAIN=sepolia` with `SEPOLIA_RPC_URL`, `SEPOLIA_CLIENT_KEY`, `SEPOLIA_PROVIDER_KEY` | no | Use Sepolia instead of the private chain ([SEPOLIA.md](SEPOLIA.md)). All visitors share the two test wallets. |
-| `AGENT1_BASE_URL`, `AGENT1_MODEL`, `AGENT1_API_KEY` (and the same for Agent 2) | no | Use the fine-tuned models served on Modal ([LOCAL_MODELS.md](LOCAL_MODELS.md)). |
+| `AGENT1_BASE_URL`, `AGENT1_MODEL`, `AGENT1_API_KEY` (and the same for Agents 2 and 3) | no | Use the fine-tuned models served on Modal ([LOCAL_MODELS.md](LOCAL_MODELS.md)). |
 | `ACCORD_TEST_CLOCK=off` | no | Hides "skip to the end of the review period" on the private chain. Its clock is shared by all users. |
 
 A random key: `openssl rand -base64 24`.

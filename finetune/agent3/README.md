@@ -1,6 +1,16 @@
-# Agent 3 intent data
+# Agent 3 intent data and fine-tuning
 
-The [formal Vast.ai deployment](VAST_DEPLOYMENT.md) documents the pinned model, Agent 3 connection and live HTTP smoke test.
+Published models and data (all public):
+
+- Adapter: [Agentic-AI-Group-8/agent3-qwen3-4b-intent-lora-formal-v1](https://huggingface.co/Agentic-AI-Group-8/agent3-qwen3-4b-intent-lora-formal-v1)
+  (the same weights as `luyuanxu/agent3-qwen3-4b-intent-lora-formal-v1`, SHA-256 `41e7e512…`)
+- Merged model, served on Modal for the hosted app: [Agentic-AI-Group-8/agent3-qwen3-4b-intent-merged-formal-v1](https://huggingface.co/Agentic-AI-Group-8/agent3-qwen3-4b-intent-merged-formal-v1)
+- Training and validation data: [Agentic-AI-Group-8/agent3-milestone-intent-formal-v1](https://huggingface.co/datasets/Agentic-AI-Group-8/agent3-milestone-intent-formal-v1), also in `requests/` and `data/` here
+
+Training: Qwen/Qwen3-4B-Instruct-2507 with 4-bit QLoRA (rank 16, alpha 32, dropout 0.05),
+learning rate 1e-4, 3 epochs (`finetune/train.py`), on one RTX 3090 rented on Vast.ai. The
+[Vast.ai deployment](VAST_DEPLOYMENT.md) documents the pinned model, the Agent 3 connection and a
+live HTTP smoke test.
 
 ## Training and validation corpus
 
@@ -90,7 +100,7 @@ project test-chain fixture and deterministic per-candidate random seeds.
 Amounts in wei and review windows are synthetic. Model wording can vary on a
 fresh run. The published files have SHA-256 hashes in `stats.json`.
 
-## Frozen evaluation for the next training run
+## Frozen evaluation sets
 
 `requests/test.json` has 80 synthetic items and `requests/blind.json` has 40
 independently authored items. Each of the four agreements in
@@ -184,7 +194,8 @@ Run `python -m finetune.agent3.score_formal` from the repository root to
 validate the published predictions against the frozen cases and regenerate the
 tables without model access. To repeat inference, use a fresh checkout, the
 project Python dependencies, Python 3.11, PyTorch 2.8.0 (used by the token
-enforcer integration), and the inference package versions listed in the report.
+enforcer integration), and the inference package versions listed in
+`experiments/agent3-formal-v1/summary.md`.
 On an Apple Silicon Mac, set `BASE_DIR` to the original Hugging Face weights,
 `MLX_DIR` to the local conversion output, and `ADAPTER_DIR` to the formal
 adapter. The conversion uses the [MLX LM CLI](https://github.com/ml-explore/mlx-lm).
@@ -200,7 +211,7 @@ python -m finetune.agent3.formal_eval formal --base-dir "$BASE_DIR" --mlx-dir "$
 python -m finetune.agent3.score_formal --from-cache
 ```
 
-The hosted run uses the production OpenAI credentials and settings. Access to
-the private model is needed only to download the adapter. Completed predictions
+The hosted run uses the production OpenAI settings and needs `OPENAI_API_KEY`.
+The adapter is public, so downloading it needs no token. Completed predictions
 are checkpointed per item under `data/private/agent3-finetune/formal-eval-v1/`.
 Use a fresh cache for a new experiment.

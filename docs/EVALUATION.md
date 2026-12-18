@@ -30,7 +30,10 @@ What we measure, and the command for each measurement.
    reading the agreement or from writing the contract.
 7. **Agent 3.** `.venv/bin/python -m agent3.evaluate --runs 3 --name agent3-final` scores the 32
    operation requests three times: accuracy, critical errors, plans made when it should have asked,
-   false reports of success, and latency. On Sepolia, `npm run sepolia -- run --agent3` or the
+   false reports of success, and latency. The fine-tuned model was compared with the untuned and
+   hosted models on these 32, on 80 synthetic and on 40 independently written requests:
+   `python -m finetune.agent3.score_formal` rebuilds that table offline from the published
+   predictions (`experiments/agent3-formal-v1/`, protocol in `finetune/agent3/README.md`). On Sepolia, `npm run sepolia -- run --agent3` or the
    website with `npm run demo:sepolia` (see `docs/SEPOLIA.md`).
 8. **Fine-tuned models.** Serve the model (`docs/LOCAL_MODELS.md`), set `AGENT2_BASE_URL` and
    `AGENT2_MODEL` (or the Agent 1 / Agent 3 equivalents), and run the same commands under a new

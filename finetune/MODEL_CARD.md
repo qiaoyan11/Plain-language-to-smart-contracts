@@ -103,7 +103,8 @@ numbers in the table are for the adapter in this repository.
   marks that are not escaped one time. A server with guided decoding can give
   the base model a better result.
 - The training data and the test data are synthetic and come from one
-  generator. Results on real agreements are not measured.
+  generator. Results on real agreements are in the project repository
+  (`finetune/README.md`, section 6.4) and report.
 - The teacher and the training data come from one model. The adapter can copy
   faults of the teacher that the validator does not find.
 - The test set is small. One run for each model.

@@ -308,7 +308,9 @@ class EverydayRequestTests(unittest.TestCase):
         import random
         rng = random.Random(4011)
         def text(value, unit):
-            return (f'{value:.3f}'.rstrip('0').rstrip('.') + ' ETH') if unit == 'ETH' else f'${value:,}'
+            # float() because Fraction supports format specs only from Python 3.12; every ETH value
+            # here is a whole number of thousandths, so three decimals are exact.
+            return (f'{float(value):.3f}'.rstrip('0').rstrip('.') + ' ETH') if unit == 'ETH' else f'${value:,}'
         for case in range(240):
             unit = 'ETH' if case % 2 else 'USD'
             n = rng.randint(2, 4)

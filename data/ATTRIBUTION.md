@@ -1,7 +1,7 @@
 # Data attribution
 
 This file records third-party material that this project adapts or redistributes.
-`manifest.csv` lists every source, including sources that are not yet in use.
+`manifest.csv` lists every source, including sources we looked at but did not use.
 
 ## Common Paper Professional Services Agreement
 
@@ -31,10 +31,21 @@ This file records third-party material that this project adapts or redistributes
 The gold rules in `data/cases/edgar-*/case.json` were written from exhibits of public SEC
 filings; each case links its document. The texts are not redistributed.
 
-## Changes
+## Smart Invoice escrows
 
-No adapted Common Paper text is in this repository yet. Add one row for each
-derived file when it is created.
+The gold rules in `data/cases/onchain-si-*/case.json` were read from escrow contracts deployed
+with Smart Invoice (https://github.com/SmartInvoiceXYZ/smart-invoice, MIT licence) on Gnosis Chain
+and Base. Each case records the escrow address and its invoice page. Only public on-chain values
+(milestone amounts, token, total) are used.
 
-| Derived file | Based on | What changed |
-| --- | --- | --- |
+## Public pages behind Agent 3's training seeds
+
+`finetune/agent3/seeds.json` records, for each of the 178 source-derived seeds, the URL and access
+date of the public page (Reddit, Upwork, Freelancer, Fiverr, Escrow.com, Guru, PeoplePerHour) whose
+situation it describes. Each seed holds a summary of the situation and an original request, not
+a quotation; the source passages are not stored in the repository.
+
+## Common Paper
+
+The Common Paper agreement is used only in the format example `data/cases/_example/`, which the
+evaluation skips.

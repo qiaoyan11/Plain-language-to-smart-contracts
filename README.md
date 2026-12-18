@@ -1,168 +1,117 @@
 # Accord: plain-language agreements to smart contracts
 
 Accord turns a service agreement written in everyday language into an escrow smart contract. The
-contract holds the client's money and pays the provider one milestone at a time, according to the
-rules both sides agreed to.
+client deposits the money once, and the contract pays the provider one milestone at a time,
+following the rules both sides confirmed.
 
-Final project of Group 8 for IEOR 4011, Agentic AI for Finance and OR, at Columbia University.
+This is Team 8's final project for IEOR 4011 (Agentic AI for Finance and OR) at Columbia.
 
 Live site: https://plain-language-to-smart-contracts-production.up.railway.app/ (ask the team for
 an access key). It runs on Sepolia, Ethereum's public test network, so all amounts are test ETH.
 
-## The problem
-
-In milestone-based service work, one side has to trust the other: either the client pays before
-the work is delivered, or the provider works before being paid. An escrow smart contract removes
-that trust, but most clients and freelancers cannot write or audit one.
-
-## What it does
-
-A client types: *"I'm paying a design student $25 to make a logo for my bakery. $10 when I approve
-the first sketch, $15 when she sends the final files."*
-
-Accord turns this into a payment summary, asks for anything that is missing (for example the
-provider's wallet), and waits for the user to confirm. It then writes a Solidity contract, checks
-it automatically and deploys it. The client deposits the full amount once and releases each
-payment when the work is approved. Every transaction has a receipt, and on Sepolia an Etherscan
-link.
-
 ## How it works
 
-Agents propose, code checks, and the user confirms every step that moves money.
+Say a client writes: *"I'm paying a design student $25 to make a logo for my bakery. $10 when I
+approve the first sketch, $15 when she sends the final files."*
 
-1. **Describe.** The user writes the deal in their own words or uploads a contract (PDF, Word or
-   text).
-2. **Agent 1 drafts the payment rules:** who pays whom, the milestones and their amounts, and an
-   optional review period. It converts other currencies to test ETH at a live rate, asks only
-   for information that is missing, and lists the terms a contract cannot enforce.
-3. **The user confirms the rules.** Nothing is built before this step.
-4. **Agent 2 writes the contract** in Solidity from the confirmed rules only. An independent
-   validator compiles it, scans it with Slither (any high or medium finding fails) and runs tests
-   for each payment rule. Failures go back to Agent 2 for up to 3 repairs.
-5. **Deploy.** When every check passes, the server deploys the contract automatically.
-6. **Fund and pay.** The user presses a button or asks Agent 3 in plain words ("the logo looks
-   good, pay for it"). Agent 3 only proposes an action; fixed rules check it against the
-   contract's state. After the user presses Confirm, the server reads the contract again, signs
-   with a test wallet and sends the transaction. The report is built from the on-chain receipt.
+1. **Agent 1** turns this into payment rules: who pays whom, each milestone and its amount, and an
+   optional review period. It asks about anything that's missing, code checks every amount, and
+   the user confirms.
+2. **Agent 2** writes the Solidity contract from the confirmed rules. A validator compiles it,
+   runs Slither and 24 clause tests, and sends any failure back for up to 3 repairs. The contract
+   is deployed only if everything passes.
+3. **Agent 3** lets the user run the contract in plain words, like "the sketch looks good, pay
+   her". It only proposes an action. Fixed rules check it, the user confirms, and then the server
+   signs and sends the transaction.
 
-Two kinds of contract are supported:
+No model ever decides an amount or moves money. Each agent runs on a small fine-tuned model
+(Qwen3-4B for Agents 1 and 3, Qwen2.5-Coder-7B for Agent 2) served on Modal, and can switch to a
+hosted OpenAI model with one setting.
 
-- **Client approval:** the client approves each milestone in order, and each approval pays it.
-- **With a review period:** the provider marks a milestone as delivered; the client approves it or
-  asks for changes; if the client does not respond before the period ends, the provider can claim
-  the payment. See [docs/REVIEW_PERIOD_V2.md](docs/REVIEW_PERIOD_V2.md).
+## Run it
 
-## Architecture
-
-```text
-Browser (React)
-   │
-Node backend (backend/) ── saves drafts and projects, checks every action, signs transactions
-   │                                     │
-Python agents through one JSON bridge    Chain: a private local chain, or Sepolia
-(flows/worker.py)                        through an Alchemy node (ethers.js)
-   ├─ Agent 1: draft the rules
-   ├─ Agent 2: write the contract ── validator (validation/): compile, Slither, clause tests
-   └─ Agent 3: plan an action
-```
-
-Models:
-
-- Agent 1: gpt-5.4-mini, or our fine-tuned Qwen3-4B.
-- Agent 2: gpt-5.4-mini, or our fine-tuned Qwen2.5-Coder-7B.
-- Agent 3: gpt-5.6-luna, or our fine-tuned Qwen3-4B.
-
-The fine-tuned models run on cloud GPUs at Modal, or on a Mac with MLX
-([docs/LOCAL_MODELS.md](docs/LOCAL_MODELS.md)). A model never signs a transaction or decides
-whether a contract passed its checks.
-
-## Repository map
-
-| Folder | What it contains |
-| --- | --- |
-| [agent1/](agent1/) | Agent 1: reads the agreement, asks follow-up questions, outputs payment rules |
-| [agent2/](agent2/) | Agent 2: writes and repairs the Solidity contract |
-| [agent3/](agent3/) | Agent 3: turns a plain-language request into an action to confirm |
-| [flows/](flows/) | The Python entry point and the LangGraph loop of generation, validation and repair |
-| [validation/](validation/) | The independent validator used during generation |
-| [backend/](backend/) | Node server: API, drafts, projects, chain access, access-key gateway |
-| [frontend/](frontend/) | The web app |
-| [contracts/](contracts/) | Hand-written reference contracts and the interfaces generated contracts must follow |
-| [shared/](shared/) | Data formats exchanged between modules |
-| [data/](data/) | Evaluation agreements with their correct answers, and data sources |
-| [scoring/](scoring/) | Final scoring tests, kept hidden from Agent 2 |
-| [experiments/](experiments/) | Experiment results |
-| [finetune/](finetune/) | Fine-tuning of Agent 1 and Agent 2 |
-| [scripts/](scripts/), [tests/](tests/) | Command-line tools and automated tests |
-| [docs/](docs/) | Deployment, Sepolia, evaluation, local models, review period |
-
-## Run it locally
-
-You need Node 22 (22.12 or newer), Python 3.11 or newer (not 3.12.0) and an OpenAI API key.
+You need macOS or Linux (on Windows, use WSL2), Node.js 22.12 or newer, Python 3.11 or newer
+(not 3.12.0) and git.
 
 ```sh
+git clone https://github.com/qiaoyan11/Plain-language-to-smart-contracts.git
+cd Plain-language-to-smart-contracts
 npm ci
 (cd frontend && npm ci)
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock.txt
-cp .env.example .env        # then set OPENAI_API_KEY in .env
+cp .env.example .env        # then add your OPENAI_API_KEY
 npm run demo:live
 ```
 
-Open http://127.0.0.1:5173. Contracts run on a private chain inside the server, signed by two
-built-in test accounts, so no wallet is needed. Model calls are billed to your OpenAI key.
+Open http://127.0.0.1:5173. Contracts run on a private chain inside the server, so you don't need
+a wallet. If you don't have an API key, `npm run demo:web` starts the same app with fixed agent
+replies.
 
-- `npm run demo:web` starts the app without model calls; the hand-written reference demo at
-  `/reference-demo` still works.
-- `npm run demo:sepolia` uses Sepolia instead of the private chain. Setup:
-  [docs/SEPOLIA.md](docs/SEPOLIA.md).
-- Hosting with access keys (Railway): [docs/DEPLOY.md](docs/DEPLOY.md).
+More options: Sepolia ([docs/SEPOLIA.md](docs/SEPOLIA.md)), our fine-tuned models
+([docs/LOCAL_MODELS.md](docs/LOCAL_MODELS.md)) and hosting ([docs/DEPLOY.md](docs/DEPLOY.md)).
+Keys go in `.env` only; nothing secret is committed.
 
 ## Tests
 
 None of these call a paid model.
 
 ```sh
-npm test                 # reference contracts
-npm run test:api         # backend API
-npm run e2e              # data formats between Node and Python
-npm run test:agent1      # also test:agent2, test:agent3, test:validation
-npm run test:v2          # contracts with a review period
-npm run test:sepolia     # Sepolia code against a local node
-npm run test:eval        # evaluation pipeline
+npm test && npm run test:api && npm run e2e
+npm run test:agent1 && npm run test:agent2 && npm run test:agent3
+npm run test:validation && npm run test:v2 && npm run test:sepolia && npm run test:eval
 (cd frontend && npm test)
 ```
 
-## Evaluation
+## Data
 
-- [docs/EVALUATION.md](docs/EVALUATION.md): what we measure and the command for each measurement.
-- [data/cases/](data/cases/): the evaluation agreements. Real contracts come from CUAD and SEC
-  EDGAR, and from Smart Invoice escrows deployed on public chains.
-- [scoring/](scoring/): final tests, written from the agreements and never shown to Agent 2.
-- [finetune/README.md](finetune/README.md) and
-  [finetune/agent1/README.md](finetune/agent1/README.md): fine-tuning results for Agent 2 and
-  Agent 1.
-- [agent3/README.md](agent3/README.md): how Agent 3 is scored on 32 requests.
+- **Evaluation:** 48 cases in [data/cases/](data/cases/). 22 are real service contracts from CUAD
+  and SEC EDGAR, filed between 2013 and 2026. The other 26 come from Smart Invoice escrows on
+  Gnosis Chain and Base. 16 are for development and 32 were frozen as the final set on 5 December
+  2026. We commit the correct answers but not the contract texts; `npm run cases:restore`
+  downloads them again. More in [data/README.md](data/README.md).
+- **Training data** for all three agents is in [finetune/](finetune/).
+
+All of it is about 10 MB.
+
+## Models and results
+
+All weights and datasets are public at
+[huggingface.co/Agentic-AI-Group-8](https://huggingface.co/Agentic-AI-Group-8).
+
+[docs/EVALUATION.md](docs/EVALUATION.md) explains how we evaluated and gives the commands. The
+results are in:
+
+- Agent 1: [finetune/agent1/results/](finetune/agent1/results/)
+- Agent 2: [finetune/results/modal/](finetune/results/modal/) and
+  [experiments/ft-7b-dev/](experiments/ft-7b-dev/)
+- Agent 3: [experiments/agent3-formal-v1/](experiments/agent3-formal-v1/)
+- End to end: [experiments/e2e-final-real/](experiments/e2e-final-real/)
+
+## Where things are
+
+- `agent1/`, `agent2/`, `agent3/`: the three agents
+- `flows/`: the Python entry point and Agent 2's generate, check and repair loop
+- `validation/`: the validator (compiler, Slither, clause tests)
+- `backend/`, `frontend/`: the Node server and the web app
+- `contracts/`: reference contracts and the interfaces generated contracts must follow
+- `data/`, `scoring/`: evaluation cases and the final scoring tests
+- `finetune/`, `experiments/`: fine-tuning and results
+- `docs/`: deployment, Sepolia, evaluation, local models
 
 ## Limits
 
-- Test networks only. The two test wallets are held by the server; users do not sign with their
-  own wallets yet.
-- Two parties, one to five milestones, a full deposit up front, and payments in order, with an
-  optional review period. Refunds, deadlines, disputes and partial payments are not supported;
-  Agent 1 lists such terms as not enforced by the contract.
-- Contracts pass automated checks but have not been audited by a person.
-- Agent 3 does not know whether the client or the provider is speaking.
+- Test networks only, and the server holds the two test wallets.
+- One kind of deal: money goes from client to provider, milestone by milestone, with an optional
+  review period. Refunds, partial payments and disputes aren't supported.
+- The contracts pass automated checks but haven't been audited by a person.
 
 ## Team
 
-- **Jiahao Zhang**: project lead. Built the base pipeline and the end-to-end workflow, integrated
-  the modules, prepared the data and coordinated the team.
-- **Jiahao Wang**: Agent 1 fine-tuning and evaluation.
-- **Xiangyi Zhu**: Agent 2 fine-tuning and evaluation.
-- **Luyuan Xu**: Agent 3 fine-tuning and evaluation.
+- **Jiahao Zhang**: project lead. Designed the pipeline, built the web app, backend, generation
+  loop, Sepolia execution and deployment, and built the evaluation cases.
+- **Jiahao Wang**: fine-tuned and evaluated Agent 1.
+- **Xiangyi Zhu**: fine-tuned Agent 2, ran the A/B/C experiment and froze the final set.
+- **Luyuan Xu**: built Agent 3's training data, fine-tuned and evaluated Agent 3.
 
-## License and data
-
-Code under the [MIT License](LICENSE). Third-party agreements and their licenses:
-[data/ATTRIBUTION.md](data/ATTRIBUTION.md).
+Code under the [MIT License](LICENSE). Data licences: [data/ATTRIBUTION.md](data/ATTRIBUTION.md).

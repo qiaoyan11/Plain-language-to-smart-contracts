@@ -40,8 +40,8 @@ with `_` are skipped; `_example/` shows the format. Check everything with `npm r
   bank details with fictional ones. At most 20,000 characters.
 - `currency` and `amount`: as written in the agreement. Amounts are decimal strings. For the A/B/C
   experiment they become test ETH at the fixed rates in `rates.json` (not market rates).
-- `gold`: the correct rules, read from the text by a person (or, for CUAD cases, by two models that
-  agree; see below): milestones in order with amounts,
+- `gold`: the correct rules: for CUAD and EDGAR cases, read by two models that agree (see below);
+  for Smart Invoice cases, read from the chain: milestones in order with amounts,
   the review period in days if the agreement has one (silence during it releases the payment),
   the change-request limit (0 = no limit), and the terms the app cannot enforce (refunds,
   termination, late fees, hourly billing...).
@@ -95,8 +95,19 @@ The texts stay in `data/private` (git-ignored). Only `case.json` is committed, w
 the text and its fingerprint (`textSha256`). A teammate rebuilds the texts with
 `npm run cases:restore` (Node 22.18 or later; EDGAR texts also need `SEC_USER_AGENT`): it takes
 each text from CUAD or from the filing's URL, cuts it the same way, and saves it only if the
-fingerprint matches, so everyone scores against exactly the text the gold rules were checked on. In the report, say that these gold rules come from two-model agreement
-with automatic checks, not from a person.
+fingerprint matches, so everyone scores against exactly the text the gold rules were checked on. These gold rules come from two-model agreement with automatic checks, not
+from a person reading every contract.
+
+## Smart Invoice escrows
+
+The 26 on-chain cases (`onchain-si-*`) come from 13 funded Smart Invoice escrows on Gnosis Chain
+and Base (`smart-invoice-gnosis` and `smart-invoice-base` in `data/manifest.csv`). The amounts and
+the token were read from each escrow's `LogNewInvoice` event and compared with its `getAmounts()`,
+`total()` and `token()`; the project name and milestone titles come from the invoice page. A
+reviewer's check is recorded in each `case.json`. Each escrow gives two cases: as deployed
+(`origin.kind: real`) and with a fixed 7-day review period and at most two change requests added
+(`adapted`, id ending in `-review`). Their texts restate the on-chain terms and are not needed by
+the Agent 2 experiment, which starts from the gold rules.
 
 ## Freezing
 

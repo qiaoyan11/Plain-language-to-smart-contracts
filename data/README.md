@@ -1,60 +1,39 @@
-# Data sources
+# Data
 
-This folder records the agreements that the project uses, where they come
-from, and their licenses.
+This folder holds the evaluation cases and records where each source comes from.
 
-- `manifest.csv`: one row for each source.
-- `ATTRIBUTION.md`: the credit that each license requires.
-- `private/`: files that you must not commit. Git ignores this folder.
+- `cases/`: 48 cases, each with its correct payment rules (the gold rules) and an answer sheet
+  for Agent 1's questions. Format: [cases/README.md](cases/README.md).
+- `manifest.csv`: every source with its URL, version, retrieval date and licence.
+- `ATTRIBUTION.md`: the credit each licence asks for.
+- `private/`: contract texts and local run records. Git ignores it.
 
-## 1. Purpose
+## Sources
 
-Agreements are the input to Agent 1. Each agreement has gold rules. A gold
-rule is the correct answer for one term, for example the amount of
-milestone 2. The tests compare the system output with the gold rules.
+- **CUAD v1** (commit `67faa0e`, CC BY 4.0) and **SEC EDGAR** exhibits: real service and
+  development contracts filed between 2013 and 2026, retrieved on 1 December 2026.
+- **Smart Invoice** escrows deployed on Gnosis Chain and Base, read from the chain on 4 December
+  2026.
 
-The data does not depend on the model. If the team changes the model, the
-agreements and gold rules stay the same.
+## How the cases were made
 
-## 2. Sources in use
+For CUAD and EDGAR, `npm run cases:cuad` and `npm run cases:edgar` collect the contracts and cut
+each one the same way the app's upload does. Two models from different vendors then read each
+text on their own. A contract becomes a case only if both readings agree and every amount is
+quoted word for word and adds up. The agreed reading becomes the gold rules.
 
-| Source | License as stated | Status |
-| --- | --- | --- |
-| [Common Paper Professional Services Agreement 1.1](https://github.com/CommonPaper/PSA/blob/0c3f3647790c33efb839bf1f701e8ef8d1c92235/psa.md) | CC BY 4.0 | Retrieved |
-| [Common Paper Statement of Work](https://commonpaper.com/standards/statement-of-work/) | CC BY 4.0 | To retrieve |
-| [Bonterms Professional Services Agreement 1.2](https://bonterms.com/forms/) | CC BY 4.0 unless noted | To review |
-| [Pelican Delivers software development agreement](https://www.sec.gov/Archives/edgar/data/1802830/000166225220000006/ex10_3.htm) (SEC EDGAR) | Copyright unclear | Candidate |
-| [Talyxor website development agreement](https://www.sec.gov/Archives/edgar/data/2150122/000215012226000004/ex10_2.htm) (SEC EDGAR) | Copyright unclear | Candidate |
+For Smart Invoice, the amounts come straight from each escrow contract, and a teammate checked
+them on the chain. Each escrow gives two cases: as deployed, and with a 7-day review period added.
 
-Common Paper is the base text. Team variants add the milestones and amounts.
-The two SEC filings are real contracts. The team uses them to calibrate the
-gold rules.
+We split the cases into 16 for development (2 CUAD, 14 EDGAR) and 32 for the final score (6 CUAD
+or EDGAR, 26 Smart Invoice). The final set was frozen on 5 December 2026 (`cases/FROZEN.json`)
+and never used for training.
 
-## 3. Sources to add
+## What's committed
 
-- 6 to 10 more services contracts from
-  [EDGAR full-text search](https://www.sec.gov/edgar/search/).
-- [CUAD](https://www.atticusprojectai.org/cuad), to find services contracts.
-- [FAR 32.10](https://www.acquisition.gov/far/subpart-32.10), for payment and
-  refund terms. US federal text has no US copyright.
+All the gold rules are committed. The contract texts aren't, because their copyright is unclear
+and some name real people. `npm run cases:restore` downloads them again and keeps a text only if
+it matches the fingerprint saved in its case. For EDGAR, set `SEC_USER_AGENT` (your name and
+email) in `.env` first, as the SEC asks.
 
-The team does not use public Solidity datasets now. No dataset pairs English
-milestone agreements with single-file Solidity 0.8.28 escrow contracts.
-
-## 4. Rules
-
-1. Add a row to `manifest.csv` before you use a source.
-2. Write the license as the source states it.
-3. Do not commit the full text of an SEC filing. Commit the link and the gold
-   rules. Keep the full text in `private/`.
-4. Replace names and bank details with fictional values. The Pelican filing
-   has bank details in plain text.
-5. Obey the
-   [SEC access rules](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data):
-   at most 10 requests each second, with a User-Agent that identifies you.
-
-## 5. Open item
-
-The schema sets `refundPolicy` to `none` and `deadline` to `null`. Refund and
-deadline terms cannot enter the pipeline until the team agrees on
-interface v2.
+Training data for the three agents is in `finetune/`.

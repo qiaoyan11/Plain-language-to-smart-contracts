@@ -1,5 +1,8 @@
 # Agent 3 intent classifier — pilot LoRA training
 
+This is the first small pilot. The formal training run and its evaluation replaced it; see
+[README.md](README.md).
+
 ## Dataset
 
 The pilot started with 11 labeled examples covering 8 intent categories.
@@ -29,6 +32,7 @@ python -u -m finetune.train --base Qwen/Qwen3-4B-Instruct-2507 --data /workspace
 
 Training completed all 18 optimizer steps. Validation loss was 1.1342 before
 training and 0.0198 after epoch 1. The log reports 0.0000 to four decimal
-places for epochs 2 and 3. The 40-question held-out evaluation is pending.
+places for epochs 2 and 3. This pilot was not evaluated further; the formal run is evaluated in
+`experiments/agent3-formal-v1/`.
 
 Adapter: https://huggingface.co/luyuanxu/agent3-qwen3-4b-intent-lora

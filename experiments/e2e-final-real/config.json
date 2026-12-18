@@ -1,0 +1,7 @@
+{
+  "split": "final",
+  "runs": 1,
+  "endToEnd": true,
+  "api": "http://127.0.0.1:3001/api",
+  "startedAt": "2026-12-15T06:22:48.028Z"
+}

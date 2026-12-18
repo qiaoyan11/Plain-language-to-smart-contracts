@@ -15,13 +15,13 @@ The instance was destroyed after the test. Vast.ai showed zero remaining instanc
 | Component | Pinned version |
 | --- | --- |
 | Base | [Qwen/Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554) |
-| Private LoRA | [luyuanxu/agent3-qwen3-4b-intent-lora-formal-v1](https://huggingface.co/luyuanxu/agent3-qwen3-4b-intent-lora-formal-v1/tree/3fc63822835e82debd2401117d189f7f3ac8c125) |
+| LoRA | [luyuanxu/agent3-qwen3-4b-intent-lora-formal-v1](https://huggingface.co/luyuanxu/agent3-qwen3-4b-intent-lora-formal-v1/tree/3fc63822835e82debd2401117d189f7f3ac8c125) |
 | LoRA weights SHA-256 | `41e7e51291d2c3de28594edbe860bd55f6644827dc78dcef2d4ff67d2b4f3d50` |
 | GPU | 1 × RTX 3090 with 24 GB VRAM, PyTorch (Vast) template, 50 GB instance disk |
 
 ## Start the GPU service
 
-From the repository root, on a client that can read the Hugging Face repo, download the pinned adapter. The recorded run used the local copy whose weights and tokenizer had already been verified against that revision. The GPU downloads the public base directly.
+From the repository root, download the pinned adapter (public; the same weights are in `Agentic-AI-Group-8/agent3-qwen3-4b-intent-lora-formal-v1`). The recorded run used the local copy whose weights and tokenizer had already been verified against that revision. The GPU downloads the public base directly.
 
 ```bash
 export ADAPTER_DIR="$PWD/data/private/agent3-finetune/deploy-v1/formal-adapter"

@@ -3,12 +3,12 @@
 This folder contains the data and the tools to fine-tune an open code model for
 Agent 2. Agent 2 writes Solidity source from a confirmed specification.
 
-Owner: Xiangyi Zhu. Branch: `feature/agent2-finetune`.
+Owner: Xiangyi Zhu.
 
 ## 1. Purpose
 
-The team wants to replace the hosted model of Agent 2 with a local fine-tuned
-model. `docs/LOCAL_MODELS.md` gives the server settings.
+The fine-tuned model replaces the hosted model of Agent 2 (the hosted app serves
+it on Modal). `docs/LOCAL_MODELS.md` gives the server settings.
 
 This work answers one question: does fine-tuning make a small open model write
 contracts that pass the independent validator?
@@ -29,7 +29,7 @@ obeys these rules.
   keeps the base model unchanged.
 - **Adapter**: the file set that LoRA training writes.
 
-## 3. Status (2026-12-03)
+## 3. Status
 
 | Item | Status |
 | --- | --- |
@@ -42,9 +42,9 @@ obeys these rules.
 | Base model with the code fence removed (section 5.3, step 5) | Complete in the cloud run. See section 6.2. |
 | Cloud run of the full procedure (section 5.9) | Complete. See section 6.2. |
 | Published adapter | https://huggingface.co/nickzhu52/agent2-escrow-qwen2.5-coder-7b-lora (from the cloud run) |
-| Merged model for the Mac demo (`docs/LOCAL_MODELS.md`) | Uploaded to `Agentic-AI-Group-8/accord-agent2` on Hugging Face (from the cloud run) |
-| Hosted reference models (section 5.6) | Not started |
-| Evaluation on the team agreements in `data/cases` (section 5.8) | Development split: complete, 1 run. See section 6.4. Final split: not started. The final split is frozen as eval-v1 (`data/cases/FROZEN.json`). |
+| Merged model (`docs/LOCAL_MODELS.md`) | Public at [Agentic-AI-Group-8/accord-agent2](https://huggingface.co/Agentic-AI-Group-8/accord-agent2) (from the cloud run) |
+| Hosted model gpt-5.4-mini on the same test set | Complete (report, Table 2) |
+| Evaluation on the team agreements in `data/cases` (section 5.8) | Development split: complete, 1 run per case and setting (section 6.4). Final split, frozen as eval-v1 (`data/cases/FROZEN.json`): complete, 3 runs per case and setting (report, Table 3). |
 
 ## 4. Data
 
@@ -61,8 +61,8 @@ Rules:
 - The splits do not share a specification.
 - `collect.py` refuses the test split. Do not put test specifications in
   training data or in a prompt.
-- The specifications are synthetic. They are not real agreements. Say this in
-  the report.
+- The specifications are synthetic. They are not real agreements; the real
+  agreements are kept for evaluation.
 
 Teacher results: 89 of 90 specifications gave a validated contract (59 on the
 first attempt). One training specification did not pass after 3 repairs and is
@@ -91,7 +91,7 @@ validated final source in the format `{"source": "<Solidity>"}`.
 
 ### 5.2 Prepare
 
-1. Clone the repository and check out `feature/agent2-finetune`.
+1. Clone the repository.
 2. Do the setup steps of the main `README.md`.
 3. Run `npm run test:agent2` and
    `python -m unittest discover -s tests -p 'finetune_test.py'`. All tests must pass.
@@ -203,7 +203,7 @@ To do section 5.8 in the cloud:
 To upload the merged model for the Mac demo (`docs/LOCAL_MODELS.md`, step 1),
 run `modal run --detach finetune/modal_publish.py::merged --repo ORG/NAME`.
 The token in the Modal secret must have write access to that organization.
-The repository is private.
+The repository is created private; `Agentic-AI-Group-8/accord-agent2` was made public afterwards.
 
 ## 6. Results
 
@@ -330,7 +330,7 @@ Analysis:
 Limits of this result:
 
 - It is the development split, with one run for each agreement and setting.
-  It is not the final result.
+  The final split was run afterwards (report, Table 3).
 - 14 of the 16 agreements are v1. Section 7 gives the limit of a v1 result.
 - The input is the gold rules. The result is for Agent 2 only, not for the
   full flow from the agreement text.
@@ -349,5 +349,5 @@ Limits of this result:
   can copy the faults of the teacher that the validator does not find.
 - The test set is small (30 specifications). Run each configuration more than
   one time if the results are near each other.
-- The result on real agreements (section 6.4) is for the development split
-  only. When the team has frozen the final split, run the two models on it.
+- Section 6.4 covers the development split only; the final-split results are
+  in the report (Table 3).
